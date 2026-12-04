@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14 Bài giảng Xác suất Thống kê — StatLens Learn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="student-lessons" data-role="student">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">14 Bài giảng Xác suất Thống kê</h1>
+          <p class="page-subtitle">Học song song 2 chế độ Học thuật ↔ Đời thường, tích hợp Smart Wiki cho mọi thuật ngữ.</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-outline btn-sm" href="glossary.html">📖 Từ điển A–Z</a>
+          <a class="btn btn-game btn-sm" href="game.html">🎲 Chơi Mini Game</a>
+        </div>
+      </div>
+
+      <section class="card mb-4">
+        <div class="row-between mb-2">
+          <strong>Tiến độ hoàn thành khóa học</strong>
+          <span class="mono text-sm" id="lessons-progress-text">0/14 bài (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="lessons-progress-fill"></div>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <input class="form-input toolbar-grow" id="search-lessons" type="search" placeholder="Tìm theo tên bài, mục kiến thức (vd: Bayes, phân phối chuẩn...)" aria-label="Tìm kiếm bài giảng">
+        <select class="form-select" id="filter-status" aria-label="Lọc theo trạng thái học">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="not_started">Chưa học</option>
+          <option value="in_progress">Đang học</option>
+          <option value="completed">Đã hoàn thành</option>
+        </select>
+      </div>
+
+      <div id="lessons-root" class="stack"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/student-lessons.js"></script>
+</body>
+</html>
