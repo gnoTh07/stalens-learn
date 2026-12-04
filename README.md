@@ -1,21 +1,62 @@
-# StatLens Learn — Website Hỗ Trợ Học Tập Xác Suất Thống Kê (Phong Cách Đời Thường + Mini Game Roguelike)
+# StatLens Learn — Hệ thống hỗ trợ học tập Xác suất Thống kê gắn với đời sống
 
-Project độc lập (tách riêng hoàn toàn khỏi `project/statlens-site` và `project/statlens-demos`), phục vụ đồ án môn **Phát triển ứng dụng Web cơ bản – CSE122 (BTL-25: StatLens)**.
+Sản phẩm Bài tập lớn **BTL-25 (StatLens)** — Học phần **Phát triển ứng dụng Web cơ bản (CSE122)**, Khoa CNTT, Đại học Thủy Lợi.  
+Tech stack: **HTML5 ngữ nghĩa + CSS3 thuần (Design Tokens Sáng/Tối) + JavaScript ES Modules thuần + KaTeX CDN + SVG**, hoàn toàn không dùng framework/thư viện UI.
 
-## Điểm nổi bật của bản thiết kế này
-- **Bài giảng 2 chế độ + Smart Wiki**: Chuyển đổi tức thì giữa bản **Học thuật** và bản **Đời thường** (giữ nguyên vị trí đọc), kèm nút **💡 Liên hệ đời thường** dưới mỗi định nghĩa/định lí/ví dụ/bài tập và hệ thống chú giải thuật ngữ 2 lớp (Hover/Click/Drawer/Bottom Sheet).
-- **Mini game trắc nghiệm Roguelike ("Xúc Xắc Tri Thức")**: 20 câu / 4 tầng, 3 mạng, tích hợp trợ giúp **Mô phỏng Monte Carlo** (càng nhiều lần mô phỏng càng sát xác suất thật nhưng tốn nhiều điểm hơn), **Gợi ý Bayes** (cập nhật manh mối để sinh viên tự gạch bỏ đáp án vô lý), và **Rút thẻ trợ giúp** sau mỗi 5 câu.
-- **Đầy đủ 4 vai trò** theo đề tài BTL-25: Khách, Sinh viên, Giảng viên, Quản trị viên.
+## Tính năng nổi bật
+1. **Bài giảng 2 chế độ (`📘 Học thuật` ↔ `☕ Đời thường`) + nút `💡 Liên hệ đời thường`:**
+   - Toàn bộ 14 bài giảng (39 mục) được ghép cặp tự động từ `docs/source/baigiang.md` và `docs/source/baigiang_doithuong.md`.
+   - Chuyển chế độ tức thì không reload trang, giữ nguyên vị trí đọc; dưới mỗi định nghĩa/định lí/ví dụ/bài tập ở chế độ Học thuật đều có hộp gập-mở **Liên hệ đời thường** (gắn nhãn rõ *"Từ bản đời thường"* hoặc *"Biên soạn bổ sung"*).
+2. **Smart Wiki & Glossary 2 lớp:**
+   - 40 thuật ngữ XSTK cốt lõi gắn bằng cú pháp an toàn `[[id|label]]` (không làm hỏng công thức KaTeX).
+   - Desktop: Hover (220ms) hiện Preview Popover tự lật chống tràn màn hình; Click mở Side Drawer. Mobile/Tablet: Tap mở Bottom Sheet. Có trang Từ điển A–Z tìm kiếm realtime.
+3. **Mini Game trắc nghiệm Roguelike ("Xúc Xắc Tri Thức"):**
+   - 20 câu / 4 tầng, 3 mạng ❤️, điểm khởi đầu 50đ, 68 câu hỏi đã xác minh toán học.
+   - **Mô phỏng Monte Carlo thật trong trình duyệt:** Chọn `N = 10 / 50 / 200 / 1000` (chi phí `3 / 8 / 15 / 25` điểm + 1 lượt), vẽ histogram SVG minh họa Luật số lớn.
+   - **Gợi ý Bayes:** Tốn 10đ + 1 lượt, mở manh mối cập nhật; sinh viên **tự bấm gạch bỏ tối đa 2 đáp án vô lý** (hệ thống không tự loại) để nhận thưởng **Thám tử Bayes (+5đ)**.
+   - **Rút thẻ Roguelike sau mỗi 5 câu (câu 5, 10, 15):** Lật chọn 1 trong 3 thẻ hồi lượt trợ giúp (kiến trúc mở rộng qua `effectHandlers`).
+4. **Đầy đủ 4 vai trò & phòng thí nghiệm trực quan:**
+   - Distribution Explorer (4 phân phối SVG), Stats Calculator (giải từng bước KaTeX), Kiểm định giả thuyết 5 bước, Flashcard 20 công thức + bảng tra Z/t/χ² tính trực tiếp, và bộ công cụ quản trị cho Giảng viên & Quản trị viên.
 
-## Cách sử dụng Master Prompt
-1. Mở một cuộc trò chuyện với coding agent mới, đặt thư mục làm việc là `project/statlens-learn/`.
-2. Đưa nội dung file [`MASTER_PROMPT.md`](./MASTER_PROMPT.md) làm chỉ dẫn đầu vào (hoặc yêu cầu agent đọc trực tiếp `MASTER_PROMPT.md` và các file trong `docs/source/`).
-3. Yêu cầu agent thực hiện lần lượt theo từng mốc `M0 → M1 → M2 → M3 → M4` được quy định trong `MASTER_PROMPT.md`.
+## Cách chạy dự án trên máy cá nhân
 
-## Danh sách tài liệu nguồn (`docs/source/`)
-| Tệp | Vai trò |
-| :--- | :--- |
-| `docs/source/detai.md` | Đặc tả chính thức BTL-25 StatLens (CSE122): vai trò, bảng kiểm kê màn hình, entity, thang điểm, quy trình Git & video OBS. |
-| `docs/source/baigiang.md` | 14 bài giảng Xác suất Thống kê bản **học thuật** chuẩn giáo trình (1.054 dòng). |
-| `docs/source/baigiang_doithuong.md` | 14 bài giảng Xác suất Thống kê bản **đời thường dễ hiểu** (1.215 dòng). |
-| `docs/source/wikiGlossaryMP.md` | Đặc tả kỹ thuật & UX/UI cho hệ thống **Smart Wiki & Glossary** (2 lớp, cú pháp `[[id|label]]`, chống lỗi LaTeX). |
+> **Lưu ý:** Vì dự án dùng ES Modules (`type="module"`) và `fetch('./db.json')`, cần chạy qua HTTP server (không mở trực tiếp bằng `file://`).
+
+### Cách 1 (Khuyến nghị — không cần cài npm)
+```bash
+cd project/statlens-learn
+node scripts/serve.mjs
+```
+Mở trình duyệt tại: **http://localhost:5500**  
+*(Ứng dụng tự động fallback sang `LocalStorage` seed từ `db.json` khi không chạy JSON Server — sẵn sàng triển khai tĩnh trên GitHub Pages).*
+
+### Cách 2 (Tùy chọn chạy kèm JSON Server)
+```bash
+npx.cmd json-server db.json --port 3000
+```
+Sau đó mở `http://localhost:5500` — `js/api.js` sẽ tự phát hiện và kết nối REST API tại `http://localhost:3000`.
+
+## Tài khoản Demo (mật khẩu chung: `123456`)
+| Vai trò | Email | Mật khẩu |
+| :--- | :--- | :---: |
+| **Sinh viên (SV1)** | `sv1@statlens.vn` | `123456` |
+| **Sinh viên (SV2)** | `sv2@statlens.vn` | `123456` |
+| **Sinh viên (SV3)** | `sv3@statlens.vn` | `123456` |
+| **Giảng viên** | `gv@statlens.vn` | `123456` |
+| **Quản trị viên** | `admin@statlens.vn` | `123456` |
+
+Trang đăng nhập có sẵn 3 nút **Đăng nhập nhanh** cho Sinh viên, Giảng viên và Quản trị viên.
+
+## Các script kiểm thử & xây dựng dữ liệu
+- `node scripts/serve.mjs` — Khởi chạy static server cổng 5500.
+- `node scripts/build-lessons.mjs` — Parse 2 file bài giảng nguồn → `data/lessons.json` + merge `db.json`.
+- `node scripts/test-engine.mjs` — Unit test logic thuần của `quiz-engine.js` với seed cố định.
+- `node scripts/verify-quiz.mjs` — Kiểm tra schema 68 câu hỏi và chạy 100.000 lần mô phỏng Monte Carlo đối chiếu đáp án (thêm `--write` để ghi vào `db.json`).
+- `node scripts/check-links.mjs` — Kiểm tra toàn bộ liên kết nội bộ trong HTML và JS.
+
+## Backlog mở rộng thẻ Roguelike (cho phiên bản sau MVP)
+Nhờ thiết kế `effectHandlers` trong `js/games/cards.js`, có thể thêm nhanh các loại thẻ mới:
+- Thẻ **Hồi 1 mạng ❤️** (tối đa không vượt `maxLives`).
+- Thẻ **Giảm 50% chi phí Mô phỏng** trong tầng tiếp theo.
+- Thẻ **Nhân đôi điểm câu tiếp theo (×2)**.
+- Thẻ **Khiên bảo vệ chuỗi đúng** (sai 1 câu không mất streak).
