@@ -1,4 +1,4 @@
-// Render header, thanh điều hướng theo vai trò, menu mobile và footer dùng chung
+// Render header, thanh điều hướng theo vai trò (có nhóm dropdown chống tràn), menu mobile và footer dùng chung
 import { pageUrl, rootUrl } from './paths.js';
 import { getSession, ROLE_LABELS, logout, homePageForRole } from './auth.js';
 import { escapeHtml } from './ui.js';
@@ -17,20 +17,30 @@ const NAV_BY_ROLE = {
     { key: 'student-glossary', label: 'Từ điển', href: 'student/glossary.html' },
     { key: 'student-game', label: 'Mini Game', href: 'student/game.html' },
     { key: 'student-leaderboard', label: 'Xếp hạng', href: 'student/leaderboard.html' },
-    { key: 'student-distribution-explorer', label: 'Phân phối', href: 'student/distribution-explorer.html' },
-    { key: 'student-stats-calculator', label: 'Máy tính TK', href: 'student/stats-calculator.html' },
-    { key: 'student-hypothesis-test', label: 'Kiểm định', href: 'student/hypothesis-test.html' },
-    { key: 'student-formula-reference', label: 'Công thức', href: 'student/formula-reference.html' }
+    {
+      group: '🧪 Công cụ',
+      items: [
+        { key: 'student-distribution-explorer', label: 'Phân phối', href: 'student/distribution-explorer.html' },
+        { key: 'student-stats-calculator', label: 'Máy tính TK', href: 'student/stats-calculator.html' },
+        { key: 'student-hypothesis-test', label: 'Kiểm định 5 bước', href: 'student/hypothesis-test.html' },
+        { key: 'student-formula-reference', label: 'Công thức & Bảng tra', href: 'student/formula-reference.html' }
+      ]
+    }
   ],
   teacher: [
     { key: 'teacher-dashboard', label: 'Tổng quan GV', href: 'teacher/dashboard.html' },
-    { key: 'teacher-lesson-editor', label: 'Sửa bài giảng', href: 'teacher/lesson-editor.html' },
-    { key: 'teacher-glossary-manager', label: 'Từ điển', href: 'teacher/glossary-manager.html' },
-    { key: 'teacher-quiz-bank', label: 'Ngân hàng câu hỏi', href: 'teacher/quiz-bank.html' },
-    { key: 'teacher-dataset-builder', label: 'Bộ dữ liệu', href: 'teacher/dataset-builder.html' },
-    { key: 'teacher-exercise-build', label: 'Bài tập', href: 'teacher/exercise-build.html' },
     { key: 'teacher-grading', label: 'Chấm bài', href: 'teacher/grading.html' },
-    { key: 'teacher-class-analysis', label: 'Phân tích lớp', href: 'teacher/class-analysis.html' }
+    { key: 'teacher-class-analysis', label: 'Phân tích lớp', href: 'teacher/class-analysis.html' },
+    {
+      group: '📚 Học liệu',
+      items: [
+        { key: 'teacher-lesson-editor', label: 'Sửa bài giảng', href: 'teacher/lesson-editor.html' },
+        { key: 'teacher-glossary-manager', label: 'Từ điển', href: 'teacher/glossary-manager.html' },
+        { key: 'teacher-quiz-bank', label: 'Ngân hàng câu hỏi', href: 'teacher/quiz-bank.html' },
+        { key: 'teacher-dataset-builder', label: 'Bộ dữ liệu', href: 'teacher/dataset-builder.html' },
+        { key: 'teacher-exercise-build', label: 'Bài tập kiểm định', href: 'teacher/exercise-build.html' }
+      ]
+    }
   ],
   admin: [
     { key: 'admin-dashboard', label: 'Tổng quan Admin', href: 'admin/dashboard.html' },
@@ -40,6 +50,10 @@ const NAV_BY_ROLE = {
   ]
 };
 
+function isItemActive(activePage, key) {
+  return activePage === key || (activePage === 'student-lesson' && key === 'student-lessons');
+}
+
 export function renderLayout() {
   const session = getSession();
   const role = session?.role || 'guest';
@@ -48,10 +62,34 @@ export function renderLayout() {
 
   const header = document.getElementById('site-header');
   if (header) {
-    const linksHtml = navItems
+    const desktopLinksHtml = navItems
+      .map((entry) => {
+        if (entry.group && Array.isArray(entry.items)) {
+          const anyActive = entry.items.some((sub) => isItemActive(activePage, sub.key));
+          const subLinks = entry.items
+            .map((sub) => {
+              const cur = isItemActive(activePage, sub.key);
+              return `<a class="nav-link${cur ? ' active' : ''}" href="${pageUrl(sub.href)}"${cur ? ' aria-current="page"' : ''}>${escapeHtml(sub.label)}</a>`;
+            })
+            .join('');
+          return `
+            <details class="nav-dropdown">
+              <summary class="nav-link${anyActive ? ' active' : ''}">${escapeHtml(entry.group)} ▾</summary>
+              <div class="nav-dropdown-menu" role="menu">${subLinks}</div>
+            </details>
+          `;
+        }
+        const cur = isItemActive(activePage, entry.key);
+        return `<a class="nav-link${cur ? ' active' : ''}" href="${pageUrl(entry.href)}"${cur ? ' aria-current="page"' : ''}>${escapeHtml(entry.label)}</a>`;
+      })
+      .join('');
+
+    // Menu mobile hiển thị phẳng toàn bộ liên kết để dễ chạm
+    const flatItems = navItems.flatMap((e) => (e.group ? e.items : [e]));
+    const mobileLinksHtml = flatItems
       .map((item) => {
-        const isCurrent = activePage === item.key || (activePage === 'student-lesson' && item.key === 'student-lessons');
-        return `<a class="nav-link${isCurrent ? ' active' : ''}" href="${pageUrl(item.href)}"${isCurrent ? ' aria-current="page"' : ''}>${escapeHtml(item.label)}</a>`;
+        const cur = isItemActive(activePage, item.key);
+        return `<a class="nav-link${cur ? ' active' : ''}" href="${pageUrl(item.href)}"${cur ? ' aria-current="page"' : ''}>${escapeHtml(item.label)}</a>`;
       })
       .join('');
 
@@ -81,7 +119,7 @@ export function renderLayout() {
           <span>StatLens Learn</span>
         </a>
         <nav class="site-nav" aria-label="Điều hướng chính">
-          ${linksHtml}
+          ${desktopLinksHtml}
         </nav>
         <div class="header-controls">
           <button type="button" class="btn btn-ghost btn-icon" id="btn-theme-toggle" title="Đổi giao diện Sáng/Tối" aria-label="Đổi giao diện Sáng/Tối">
@@ -93,7 +131,7 @@ export function renderLayout() {
       </div>
       <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
         <nav class="mobile-nav-list" aria-label="Điều hướng di động">
-          ${linksHtml}
+          ${mobileLinksHtml}
           <hr>
           ${session
             ? `<a class="nav-link" href="${pageUrl('common/profile.html')}">Hồ sơ cá nhân</a>
@@ -104,6 +142,17 @@ export function renderLayout() {
         </nav>
       </div>
     `;
+
+    // Đóng dropdown khi bấm ra ngoài hoặc nhấn phím Esc
+    const closeAllDropdowns = () => {
+      header.querySelectorAll('details.nav-dropdown[open]').forEach((d) => { d.open = false; });
+    };
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('details.nav-dropdown')) closeAllDropdowns();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllDropdowns();
+    });
 
     // Gắn sự kiện menu mobile
     const menuBtn = header.querySelector('#btn-mobile-menu');

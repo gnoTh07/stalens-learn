@@ -162,12 +162,37 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  overflow-x: auto;
-  scrollbar-width: none;
+  overflow: visible;
 }
 
-.site-nav::-webkit-scrollbar {
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.nav-dropdown summary::-webkit-details-marker {
   display: none;
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 210px;
+  padding: var(--space-2);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-popover);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .nav-link {
