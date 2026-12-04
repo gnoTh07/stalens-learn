@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký — StatLens Learn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="auth-register" data-role="any">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <section class="card auth-wrap">
+        <h1 class="page-title">Đăng ký tài khoản Sinh viên</h1>
+        <p class="page-subtitle mb-4">Tạo tài khoản để lưu tiến độ 14 bài giảng và kết quả mini game.</p>
+
+        <div id="register-alert" class="alert alert-danger hidden" role="alert"></div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="name">Họ và tên</label>
+            <input class="form-input" id="name" name="name" type="text" required aria-describedby="err-name" placeholder="Nguyễn Văn An">
+            <span class="field-error" id="err-name"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="className">Lớp</label>
+            <input class="form-input" id="className" name="className" type="text" value="65CNTT1" aria-describedby="err-class">
+            <span class="field-error" id="err-class"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-input" id="email" name="email" type="email" required aria-describedby="err-email" placeholder="sinhvien@tlu.edu.vn">
+            <span class="field-error" id="err-email"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="password">Mật khẩu</label>
+              <input class="form-input" id="password" name="password" type="password" required aria-describedby="err-password" placeholder="Tối thiểu 6 ký tự">
+              <span class="field-error" id="err-password"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="confirmPassword">Nhập lại mật khẩu</label>
+              <input class="form-input" id="confirmPassword" name="confirmPassword" type="password" required aria-describedby="err-confirm">
+              <span class="field-error" id="err-confirm"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" id="btn-submit-register">Tạo tài khoản</button>
+          <p class="text-sm text-muted mt-4">Đã có tài khoản? <a href="login.html">Đăng nhập ngay</a></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/auth-register.js"></script>
+</body>
+</html>

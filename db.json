@@ -1,0 +1,232 @@
+{
+  "meta": {
+    "seedVersion": 1,
+    "projectName": "StatLens Learn",
+    "updatedAt": "2026-12-05T00:00:00.000Z"
+  },
+  "users": [
+    { "id": 1, "name": "Nguyễn Minh Quân", "email": "sv1@statlens.vn", "password": "123456", "role": "student", "studentCode": "2251170001", "className": "65CNTT1", "status": "active", "createdAt": "2026-09-01T08:00:00.000Z" },
+    { "id": 2, "name": "Trần Thảo Linh", "email": "sv2@statlens.vn", "password": "123456", "role": "student", "studentCode": "2251170002", "className": "65CNTT1", "status": "active", "createdAt": "2026-09-01T08:05:00.000Z" },
+    { "id": 3, "name": "Lê Hoàng Nam", "email": "sv3@statlens.vn", "password": "123456", "role": "student", "studentCode": "2251170003", "className": "65CNTT1", "status": "active", "createdAt": "2026-09-01T08:10:00.000Z" },
+    { "id": 4, "name": "TS. Phạm Văn Hùng", "email": "gv@statlens.vn", "password": "123456", "role": "teacher", "studentCode": "GV001", "className": "Bộ môn Toán", "status": "active", "createdAt": "2026-08-20T08:00:00.000Z" },
+    { "id": 5, "name": "Quản trị viên StatLens", "email": "admin@statlens.vn", "password": "123456", "role": "admin", "studentCode": "AD001", "className": "Hệ thống", "status": "active", "createdAt": "2026-08-15T08:00:00.000Z" },
+    { "id": 6, "name": "Vũ Đức Anh", "email": "sv4@statlens.vn", "password": "123456", "role": "student", "studentCode": "2251170004", "className": "65CNTT1", "status": "active", "createdAt": "2026-09-02T08:00:00.000Z" },
+    { "id": 7, "name": "Đỗ Hải Yến", "email": "sv5@statlens.vn", "password": "123456", "role": "student", "studentCode": "2251170005", "className": "65CNTT1", "status": "active", "createdAt": "2026-09-02T08:05:00.000Z" },
+    { "id": 8, "name": "Bùi Quang Huy", "email": "sv6@statlens.vn", "password": "123456", "role": "student", "studentCode": "2251170006", "className": "65CNTT2", "status": "active", "createdAt": "2026-09-02T08:10:00.000Z" },
+    { "id": 9, "name": "Hoàng Mai Phương", "email": "sv7@statlens.vn", "password": "123456", "role": "student", "studentCode": "2251170007", "className": "65CNTT2", "status": "active", "createdAt": "2026-09-02T08:15:00.000Z" },
+    { "id": 10, "name": "Đặng Tuấn Kiệt", "email": "sv8@statlens.vn", "password": "123456", "role": "student", "studentCode": "2251170008", "className": "65CNTT2", "status": "active", "createdAt": "2026-09-02T08:20:00.000Z" },
+    { "id": 11, "name": "Ngô Khánh Vy", "email": "sv9@statlens.vn", "password": "123456", "role": "student", "studentCode": "2251170009", "className": "65CNTT2", "status": "active", "createdAt": "2026-09-02T08:25:00.000Z" },
+    { "id": 12, "name": "Phan Trung Kiên", "email": "sv10@statlens.vn", "password": "123456", "role": "student", "studentCode": "2251170010", "className": "65CNTT1", "status": "active", "createdAt": "2026-09-03T08:00:00.000Z" },
+    { "id": 13, "name": "Trịnh Bảo Ngọc", "email": "sv11@statlens.vn", "password": "123456", "role": "student", "studentCode": "2251170011", "className": "65CNTT1", "status": "active", "createdAt": "2026-09-03T08:05:00.000Z" },
+    { "id": 14, "name": "Lý Gia Bảo", "email": "sv12@statlens.vn", "password": "123456", "role": "student", "studentCode": "2251170012", "className": "65CNTT2", "status": "active", "createdAt": "2026-09-03T08:10:00.000Z" },
+    { "id": 15, "name": "Tạ Thu Trang", "email": "sv13@statlens.vn", "password": "123456", "role": "student", "studentCode": "2251170013", "className": "65CNTT2", "status": "active", "createdAt": "2026-09-03T08:15:00.000Z" },
+    { "id": 16, "name": "Mai Thanh Tùng", "email": "sv14@statlens.vn", "password": "123456", "role": "student", "studentCode": "2251170014", "className": "65CNTT1", "status": "active", "createdAt": "2026-09-03T08:20:00.000Z" },
+    { "id": 17, "name": "Đinh Nhật Minh", "email": "sv15@statlens.vn", "password": "123456", "role": "student", "studentCode": "2251170015", "className": "65CNTT2", "status": "disabled", "createdAt": "2026-09-03T08:25:00.000Z" }
+  ],
+  "courses": [
+    {
+      "id": 1,
+      "code": "MATH215",
+      "title": "Xác suất Thống kê Đại học (Bản Đời Thường & Trực Quan)",
+      "department": "Khoa CNTT — Đại học Thủy Lợi",
+      "credits": 3,
+      "totalLessons": 14,
+      "status": "active"
+    }
+  ],
+  "chapters": [
+    { "id": 1, "courseId": 1, "title": "Cụm 1: Xác suất cơ bản & Bayes", "lessonIds": [1, 2], "description": "Biến cố, phép đếm, quy tắc cộng/nhân, xác suất đầy đủ và quy tắc Bayes." },
+    { "id": 2, "courseId": 1, "title": "Cụm 2: Biến ngẫu nhiên & Phân phối", "lessonIds": [3, 4, 5, 6, 7], "description": "BNN 1 chiều, 2 chiều, kỳ vọng, phương sai, tương quan và các phân phối thông dụng." },
+    { "id": 3, "courseId": 1, "title": "Cụm 3: Mẫu ngẫu nhiên & Ước lượng", "lessonIds": [8, 9, 10], "description": "Mẫu thống kê, Định lý giới hạn trung tâm, phân phối Student, khoảng tin cậy trung bình và tỷ lệ." },
+    { "id": 4, "courseId": 1, "title": "Cụm 4: Kiểm định giả thuyết & Hồi quy", "lessonIds": [11, 12, 13, 14], "description": "Quy trình 5 bước kiểm định trung bình/tỷ lệ, hồi quy tuyến tính và dự báo." }
+  ],
+  "lessons": [],
+  "glossary": [],
+  "progress": [
+    { "id": 1, "userId": 1, "lessonId": 1, "status": "completed", "updatedAt": "2026-11-10T14:20:00.000Z" },
+    { "id": 2, "userId": 1, "lessonId": 2, "status": "completed", "updatedAt": "2026-11-12T16:10:00.000Z" },
+    { "id": 3, "userId": 1, "lessonId": 3, "status": "in_progress", "updatedAt": "2026-11-18T09:00:00.000Z" },
+    { "id": 4, "userId": 2, "lessonId": 1, "status": "completed", "updatedAt": "2026-11-11T10:00:00.000Z" },
+    { "id": 5, "userId": 2, "lessonId": 2, "status": "completed", "updatedAt": "2026-11-14T11:30:00.000Z" },
+    { "id": 6, "userId": 2, "lessonId": 5, "status": "completed", "updatedAt": "2026-11-20T15:45:00.000Z" },
+    { "id": 7, "userId": 3, "lessonId": 1, "status": "completed", "updatedAt": "2026-11-15T08:30:00.000Z" }
+  ],
+  "quizQuestions": [],
+  "cards": [
+    {
+      "id": "card-sim-1",
+      "name": "+1 lượt Mô phỏng",
+      "description": "Hồi thêm 1 lượt dùng trợ giúp Mô phỏng Monte Carlo.",
+      "rarity": "common",
+      "weight": 35,
+      "effect": { "type": "addCharge", "payload": { "helper": "simulation", "amount": 1 } }
+    },
+    {
+      "id": "card-bayes-1",
+      "name": "+1 lượt Gợi ý Bayes",
+      "description": "Hồi thêm 1 lượt dùng trợ giúp Gợi ý Bayes (mở manh mối cập nhật).",
+      "rarity": "common",
+      "weight": 35,
+      "effect": { "type": "addCharge", "payload": { "helper": "bayes", "amount": 1 } }
+    },
+    {
+      "id": "card-choice-1",
+      "name": "+1 lượt Tự chọn",
+      "description": "Tự chọn cộng 1 lượt cho Mô phỏng Monte Carlo hoặc Gợi ý Bayes.",
+      "rarity": "uncommon",
+      "weight": 20,
+      "effect": { "type": "addChargeChoice", "payload": { "amount": 1 } }
+    },
+    {
+      "id": "card-refill-all",
+      "name": "Hồi đầy lượt trợ giúp",
+      "description": "Thẻ hiếm! Khôi phục toàn bộ lượt Mô phỏng và Gợi ý Bayes về mức tối đa ban đầu.",
+      "rarity": "rare",
+      "weight": 10,
+      "effect": { "type": "refillAllCharges", "payload": {} }
+    }
+  ],
+  "gameConfig": {
+    "startScore": 50,
+    "lives": 3,
+    "initialCharges": {
+      "simulation": 2,
+      "bayes": 2
+    },
+    "simCosts": {
+      "10": 3,
+      "50": 8,
+      "200": 15,
+      "1000": 25
+    },
+    "bayesCost": 10,
+    "detectiveBonus": 5,
+    "floorMultipliers": [1, 1.5, 2, 2.5],
+    "streakStep": 2,
+    "streakMax": 10,
+    "questionsPerRun": 20,
+    "demoQuestions": 5
+  },
+  "gameRuns": [],
+  "distributions": [
+    { "id": 1, "code": "normal", "name": "Phân phối Chuẩn", "symbol": "N(μ, σ²)", "params": ["mu", "sigma"], "default": { "mu": 0, "sigma": 1 }, "status": "active", "description": "Đường cong hình chuông đối xứng quanh kỳ vọng μ, xuất hiện phổ biến trong tự nhiên và Định lý giới hạn trung tâm." },
+    { "id": 2, "code": "binomial", "name": "Phân phối Nhị thức", "symbol": "B(n, p)", "params": ["n", "p"], "default": { "n": 10, "p": 0.5 }, "status": "active", "description": "Đếm số lần thành công trong n phép thử Bernoulli độc lập với xác suất thành công p." },
+    { "id": 3, "code": "poisson", "name": "Phân phối Poisson", "symbol": "P(λ)", "params": ["lambda"], "default": { "lambda": 3 }, "status": "active", "description": "Đếm số sự kiện xảy ra trong một khoảng thời gian hoặc không gian cố định với tốc độ trung bình λ." },
+    { "id": 4, "code": "student", "name": "Phân phối Student (t)", "symbol": "t(df)", "params": ["df"], "default": { "df": 8 }, "status": "active", "description": "Dùng thay phân phối chuẩn khi cỡ mẫu nhỏ (n < 30) và chưa biết độ lệch chuẩn tổng thể σ." }
+  ],
+  "datasets": [
+    { "id": 1, "name": "Chiều cao SV (cm)", "unit": "cm", "description": "Mẫu đo chiều cao sinh viên lớp 65CNTT1 (dữ liệu mẫu theo BTL-25).", "values": [160, 165, 170, 168, 172, 175, 169], "status": "active", "createdBy": 4 },
+    { "id": 2, "name": "Điểm thi lớp CNTT", "unit": "điểm", "description": "Điểm kiểm tra giữa kỳ môn XSTK lớp CNTT (dữ liệu mẫu theo BTL-25).", "values": [6.5, 7.0, 8.0, 5.5, 9.0, 7.5], "status": "active", "createdBy": 4 },
+    { "id": 3, "name": "Thời gian giao trà sữa (phút)", "unit": "phút", "description": "Đo thời gian giao hàng thực tế 10 đơn quanh trường Đại học Thủy Lợi.", "values": [18, 21, 19, 22, 20, 19, 24, 21, 18, 20], "status": "active", "createdBy": 4 },
+    { "id": 4, "name": "Độ trễ phản hồi API (ms)", "unit": "ms", "description": "Thời gian phản hồi của 12 request tới máy chủ thử nghiệm.", "values": [112, 128, 119, 134, 125, 118, 140, 122, 115, 131, 126, 120], "status": "active", "createdBy": 4 }
+  ],
+  "calculations": [
+    { "id": 1, "userId": 1, "datasetName": "Chiều cao SV (cm)", "values": [160, 165, 170, 168, 172, 175, 169], "mean": 168.4286, "std": 4.8599, "ciLevel": 0.95, "createdAt": "2026-11-22T10:15:00.000Z" }
+  ],
+  "exercises": [
+    {
+      "id": 1,
+      "lessonId": 11,
+      "title": "Kiểm định chiều cao trung bình sinh viên",
+      "prompt": "Một khảo sát trước đây cho rằng chiều cao trung bình sinh viên là 170 cm với độ lệch chuẩn đã biết σ = 5 cm. Lấy mẫu 25 sinh viên thu được trung bình mẫu x̄ = 168,2 cm. Kiểm định với mức ý nghĩa α = 0,05 xem chiều cao trung bình có khác 170 cm không.",
+      "hypothesis": "H0: μ = 170, H1: μ ≠ 170",
+      "mu0": 170,
+      "sampleMean": 168.2,
+      "sigma": 5,
+      "n": 25,
+      "alpha": 0.05,
+      "tail": "two",
+      "sigmaKnown": true,
+      "answerSteps": [
+        "Bước 1: Đặt cặp giả thuyết H0: μ = 170, H1: μ ≠ 170 (kiểm định 2 phía).",
+        "Bước 2: Mức ý nghĩa α = 0,05 → z_{α/2} = 1,96.",
+        "Bước 3: Tính thống kê kiểm định z = (168,2 - 170) / (5 / √25) = -1,80.",
+        "Bước 4: Vì |z| = 1,80 < 1,96 (p-value ≈ 0,0719 > 0,05) nên z không rơi vào miền bác bỏ.",
+        "Bước 5: Kết luận chưa đủ cơ sở bác bỏ H0 ở mức ý nghĩa 5%."
+      ],
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "lessonId": 11,
+      "title": "Kiểm định thời gian giao đồ ăn trung bình",
+      "prompt": "Ứng dụng cam kết giao hàng trung bình không quá 20 phút. Đo 16 đơn thấy x̄ = 22,5 phút, s = 4 phút (chưa biết σ). Kiểm định ở mức α = 0,05 xem thời gian giao thực tế có lớn hơn 20 phút không.",
+      "hypothesis": "H0: μ = 20, H1: μ > 20",
+      "mu0": 20,
+      "sampleMean": 22.5,
+      "sigma": 4,
+      "n": 16,
+      "alpha": 0.05,
+      "tail": "right",
+      "sigmaKnown": false,
+      "answerSteps": [
+        "Bước 1: Đặt H0: μ = 20, H1: μ > 20 (kiểm định phía phải).",
+        "Bước 2: Chưa biết σ, n = 16 < 30 → dùng phân phối Student t với df = 15, t_{0,05;15} ≈ 1,753.",
+        "Bước 3: Tính t = (22,5 - 20) / (4 / √16) = 2,50.",
+        "Bước 4: Vì t = 2,50 > 1,753 (p-value ≈ 0,0122 < 0,05) nên bác bỏ H0.",
+        "Bước 5: Có đủ bằng chứng thống kê cho thấy thời gian giao thực tế lớn hơn 20 phút."
+      ],
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "lessonId": 9,
+      "title": "Ước lượng điểm thi trung bình lớp CNTT",
+      "prompt": "Lấy mẫu 36 sinh viên có điểm trung bình x̄ = 7,4 và độ lệch chuẩn mẫu s = 1,2. Xây dựng khoảng tin cậy 95% cho điểm trung bình toàn khóa.",
+      "hypothesis": "H0: μ = 7,0, H1: μ ≠ 7,0",
+      "mu0": 7.0,
+      "sampleMean": 7.4,
+      "sigma": 1.2,
+      "n": 36,
+      "alpha": 0.05,
+      "tail": "two",
+      "sigmaKnown": true,
+      "answerSteps": [
+        "Cỡ mẫu lớn n = 36 ≥ 30 nên dùng z_{0,025} = 1,96.",
+        "Sai số biên ε = 1,96 × (1,2 / √36) = 0,392.",
+        "Khoảng tin cậy 95%: (7,008 ; 7,792)."
+      ],
+      "status": "active"
+    },
+    {
+      "id": 4,
+      "lessonId": 12,
+      "title": "Kiểm định độ trễ API dưới 120ms",
+      "prompt": "Đội backend mục tiêu độ trễ trung bình μ = 120 ms (σ = 15 ms). Đo 49 request thu được x̄ = 125 ms. Kiểm định ở α = 0,05 xem độ trễ có vượt 120 ms không.",
+      "hypothesis": "H0: μ = 120, H1: μ > 120",
+      "mu0": 120,
+      "sampleMean": 125,
+      "sigma": 15,
+      "n": 49,
+      "alpha": 0.05,
+      "tail": "right",
+      "sigmaKnown": true,
+      "answerSteps": [
+        "Đặt H0: μ = 120, H1: μ > 120.",
+        "z_{0,05} = 1,645.",
+        "z = (125 - 120) / (15 / 7) = 2,333.",
+        "Vì 2,333 > 1,645 (p-value ≈ 0,0098 < 0,05) → bác bỏ H0, độ trễ đã vượt mức mục tiêu."
+      ],
+      "status": "active"
+    }
+  ],
+  "submissions": [
+    { "id": 1, "exerciseId": 1, "userId": 1, "studentName": "Nguyễn Minh Quân", "computedStat": -1.8, "pValue": 0.0719, "decision": "keep_h0", "explanation": "Vì |z| = 1,80 < 1,96 nên chưa bác bỏ H0.", "status": "passed", "score": 9.5, "feedback": "Trình bày đủ 5 bước rất rõ ràng.", "createdAt": "2026-11-25T09:10:00.000Z" },
+    { "id": 2, "exerciseId": 2, "userId": 2, "studentName": "Trần Thảo Linh", "computedStat": 2.5, "pValue": 0.0122, "decision": "reject_h0", "explanation": "t = 2,50 > 1,753 nên bác bỏ H0, thời gian giao dài hơn 20 phút.", "status": "pending", "score": null, "feedback": "", "createdAt": "2026-11-28T14:22:00.000Z" },
+    { "id": 3, "exerciseId": 1, "userId": 3, "studentName": "Lê Hoàng Nam", "computedStat": -1.8, "pValue": 0.0719, "decision": "reject_h0", "explanation": "Do x̄ = 168,2 < 170 nên bác bỏ H0.", "status": "failed", "score": 4.5, "feedback": "Nhầm lẫn giữa chênh lệch mẫu và ý nghĩa thống kê: p-value = 0,0719 > 0,05 nên chưa bác bỏ H0.", "createdAt": "2026-11-26T11:00:00.000Z" },
+    { "id": 4, "exerciseId": 4, "userId": 1, "studentName": "Nguyễn Minh Quân", "computedStat": 2.333, "pValue": 0.0098, "decision": "reject_h0", "explanation": "z = 2,333 > 1,645 nên bác bỏ H0.", "status": "pending", "score": null, "feedback": "", "createdAt": "2026-12-01T08:40:00.000Z" },
+    { "id": 5, "exerciseId": 2, "userId": 6, "studentName": "Vũ Đức Anh", "computedStat": 2.5, "pValue": 0.0122, "decision": "reject_h0", "explanation": "Dùng bảng Student df = 15, bác bỏ H0.", "status": "passed", "score": 9.0, "feedback": "Tốt!", "createdAt": "2026-11-29T16:00:00.000Z" },
+    { "id": 6, "exerciseId": 4, "userId": 7, "studentName": "Đỗ Hải Yến", "computedStat": 2.333, "pValue": 0.0098, "decision": "reject_h0", "explanation": "p-value nhỏ hơn α = 0,05 nên bác bỏ H0.", "status": "pending", "score": null, "feedback": "", "createdAt": "2026-12-02T19:15:00.000Z" }
+  ],
+  "notifications": [
+    { "id": 1, "userId": 1, "title": "Bài kiểm định đã được chấm", "body": "TS. Phạm Văn Hùng đã chấm bài 'Kiểm định chiều cao trung bình sinh viên' — 9.5/10.", "read": false, "createdAt": "2026-11-26T08:00:00.000Z" },
+    { "id": 2, "userId": 1, "title": "Chào mừng đến với Xúc Xắc Tri Thức", "body": "Thử sức với 20 câu trắc nghiệm Roguelike, dùng Mô phỏng Monte Carlo và Gợi ý Bayes!", "read": true, "createdAt": "2026-11-20T09:00:00.000Z" },
+    { "id": 3, "userId": 4, "title": "Có 3 bài nộp mới chờ chấm", "body": "Sinh viên lớp 65CNTT1 đã nộp bài tập kiểm định giả thuyết.", "read": false, "createdAt": "2026-12-02T19:20:00.000Z" },
+    { "id": 4, "userId": 5, "title": "Khởi tạo hệ thống StatLens Learn", "body": "Hệ thống đã sẵn sàng với 14 bài giảng 2 chế độ và ngân hàng câu hỏi Roguelike.", "read": false, "createdAt": "2026-12-01T07:30:00.000Z" }
+  ],
+  "feedback": [
+    { "id": 1, "name": "Minh Anh (SV năm 2)", "email": "minhanh@tlu.edu.vn", "topic": "Ứng dụng Bayes trong lọc email spam và chẩn đoán y tế", "detail": "Mong có thêm ví dụ trực quan tính tỉ lệ dương tính giả khi bệnh hiếm gặp.", "status": "reviewed", "createdAt": "2026-11-24T13:00:00.000Z" },
+    { "id": 2, "name": "Quốc Bảo", "email": "quocbao@tlu.edu.vn", "topic": "A/B Testing giao diện web", "detail": "Thêm ví dụ liên hệ đời thường ở Bài 12 về kiểm định tỷ lệ click nút Mua ngay.", "status": "new", "createdAt": "2026-12-01T20:10:00.000Z" }
+  ],
+  "aiTutorLogs": []
+}

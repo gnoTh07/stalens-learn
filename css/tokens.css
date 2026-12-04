@@ -1,0 +1,117 @@
+/* Design Tokens cho StatLens Learn — phong cách Sổ tay phòng thí nghiệm */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* Màu nền & bề mặt (Chế độ sáng) */
+  --bg-page: #f7f5ef;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #efece3;
+  --bg-elevated: #ffffff;
+  --bg-code: #f0ede4;
+
+  /* Màu chữ */
+  --text-primary: #1d2a44;
+  --text-secondary: #4a5872;
+  --text-muted: #6c7a91;
+  --text-inverse: #ffffff;
+
+  /* Màu nhấn & trạng thái */
+  --accent-primary: #0f8b8d;
+  --accent-primary-hover: #0b6f71;
+  --accent-primary-soft: rgba(15, 139, 141, 0.12);
+  --accent-game: #e8a33d;
+  --accent-game-hover: #cf8a25;
+  --accent-game-soft: rgba(232, 163, 61, 0.16);
+
+  --color-success: #2f9e6e;
+  --color-success-soft: rgba(47, 158, 110, 0.13);
+  --color-danger: #d64545;
+  --color-danger-soft: rgba(214, 69, 69, 0.13);
+  --color-warning: #d9822b;
+  --color-warning-soft: rgba(217, 130, 43, 0.14);
+  --color-info: #2d6cdf;
+  --color-info-soft: rgba(45, 108, 223, 0.12);
+
+  /* Đường viền & đổ bóng */
+  --border-color: #dcd6c8;
+  --border-strong: #c5bdb0;
+  --shadow-sm: 0 1px 2px rgba(29, 42, 68, 0.06);
+  --shadow-md: 0 6px 18px rgba(29, 42, 68, 0.08);
+  --shadow-lg: 0 16px 36px rgba(29, 42, 68, 0.14);
+
+  /* Font & Typography */
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+
+  /* Thang khoảng cách 4px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Bo góc & Layout */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --container-max: 1240px;
+  --header-height: 64px;
+
+  /* Z-index layers */
+  --z-sticky: 20;
+  --z-header: 40;
+  --z-popover: 60;
+  --z-drawer: 80;
+  --z-modal: 90;
+  --z-toast: 100;
+
+  --transition-fast: 150ms ease;
+  --transition-base: 220ms ease;
+}
+
+[data-theme='dark'] {
+  --bg-page: #121826;
+  --bg-surface: #1b2333;
+  --bg-surface-alt: #232d42;
+  --bg-elevated: #222c40;
+  --bg-code: #171f2e;
+
+  --text-primary: #e7ecf3;
+  --text-secondary: #b4c0d4;
+  --text-muted: #8a98b0;
+  --text-inverse: #0f1724;
+
+  --accent-primary: #25b8ba;
+  --accent-primary-hover: #35cfd1;
+  --accent-primary-soft: rgba(37, 184, 186, 0.16);
+  --accent-game: #f0b24e;
+  --accent-game-hover: #f7c46d;
+  --accent-game-soft: rgba(240, 178, 78, 0.18);
+
+  --color-success: #45c48c;
+  --color-success-soft: rgba(69, 196, 140, 0.16);
+  --color-danger: #f06565;
+  --color-danger-soft: rgba(240, 101, 101, 0.16);
+  --color-warning: #f09e48;
+  --color-warning-soft: rgba(240, 158, 72, 0.16);
+  --color-info: #6298f5;
+  --color-info-soft: rgba(98, 152, 245, 0.16);
+
+  --border-color: #2e3b54;
+  --border-strong: #3f5070;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 16px 38px rgba(0, 0, 0, 0.5);
+}

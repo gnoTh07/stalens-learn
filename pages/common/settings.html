@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cài đặt — StatLens Learn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="common-settings" data-role="any">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Cài đặt hệ thống cá nhân</h1>
+          <p class="page-subtitle">Tùy chỉnh giao diện, chế độ đọc bài giảng mặc định và quản lý dữ liệu mẫu.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <section class="card">
+          <h2 class="card-title mb-4">Tùy chọn hiển thị &amp; học tập</h2>
+          <form id="settings-form">
+            <div class="form-group">
+              <label class="form-label" for="pref-theme">Chế độ màu giao diện</label>
+              <select class="form-select" id="pref-theme" name="theme">
+                <option value="light">☀️ Sáng (Sổ tay giấy)</option>
+                <option value="dark">🌙 Tối (Bảo vệ mắt)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="pref-lesson-mode">Chế độ bài giảng mặc định</label>
+              <select class="form-select" id="pref-lesson-mode" name="lessonMode">
+                <option value="formal">📘 Học thuật (kèm nút 💡 Liên hệ đời thường dưới mỗi mục)</option>
+                <option value="everyday">☕ Đời thường (diễn giải gần gũi toàn bài)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="pref-anim">Tốc độ hiệu ứng mô phỏng Mini Game</label>
+              <select class="form-select" id="pref-anim" name="gameAnim">
+                <option value="normal">Bình thường (≤ 600ms)</option>
+                <option value="fast">Nhanh (tức thì, không chờ animation)</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Lưu cài đặt</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title mb-4">Nguồn dữ liệu &amp; Khôi phục</h2>
+          <p class="text-sm text-muted mb-4">
+            Trạng thái kết nối hiện tại: <strong id="api-mode-badge" class="badge badge-info">Đang kiểm tra...</strong>
+          </p>
+          <p class="text-sm text-muted mb-4">
+            Khi chạy không có JSON Server, mọi thao tác CRUD được lưu tại <code>LocalStorage</code> của trình duyệt.
+            Bạn có thể khôi phục toàn bộ dữ liệu về bản mẫu ban đầu từ <code>db.json</code> bất kỳ lúc nào.
+          </p>
+          <button type="button" class="btn btn-danger" id="btn-reset-db">Khôi phục dữ liệu mẫu</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/common-settings.js"></script>
+</body>
+</html>

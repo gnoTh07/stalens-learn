@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập — StatLens Learn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="auth-login" data-role="any">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <section class="card auth-wrap">
+        <h1 class="page-title">Đăng nhập StatLens Learn</h1>
+        <p class="page-subtitle mb-4">Chọn tài khoản demo bên dưới hoặc nhập email &amp; mật khẩu.</p>
+
+        <div id="login-alert" class="alert alert-danger hidden" role="alert"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-input" id="email" name="email" type="email" required autocomplete="email" aria-describedby="err-email" placeholder="sv1@statlens.vn">
+            <span class="field-error" id="err-email"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Mật khẩu</label>
+            <input class="form-input" id="password" name="password" type="password" required autocomplete="current-password" aria-describedby="err-password" placeholder="••••••">
+            <span class="field-error" id="err-password"></span>
+          </div>
+
+          <div class="row-between mb-4 text-sm">
+            <a href="forgot-password.html">Quên mật khẩu?</a>
+            <a href="register.html">Chưa có tài khoản? Đăng ký</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" id="btn-submit-login">Đăng nhập</button>
+        </form>
+
+        <hr class="mt-6 mb-4">
+        <p class="text-xs text-muted mb-2"><strong>Đăng nhập nhanh (tài khoản mẫu, mật khẩu: <code>123456</code>):</strong></p>
+        <div class="demo-accounts">
+          <button type="button" class="btn btn-secondary btn-sm" data-demo-email="sv1@statlens.vn">👨‍🎓 Sinh viên (SV1)</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-demo-email="gv@statlens.vn">👩‍🏫 Giảng viên</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-demo-email="admin@statlens.vn">🛠️ Quản trị viên</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/auth-login.js"></script>
+</body>
+</html>

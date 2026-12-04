@@ -1,0 +1,74 @@
+/* Responsive breakpoints cho StatLens Learn: Desktop >=1024px, Tablet 768-1023px, Mobile <=767px */
+
+@media (max-width: 1023px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: var(--space-5) 0;
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 0 var(--space-4);
+  }
+
+  .page-main {
+    padding: var(--space-4) 0 var(--space-10);
+  }
+
+  .page-title {
+    font-size: var(--text-xl);
+  }
+
+  .hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .hero p {
+    font-size: var(--text-base);
+  }
+
+  .grid-4,
+  .grid-3,
+  .grid-2,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-accounts {
+    grid-template-columns: 1fr;
+  }
+
+  .user-pill .user-name {
+    display: none;
+  }
+
+  .toolbar .form-input,
+  .toolbar .form-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .toast-container {
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: var(--space-3);
+    max-width: none;
+  }
+}
