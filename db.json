@@ -1,8 +1,8 @@
 {
   "meta": {
-    "seedVersion": 4,
+    "seedVersion": 5,
     "projectName": "StatLens Learn",
-    "updatedAt": "2026-12-04T17:46:49.692Z"
+    "updatedAt": "2026-12-04T18:31:13.582Z"
   },
   "users": [
     {
@@ -7310,86 +7310,296 @@
     {
       "id": 1,
       "lessonId": 11,
+      "sectionKey": "11.2",
+      "testType": "mean_z",
       "title": "Kiểm định chiều cao trung bình sinh viên",
-      "prompt": "Một khảo sát trước đây cho rằng chiều cao trung bình sinh viên là 170 cm với độ lệch chuẩn đã biết σ = 5 cm. Lấy mẫu 25 sinh viên thu được trung bình mẫu x̄ = 168,2 cm. Kiểm định với mức ý nghĩa α = 0,05 xem chiều cao trung bình có khác 170 cm không.",
-      "hypothesis": "H0: μ = 170, H1: μ ≠ 170",
-      "mu0": 170,
-      "sampleMean": 168.2,
-      "sigma": 5,
-      "n": 25,
+      "prompt": "Một khảo sát trước đây cho rằng chiều cao trung bình sinh viên là $170\\text{ cm}$ với độ lệch chuẩn tổng thể đã biết $\\sigma = 5\\text{ cm}$. Lấy mẫu $n = 25$ sinh viên thu được $\\overline{x} = 168,2\\text{ cm}$. Với mức ý nghĩa $\\alpha = 0,05$, hãy kiểm định xem chiều cao trung bình có khác $170\\text{ cm}$ không.",
       "alpha": 0.05,
       "tail": "two",
-      "sigmaKnown": true,
-      "answerSteps": [
-        "Bước 1: Đặt cặp giả thuyết H0: μ = 170, H1: μ ≠ 170 (kiểm định 2 phía).",
-        "Bước 2: Mức ý nghĩa α = 0,05 → z_{α/2} = 1,96.",
-        "Bước 3: Tính thống kê kiểm định z = (168,2 - 170) / (5 / √25) = -1,80.",
-        "Bước 4: Vì |z| = 1,80 < 1,96 (p-value ≈ 0,0719 > 0,05) nên z không rơi vào miền bác bỏ.",
-        "Bước 5: Kết luận chưa đủ cơ sở bác bỏ H0 ở mức ý nghĩa 5%."
-      ],
+      "params": {
+        "mu0": 170,
+        "mean": 168.2,
+        "sd": 5,
+        "n": 25,
+        "sigmaKnown": true
+      },
+      "source": "authored",
+      "expected": {
+        "statistic": -1.8,
+        "reject": false
+      },
       "status": "active"
     },
     {
       "id": 2,
       "lessonId": 11,
+      "sectionKey": "11.2",
+      "testType": "mean_t",
       "title": "Kiểm định thời gian giao đồ ăn trung bình",
-      "prompt": "Ứng dụng cam kết giao hàng trung bình không quá 20 phút. Đo 16 đơn thấy x̄ = 22,5 phút, s = 4 phút (chưa biết σ). Kiểm định ở mức α = 0,05 xem thời gian giao thực tế có lớn hơn 20 phút không.",
-      "hypothesis": "H0: μ = 20, H1: μ > 20",
-      "mu0": 20,
-      "sampleMean": 22.5,
-      "sigma": 4,
-      "n": 16,
+      "prompt": "Ứng dụng cam kết giao hàng trung bình là $20$ phút. Đo ngẫu nhiên $n = 16$ đơn thấy $\\overline{x} = 22,5$ phút, độ lệch chuẩn mẫu $s = 4$ phút (chưa biết $\\sigma$, tổng thể xấp xỉ chuẩn). Với mức ý nghĩa $\\alpha = 0,05$, kiểm định xem thời gian giao thực tế có lớn hơn $20$ phút không.",
       "alpha": 0.05,
       "tail": "right",
-      "sigmaKnown": false,
-      "answerSteps": [
-        "Bước 1: Đặt H0: μ = 20, H1: μ > 20 (kiểm định phía phải).",
-        "Bước 2: Chưa biết σ, n = 16 < 30 → dùng phân phối Student t với df = 15, t_{0,05;15} ≈ 1,753.",
-        "Bước 3: Tính t = (22,5 - 20) / (4 / √16) = 2,50.",
-        "Bước 4: Vì t = 2,50 > 1,753 (p-value ≈ 0,0122 < 0,05) nên bác bỏ H0.",
-        "Bước 5: Có đủ bằng chứng thống kê cho thấy thời gian giao thực tế lớn hơn 20 phút."
-      ],
+      "params": {
+        "mu0": 20,
+        "mean": 22.5,
+        "sd": 4,
+        "n": 16
+      },
+      "source": "authored",
+      "expected": {
+        "statistic": 2.5,
+        "reject": true
+      },
       "status": "active"
     },
     {
       "id": 3,
-      "lessonId": 9,
-      "title": "Ước lượng điểm thi trung bình lớp CNTT",
-      "prompt": "Lấy mẫu 36 sinh viên có điểm trung bình x̄ = 7,4 và độ lệch chuẩn mẫu s = 1,2. Xây dựng khoảng tin cậy 95% cho điểm trung bình toàn khóa.",
-      "hypothesis": "H0: μ = 7,0, H1: μ ≠ 7,0",
-      "mu0": 7,
-      "sampleMean": 7.4,
-      "sigma": 1.2,
-      "n": 36,
+      "lessonId": 11,
+      "sectionKey": "11.2",
+      "testType": "mean_z",
+      "title": "Kiểm định điểm thi trung bình lớp CNTT",
+      "prompt": "Kỳ vọng điểm thi môn XSTK toàn khóa là $7,0$. Lấy mẫu cỡ lớn $n = 36$ sinh viên lớp CNTT thu được $\\overline{x} = 7,4$ và độ lệch chuẩn mẫu $s = 1,2$. Với mức ý nghĩa $\\alpha = 0,05$, kiểm định xem điểm trung bình có khác $7,0$ không.",
       "alpha": 0.05,
       "tail": "two",
-      "sigmaKnown": true,
-      "answerSteps": [
-        "Cỡ mẫu lớn n = 36 ≥ 30 nên dùng z_{0,025} = 1,96.",
-        "Sai số biên ε = 1,96 × (1,2 / √36) = 0,392.",
-        "Khoảng tin cậy 95%: (7,008 ; 7,792)."
-      ],
+      "params": {
+        "mu0": 7,
+        "mean": 7.4,
+        "sd": 1.2,
+        "n": 36,
+        "sigmaKnown": false
+      },
+      "source": "authored",
+      "expected": {
+        "statistic": 2,
+        "reject": true
+      },
       "status": "active"
     },
     {
       "id": 4,
-      "lessonId": 12,
-      "title": "Kiểm định độ trễ API dưới 120ms",
-      "prompt": "Đội backend mục tiêu độ trễ trung bình μ = 120 ms (σ = 15 ms). Đo 49 request thu được x̄ = 125 ms. Kiểm định ở α = 0,05 xem độ trễ có vượt 120 ms không.",
-      "hypothesis": "H0: μ = 120, H1: μ > 120",
-      "mu0": 120,
-      "sampleMean": 125,
-      "sigma": 15,
-      "n": 49,
+      "lessonId": 11,
+      "sectionKey": "11.2",
+      "testType": "mean_z",
+      "title": "Kiểm định độ trễ phản hồi API vượt 120ms",
+      "prompt": "Đội backend đặt mục tiêu độ trễ trung bình $\\mu = 120\\text{ ms}$ (biết $\\sigma = 15\\text{ ms}$). Đo ngẫu nhiên $n = 49$ request thu được $\\overline{x} = 125\\text{ ms}$. Với mức ý nghĩa $\\alpha = 0,05$, có thể kết luận độ trễ thực tế lớn hơn $120\\text{ ms}$ không?",
       "alpha": 0.05,
       "tail": "right",
-      "sigmaKnown": true,
-      "answerSteps": [
-        "Đặt H0: μ = 120, H1: μ > 120.",
-        "z_{0,05} = 1,645.",
-        "z = (125 - 120) / (15 / 7) = 2,333.",
-        "Vì 2,333 > 1,645 (p-value ≈ 0,0098 < 0,05) → bác bỏ H0, độ trễ đã vượt mức mục tiêu."
-      ],
+      "params": {
+        "mu0": 120,
+        "mean": 125,
+        "sd": 15,
+        "n": 49,
+        "sigmaKnown": true
+      },
+      "source": "authored",
+      "expected": {
+        "statistic": 2.333,
+        "reject": true
+      },
+      "status": "active"
+    },
+    {
+      "id": 5,
+      "lessonId": 11,
+      "sectionKey": "11.2",
+      "testType": "mean_z",
+      "title": "Dây câu chịu lực (Bài 11.2.1)",
+      "prompt": "Một nhà sản xuất khẳng định khối lượng trung bình của dây câu có thể chịu là $8\\text{ kg}$, với độ lệch chuẩn $\\sigma = 0,5\\text{ kg}$. Kiểm tra ngẫu nhiên $50$ dây thấy khối lượng trung bình là $7,8\\text{ kg}$. Hãy kiểm định khẳng định của nhà sản xuất với mức ý nghĩa $\\alpha = 0,01$.",
+      "alpha": 0.01,
+      "tail": "two",
+      "params": {
+        "mu0": 8,
+        "mean": 7.8,
+        "sd": 0.5,
+        "n": 50,
+        "sigmaKnown": true
+      },
+      "source": "baigiang",
+      "expected": {
+        "statistic": -2.828,
+        "reject": true
+      },
+      "status": "active"
+    },
+    {
+      "id": 6,
+      "lessonId": 11,
+      "sectionKey": "11.2",
+      "testType": "mean_t",
+      "title": "Điện năng máy hút bụi (Bài 11.2.2)",
+      "prompt": "Một báo cáo khẳng định mỗi máy hút bụi tiêu thụ $46\\text{ kWh/năm}$. Từ một mẫu gồm $12$ gia đình, máy hút bụi tiêu thụ trung bình $42\\text{ kWh/năm}$ với độ lệch chuẩn mẫu $s = 11,9\\text{ kWh}$. Với mức ý nghĩa $\\alpha = 0,05$, có thể cho rằng mức tiêu thụ thực tế nhỏ hơn $46\\text{ kWh/năm}$ không?",
+      "alpha": 0.05,
+      "tail": "left",
+      "params": {
+        "mu0": 46,
+        "mean": 42,
+        "sd": 11.9,
+        "n": 12
+      },
+      "source": "baigiang",
+      "expected": {
+        "statistic": -1.164,
+        "reject": false
+      },
+      "status": "active"
+    },
+    {
+      "id": 7,
+      "lessonId": 11,
+      "sectionKey": "11.2",
+      "testType": "mean_z",
+      "title": "Tuổi thọ trung bình (Bài 11.2.3)",
+      "prompt": "Một mẫu ngẫu nhiên gồm $100$ giấy báo tử cho thấy tuổi thọ trung bình là $71,8$ năm, độ lệch chuẩn là $8,9$ năm. Với mức ý nghĩa $\\alpha = 0,05$, có thể cho rằng tuổi thọ trung bình hiện nay lớn hơn $70$ năm không?",
+      "alpha": 0.05,
+      "tail": "right",
+      "params": {
+        "mu0": 70,
+        "mean": 71.8,
+        "sd": 8.9,
+        "n": 100,
+        "sigmaKnown": true
+      },
+      "source": "baigiang",
+      "expected": {
+        "statistic": 2.022,
+        "reject": true
+      },
+      "status": "active"
+    },
+    {
+      "id": 8,
+      "lessonId": 11,
+      "sectionKey": "11.3",
+      "testType": "mean_diff_z",
+      "title": "So sánh chất lượng hai tổng thể (Bài 11.3.1)",
+      "prompt": "Mẫu 1 từ tổng thể A có $n_1 = 25, \\sigma_1 = 5, \\overline{x}_1 = 80$. Mẫu 2 từ tổng thể B có $n_2 = 6, \\sigma_2 = 3, \\overline{x}_2 = 75$. Kiểm định giả thuyết rằng không có sự sai khác về chất lượng giữa hai tổng thể ($\\mu_1 - \\mu_2 = 0$) với mức ý nghĩa $\\alpha = 0,05$.",
+      "alpha": 0.05,
+      "tail": "two",
+      "params": {
+        "d0": 0,
+        "mean1": 80,
+        "sd1": 5,
+        "n1": 25,
+        "mean2": 75,
+        "sd2": 3,
+        "n2": 6
+      },
+      "source": "baigiang",
+      "expected": {
+        "statistic": 3.162,
+        "reject": true
+      },
+      "status": "active"
+    },
+    {
+      "id": 9,
+      "lessonId": 11,
+      "sectionKey": "11.3",
+      "testType": "mean_diff_t_pooled",
+      "title": "Độ mài mòn hai loại kim loại (Bài 11.3.2)",
+      "prompt": "Kiểm tra $12$ miếng kim loại I có trung bình mài mòn $84$, độ lệch chuẩn mẫu $s_1 = 4$; $10$ miếng kim loại II có trung bình $81$, độ lệch chuẩn mẫu $s_2 = 5$ (giả sử $\\sigma_1 = \\sigma_2$). Với mức ý nghĩa $\\alpha = 0,05$, mức độ mài mòn của kim loại I có lớn hơn kim loại II không?",
+      "alpha": 0.05,
+      "tail": "right",
+      "params": {
+        "d0": 0,
+        "mean1": 84,
+        "sd1": 4,
+        "n1": 12,
+        "mean2": 81,
+        "sd2": 5,
+        "n2": 10
+      },
+      "source": "baigiang",
+      "expected": {
+        "statistic": 1.565,
+        "reject": false
+      },
+      "status": "active"
+    },
+    {
+      "id": 10,
+      "lessonId": 12,
+      "sectionKey": "12.1",
+      "testType": "prop_1",
+      "title": "Hiệu quả thuốc an thần mới (Bài 12.1)",
+      "prompt": "Loại thuốc an thần cũ chỉ có tác động tới $60\\%$ người sử dụng. Thử nghiệm thuốc mới với $100$ người thấy có tác dụng với $70$ người. Có thể tin rằng thuốc mới tốt hơn loại cũ với mức ý nghĩa $\\alpha = 0,04$ không?",
+      "alpha": 0.04,
+      "tail": "right",
+      "params": {
+        "p0": 0.6,
+        "x": 70,
+        "n": 100
+      },
+      "source": "baigiang",
+      "expected": {
+        "statistic": 2.041,
+        "reject": true
+      },
+      "status": "active"
+    },
+    {
+      "id": 11,
+      "lessonId": 12,
+      "sectionKey": "12.1",
+      "testType": "prop_1",
+      "title": "Tỷ lệ mắc sốt xuất huyết (Bài 12.1)",
+      "prompt": "Một nhà nghiên cứu khẳng định tỷ lệ mắc sốt xuất huyết ở khu vực cùng lắm là $1,5\\%$. Khảo sát $1000$ người thấy có $20$ người mắc. Kiểm định xem tỷ lệ thực tế có lớn hơn $1,5\\%$ hay không với mức ý nghĩa $\\alpha = 0,05$.",
+      "alpha": 0.05,
+      "tail": "right",
+      "params": {
+        "p0": 0.015,
+        "x": 20,
+        "n": 1000
+      },
+      "source": "baigiang",
+      "expected": {
+        "statistic": 1.301,
+        "reject": false
+      },
+      "status": "active"
+    },
+    {
+      "id": 12,
+      "lessonId": 12,
+      "sectionKey": "12.2",
+      "testType": "prop_diff",
+      "title": "Ý kiến cử tri thành phố và ngoại ô (Bài 12.2)",
+      "prompt": "Có $120/200$ cử tri trong thành phố đồng ý xây nhà máy hóa chất và $240/500$ cử tri ở ngoại ô đồng ý. Có thể cho rằng tỷ lệ đồng ý ở hai nơi là khác nhau với mức ý nghĩa $\\alpha = 0,025$ không?",
+      "alpha": 0.025,
+      "tail": "two",
+      "params": {
+        "x1": 120,
+        "n1": 200,
+        "x2": 240,
+        "n2": 500
+      },
+      "source": "baigiang",
+      "expected": {
+        "statistic": 2.87,
+        "reject": true
+      },
+      "status": "active"
+    },
+    {
+      "id": 13,
+      "lessonId": 12,
+      "sectionKey": "12.2",
+      "testType": "prop_diff",
+      "title": "Tỷ lệ đỗ đại học hai trường THPT (Bài 12.2)",
+      "prompt": "Thống kê đỗ đại học của hai trường THPT: Trường A có $120/150$ học sinh đỗ; Trường B có $165/200$ học sinh đỗ. Với mức ý nghĩa $\\alpha = 0,02$, có thể khẳng định trường A có tỷ lệ đỗ đại học thấp hơn trường B không?",
+      "alpha": 0.02,
+      "tail": "left",
+      "params": {
+        "x1": 120,
+        "n1": 150,
+        "x2": 165,
+        "n2": 200
+      },
+      "source": "baigiang",
+      "expected": {
+        "statistic": -0.595,
+        "reject": false
+      },
       "status": "active"
     }
   ],

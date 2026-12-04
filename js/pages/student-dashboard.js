@@ -13,12 +13,14 @@ if (session) greetingEl.textContent = `Xin chào, ${session.name}`;
 async function init() {
   renderLoading(root, 6);
   try {
-    const [progress, runs, questions, submissions] = await Promise.all([
+    const [progress, runs, questions, submissions, exercises] = await Promise.all([
       api.list('progress', { filter: { userId: session.id } }),
       api.list('gameRuns', { filter: { userId: session.id }, sort: '-createdAt' }),
       api.list('quizQuestions'),
-      api.list('submissions', { filter: { userId: session.id }, sort: '-createdAt' })
+      api.list('submissions', { filter: { userId: session.id }, sort: '-createdAt' }),
+      api.list('exercises')
     ]);
+    const exMap = new Map(exercises.map((e) => [Number(e.id), e.title]));
 
     const completedCount = progress.filter((p) => p.status === 'completed').length;
     const bestScore = runs.length ? Math.max(...runs.map((r) => Number(r.score) || 0)) : 0;
@@ -70,7 +72,7 @@ async function init() {
           <tbody>
             ${submissions.slice(0, 5).map((s) => `
               <tr>
-                <td>Bài kiểm định #${s.exerciseId}</td>
+                <td>${escapeHtml(exMap.get(Number(s.exerciseId)) || `Bài kiểm định #${s.exerciseId}`)}</td>
                 <td><span class="badge ${subStatusBadge[s.status] || ''}">${subStatusLabel[s.status] || s.status}</span></td>
                 <td class="mono">${s.score !== null && s.score !== undefined ? `${s.score}/10` : '—'}</td>
                 <td class="text-xs">${escapeHtml(s.feedback || 'Chờ giảng viên nhận xét')}</td>
@@ -121,6 +123,19 @@ async function init() {
           ${recentRunsHtml}
         </section>
       </div>
+
+      <section class="card">
+        <div class="row-between mb-4">
+          <h2 class="card-title">🧪 Công cụ học tập &amp; Phòng thí nghiệm</h2>
+          <span class="text-xs text-muted">Thực hành trực quan đi kèm 14 bài giảng</span>
+        </div>
+        <div class="grid grid-4">
+          <a class="btn btn-outline" href="distribution-explorer.html">📈 Distribution Explorer</a>
+          <a class="btn btn-outline" href="stats-calculator.html">🧮 Máy tính thống kê</a>
+          <a class="btn btn-outline" href="hypothesis-test.html">⚖️ Kiểm định 5 bước</a>
+          <a class="btn btn-outline" href="formula-reference.html">🃏 Công thức &amp; Bảng tra</a>
+        </div>
+      </section>
 
       <section class="card">
         <div class="row-between mb-2">

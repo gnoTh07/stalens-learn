@@ -16,7 +16,7 @@ Tech stack: **HTML5 ngữ nghĩa + CSS3 thuần (Design Tokens Sáng/Tối) + Ja
    - **Gợi ý Bayes:** Tốn 10đ + 1 lượt, mở manh mối cập nhật; sinh viên **tự bấm gạch bỏ tối đa 2 đáp án vô lý** (hệ thống không tự loại) để nhận thưởng **Thám tử Bayes (+5đ)**.
    - **Rút thẻ Roguelike sau mỗi 5 câu (câu 5, 10, 15):** Lật chọn 1 trong 3 thẻ hồi lượt trợ giúp (kiến trúc mở rộng qua `effectHandlers`).
 4. **Đầy đủ 4 vai trò & phòng thí nghiệm trực quan:**
-   - Distribution Explorer (4 phân phối SVG), Stats Calculator (giải từng bước KaTeX), Kiểm định giả thuyết 5 bước, Flashcard 20 công thức + bảng tra Z/t/χ² tính trực tiếp, và bộ công cụ quản trị cho Giảng viên & Quản trị viên.
+   - Distribution Explorer (4 phân phối SVG), Stats Calculator (giải từng bước KaTeX), **Kiểm định giả thuyết 5 bước chấm tự động** (13 bài phủ đủ 6 dạng từ Bài 11–12, kèm nộp bài cho Giảng viên), Flashcard 20 công thức + bảng tra Z/t/χ² tính trực tiếp, và bộ công cụ quản trị cho Giảng viên & Quản trị viên.
 
 ## Cách chạy dự án trên máy cá nhân
 
@@ -52,6 +52,7 @@ Trang đăng nhập có sẵn 3 nút **Đăng nhập nhanh** cho Sinh viên, Gi�
 - `node scripts/build-lessons.mjs` — Parse 2 file bài giảng nguồn → `data/lessons.json` + merge `db.json`.
 - `node scripts/test-engine.mjs` — Unit test logic thuần của `quiz-engine.js` với seed cố định.
 - `node scripts/verify-quiz.mjs` — Kiểm tra schema 68 câu hỏi và chạy 100.000 lần mô phỏng Monte Carlo đối chiếu đáp án (thêm `--write` để ghi vào `db.json`).
+- `node scripts/verify-exercises.mjs` — Kiểm tra 13 bài tập kiểm định giả thuyết (6 dạng, 5 bước/bài) và độ chính xác bảng phân vị (thêm `--write` để ghi vào `db.json`).
 - `node scripts/check-links.mjs` — Kiểm tra toàn bộ liên kết nội bộ trong HTML và JS.
 
 ## Backlog mở rộng thẻ Roguelike (cho phiên bản sau MVP)

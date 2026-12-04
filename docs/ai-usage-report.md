@@ -13,11 +13,13 @@ Tài liệu này thực hiện theo mục 21 của `docs/source/detai.md`, ghi n
    - 14 bài giảng gốc (39 mục) được trích xuất nguyên văn từ `docs/source/baigiang.md` và `baigiang_doithuong.md` bằng `scripts/build-lessons.mjs`.
    - Trong 139 block có hộp **💡 Liên hệ đời thường**: **17 đoạn** trích từ bản đời thường (`source: "doithuong"`) và **122 đoạn** do AI biên soạn bổ sung (`source: "authored"`, hiển thị nhãn *"Biên soạn bổ sung"* ngay trên giao diện) — sinh viên cần rà soát lại độ chính xác sư phạm.
    - **68 câu hỏi Mini Game** trong `data/quiz-seed.json` được AI biên soạn dựa trên các ví dụ và bài tập có thật trong giáo trình — sinh viên cần kiểm tra lại đề bài và lời giải trước khi công bố chính thức.
+   - **13 bài tập kiểm định giả thuyết** trong `data/exercises-seed.json` phủ đủ 6 dạng kiểm định (gồm **9 bài** lấy trực tiếp từ ví dụ Bài 11–12 trong giáo trình và **4 bài** biên soạn bổ sung), đã được kiểm chứng tự động bằng `scripts/verify-exercises.mjs`.
 
 ## 3. Cách kiểm chứng kỹ thuật & toán học đã thực hiện
 - **Kiểm chứng bài giảng & Smart Wiki (`node scripts/build-lessons.mjs`):** Khẳng định ghép đủ 14/14 bài, 39/39 mục (100%), 0 lỗi thiếu `realLife`, 456 thẻ `wiki-term` render sạch không vỡ LaTeX.
 - **Kiểm chứng logic Mini Game (`node scripts/test-engine.mjs`):** 4/4 bộ unit test với seed cố định pass (trừ điểm/lượt đúng, không âm, Bayes không tự loại đáp án, thưởng Thám tử Bayes +5, rút thẻ đúng sau câu 5/10/15, hết 3 mạng kết thúc run).
 - **Kiểm chứng toán học 68 câu hỏi (`node scripts/verify-quiz.mjs`):** Kiểm tra toàn bộ schema, đối chiếu `sectionKey`, và chạy **100.000 lần mô phỏng Monte Carlo thật** cho toàn bộ 24 câu có mô phỏng — tất cả đạt sai lệch `|estimate - expected| ≤ 0.01` và khớp đáp án số `≤ 0.0005`.
+- **Kiểm chứng bài tập kiểm định 5 bước (`node scripts/verify-exercises.mjs`):** Đối chiếu kết quả tính của `hypothesis-engine.js` trên toàn bộ 13 bài (sai lệch `≤ 0,01`), kiểm tra độ chính xác hàm phân vị `z(0,025)=1,960` và `t(0,05;20)=1,725`, kiểm tra đủ 6 dạng bài và 5 câu hỏi mỗi bài.
 - **Kiểm chứng liên kết & trình duyệt:** Chạy `node scripts/check-links.mjs`, `node --check` toàn bộ tệp JS, kiểm tra không có `style="` trong HTML và smoke-test trực tiếp trên trình duyệt tại `http://localhost:5500`.
 
 ## 4. Phân biệt tính năng THẬT vs MÔ PHỎNG (Mock)
