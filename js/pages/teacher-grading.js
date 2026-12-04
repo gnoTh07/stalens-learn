@@ -31,12 +31,18 @@ function renderList() {
       <p class="text-sm mb-2">
         Thống kê SV tính: <strong class="mono">${s.computedStat}</strong> · p-value máy: <span class="mono">${s.pValue}</span> ·
         Quyết định: <strong>${s.decision === 'reject_h0' ? 'Bác bỏ H₀' : 'Không bác bỏ H₀'}</strong>
+        ${s.autoScore !== undefined ? ` · <span class="badge badge-info mono">Điểm tự chấm: ${s.autoScore}/10</span>` : ''}
       </p>
+      ${Array.isArray(s.stepResults) && s.stepResults.length ? `
+        <p class="text-xs text-muted mb-2 mono">
+          Kết quả 5 bước: ${s.stepResults.map((r) => `B${r.step}: ${r.correct ? '✓' : '✗'}`).join(' | ')}
+        </p>
+      ` : ''}
       <p class="alert text-sm mb-4"><strong>Suy luận của SV:</strong> ${escapeHtml(s.explanation)}</p>
       <form class="form-row" data-grade-form="${s.id}">
         <div class="form-group">
           <label class="form-label" for="sc-${s.id}">Điểm (0–10)</label>
-          <input class="form-input mono" id="sc-${s.id}" name="score" type="number" min="0" max="10" step="0.5" value="${s.score ?? 8}" required>
+          <input class="form-input mono" id="sc-${s.id}" name="score" type="number" min="0" max="10" step="0.5" value="${s.score ?? s.autoScore ?? 8}" required>
         </div>
         <div class="form-group">
           <label class="form-label" for="st-${s.id}">Kết quả</label>

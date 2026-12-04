@@ -127,3 +127,130 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Trang Kiểm định giả thuyết 5 bước */
+.ht-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.ht-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 680px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.ht-item {
+  width: 100%;
+  text-align: left;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-page);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.ht-item:hover {
+  border-color: var(--accent-primary);
+}
+
+.ht-item.active {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+}
+
+.ht-stepper-bar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+
+.ht-step-pill {
+  text-align: center;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-page);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.ht-step-pill.current {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+}
+
+.ht-step-pill.ok {
+  border-color: var(--color-success);
+  color: var(--color-success);
+  background: var(--color-success-soft);
+}
+
+.ht-step-pill.bad {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.ht-step-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-page);
+  margin-bottom: var(--space-3);
+}
+
+.ht-step-card.locked {
+  opacity: 0.55;
+}
+
+.ht-radio-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+.ht-radio-opt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  cursor: pointer;
+}
+
+.ht-radio-opt.is-right {
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+}
+
+.ht-radio-opt.is-wrong {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+@media (max-width: 1023px) {
+  .ht-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ht-list {
+    max-height: 280px;
+  }
+
+  .ht-stepper-bar {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

@@ -16,50 +16,43 @@
     <div class="container">
       <div class="page-header">
         <div>
-          <h1 class="page-title">Bài tập Kiểm định giả thuyết (5 bước)</h1>
-          <p class="page-subtitle">Chọn bài tập, tính thống kê kiểm định, ra quyết định bác bỏ/giữ H₀ và đối chiếu lời giải 5 bước.</p>
+          <h1 class="page-title">Luyện tập Kiểm định giả thuyết (5 bước chấm ngay)</h1>
+          <p class="page-subtitle">13 bài tập phủ đủ 6 dạng kiểm định (Bài 11–12): làm từng bước, máy chấm ngay và nộp cho Giảng viên.</p>
+        </div>
+        <div class="page-actions">
+          <span class="badge badge-primary mono" id="ht-progress-badge">Đã nộp 0/13 bài</span>
         </div>
       </div>
 
-      <div class="grid grid-2">
-        <section class="card">
+      <section class="card mb-4">
+        <div class="row-between mb-2">
+          <strong>Tiến độ luyện tập Kiểm định giả thuyết</strong>
+          <span class="mono text-sm" id="ht-progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="ht-progress-fill"></div>
+        </div>
+      </section>
+
+      <div class="ht-layout">
+        <aside class="card" aria-label="Danh sách bài tập kiểm định">
+          <h2 class="card-title mb-2">Danh sách bài tập</h2>
           <div class="form-group">
-            <label class="form-label" for="ex-select">Chọn bài tập kiểm định</label>
-            <select class="form-select" id="ex-select"></select>
+            <select class="form-select" id="ht-filter-type" aria-label="Lọc theo dạng kiểm định">
+              <option value="all">Tất cả 6 dạng bài</option>
+            </select>
           </div>
-          <div id="ex-detail" class="alert alert-info"></div>
+          <div class="form-group">
+            <select class="form-select" id="ht-filter-status" aria-label="Lọc theo trạng thái làm bài">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="todo">Chưa nộp</option>
+              <option value="submitted">Đã nộp</option>
+            </select>
+          </div>
+          <div id="ht-exercise-list" class="ht-list"></div>
+        </aside>
 
-          <form id="ht-form" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label" for="ht-stat">Giá trị thống kê z / t bạn tính được</label>
-                <input class="form-input mono" id="ht-stat" name="computedStat" type="number" step="0.001" required aria-describedby="err-ht-stat" placeholder="VD: -1.80">
-                <span class="field-error" id="err-ht-stat"></span>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="ht-decision">Quyết định của bạn</label>
-                <select class="form-select" id="ht-decision" name="decision">
-                  <option value="reject_h0">Bác bỏ H₀ (đủ bằng chứng ủng hộ H₁)</option>
-                  <option value="keep_h0">Chưa đủ cơ sở bác bỏ H₀</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="ht-explain">Giải thích ngắn gọn suy luận (5 bước)</label>
-              <textarea class="form-textarea" id="ht-explain" name="explanation" required aria-describedby="err-ht-explain" placeholder="Nêu giá trị tới hạn / p-value và lý do đưa ra kết luận..."></textarea>
-              <span class="field-error" id="err-ht-explain"></span>
-            </div>
-            <div class="row">
-              <button type="submit" class="btn btn-primary">Nộp bài cho Giảng viên</button>
-              <button type="button" class="btn btn-outline" id="btn-check-steps">🔍 Kiểm tra 5 bước bằng máy</button>
-            </div>
-          </form>
-        </section>
-
-        <section class="card" id="ht-steps-panel">
-          <h2 class="card-title mb-2">Hướng dẫn kiểm định 5 bước</h2>
-          <p class="text-sm text-muted">Bấm <strong>"Kiểm tra 5 bước bằng máy"</strong> để xem máy tính thống kê giải chi tiết từng bước và tính p-value.</p>
-        </section>
+        <section class="card" id="ht-workspace"></section>
       </div>
 
       <section class="card mt-6">
