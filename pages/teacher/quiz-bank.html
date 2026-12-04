@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ngân hàng câu hỏi Mini Game — StatLens Learn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="teacher-quiz-bank" data-role="teacher">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Ngân hàng câu hỏi "Xúc Xắc Tri Thức"</h1>
+          <p class="page-subtitle">Quản lý câu hỏi trắc nghiệm, cấu hình Mô phỏng Monte Carlo, Gợi ý Bayes và chạy thử kiểm chứng 10.000 lần.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-add-q">+ Thêm câu hỏi</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input class="form-input toolbar-grow" id="qb-search" type="search" placeholder="Tìm theo mã câu, đề bài..." aria-label="Tìm câu hỏi">
+        <select class="form-select" id="qb-lesson" aria-label="Lọc theo bài"><option value="all">Tất cả 14 bài</option></select>
+        <select class="form-select" id="qb-diff" aria-label="Lọc theo độ khó">
+          <option value="all">Mọi độ khó</option>
+          <option value="1">Độ khó 1 ★</option>
+          <option value="2">Độ khó 2 ★★</option>
+          <option value="3">Độ khó 3 ★★★</option>
+          <option value="4">Độ khó 4 ★★★★</option>
+        </select>
+        <select class="form-select" id="qb-status" aria-label="Lọc theo trạng thái">
+          <option value="all">Mọi trạng thái</option>
+          <option value="active">Đang hoạt động</option>
+          <option value="disabled">Vô hiệu hóa</option>
+        </select>
+      </div>
+
+      <div id="qb-root"></div>
+    </div>
+  </main>
+
+  <div id="qb-modal" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="qb-modal-title">
+      <div class="modal-header">
+        <h2 class="card-title" id="qb-modal-title">Câu hỏi Mini Game</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="qb-close" aria-label="Đóng">×</button>
+      </div>
+      <form id="qb-form" novalidate>
+        <input type="hidden" name="editingId">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="qb-lid">Bài giảng (1–14)</label>
+            <input class="form-input" id="qb-lid" name="lessonId" type="number" min="1" max="14" value="1" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="qb-sec">Mục (sectionKey)</label>
+            <input class="form-input mono" id="qb-sec" name="sectionKey" value="1.1" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="qb-difficulty">Độ khó (1–4)</label>
+            <select class="form-select" id="qb-difficulty" name="difficulty">
+              <option value="1">1 — Cơ bản</option>
+              <option value="2">2 — Trung bình</option>
+              <option value="3">3 — Khá</option>
+              <option value="4">4 — Nâng cao</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="qb-answer">Đáp án đúng</label>
+            <select class="form-select" id="qb-answer" name="answer">
+              <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="qb-stem">Đề bài (hỗ trợ LaTeX $...$)</label>
+          <textarea class="form-textarea" id="qb-stem" name="stem" required aria-describedby="err-qb-stem"></textarea>
+          <span class="field-error" id="err-qb-stem"></span>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" for="opt-A">Đáp án A</label><input class="form-input" id="opt-A" name="optA" required></div>
+          <div class="form-group"><label class="form-label" for="opt-B">Đáp án B</label><input class="form-input" id="opt-B" name="optB" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" for="opt-C">Đáp án C</label><input class="form-input" id="opt-C" name="optC" required></div>
+          <div class="form-group"><label class="form-label" for="opt-D">Đáp án D</label><input class="form-input" id="opt-D" name="optD" required></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="qb-solution">Lời giải ngắn</label>
+          <textarea class="form-textarea" id="qb-solution" name="solution" required></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="qb-reallife">Liên hệ đời thường ngắn</label>
+          <input class="form-input" id="qb-reallife" name="realLife">
+        </div>
+        <div class="form-group">
+          <div class="row-between">
+            <label class="form-label" for="qb-sim">Cấu hình Simulation JSON (bỏ trống nếu câu lý thuyết)</label>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-test-sim">🧪 Chạy thử mô phỏng (10.000 lần)</button>
+          </div>
+          <textarea class="form-textarea mono" id="qb-sim" name="simulation" aria-describedby="err-qb-sim" placeholder='{"type":"coin","params":{"k":2,"p":0.5,"op":">=","target":1},"expected":0.75}'></textarea>
+          <span class="field-error" id="err-qb-sim"></span>
+          <div id="sim-test-output" class="alert alert-info hidden mt-2"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="qb-clue">Gợi ý Bayes — Manh mối cập nhật (bỏ trống nếu không dùng)</label>
+          <input class="form-input" id="qb-clue" name="bayesClue">
+        </div>
+        <div class="form-group">
+          <span class="form-label">Đáp án vô lý có thể loại (không được chọn đáp án đúng)</span>
+          <div class="row mt-2">
+            <label><input type="checkbox" name="elim" value="A"> A</label>
+            <label><input type="checkbox" name="elim" value="B"> B</label>
+            <label><input type="checkbox" name="elim" value="C"> C</label>
+            <label><input type="checkbox" name="elim" value="D"> D</label>
+          </div>
+          <span class="field-error" id="err-qb-elim"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="qb-bexp">Giải thích Bayes (Prior → Posterior)</label>
+          <input class="form-input" id="qb-bexp" name="bayesExp">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="qb-cancel">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu câu hỏi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/teacher-quiz-bank.js"></script>
+</body>
+</html>

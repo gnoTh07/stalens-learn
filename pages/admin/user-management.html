@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý người dùng — StatLens Learn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="admin-user-management" data-role="admin">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Quản lý Người dùng &amp; Phân quyền</h1>
+          <p class="page-subtitle">Tạo tài khoản mới, phân vai trò (Sinh viên / Giảng viên / Admin) và kích hoạt hoặc vô hiệu hóa tài khoản.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-add-user">+ Thêm tài khoản</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input class="form-input toolbar-grow" id="um-search" type="search" placeholder="Tìm theo tên, email, mã SV..." aria-label="Tìm người dùng">
+        <select class="form-select" id="um-role" aria-label="Lọc theo vai trò">
+          <option value="all">Tất cả vai trò</option>
+          <option value="student">Sinh viên</option>
+          <option value="teacher">Giảng viên</option>
+          <option value="admin">Quản trị viên</option>
+        </select>
+      </div>
+
+      <div id="um-root"></div>
+    </div>
+  </main>
+
+  <div id="um-modal" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="um-modal-title">
+      <div class="modal-header">
+        <h2 class="card-title" id="um-modal-title">Tài khoản người dùng</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="um-close" aria-label="Đóng">×</button>
+      </div>
+      <form id="um-form" novalidate>
+        <input type="hidden" name="editingId">
+        <div class="form-group">
+          <label class="form-label" for="um-name">Họ và tên</label>
+          <input class="form-input" id="um-name" name="name" required aria-describedby="err-um-name">
+          <span class="field-error" id="err-um-name"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="um-email">Email</label>
+          <input class="form-input" id="um-email" name="email" type="email" required aria-describedby="err-um-email">
+          <span class="field-error" id="err-um-email"></span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="um-role-in">Vai trò</label>
+            <select class="form-select" id="um-role-in" name="role">
+              <option value="student">Sinh viên</option>
+              <option value="teacher">Giảng viên</option>
+              <option value="admin">Quản trị viên</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="um-class">Lớp / Đơn vị</label>
+            <input class="form-input" id="um-class" name="className" value="65CNTT1">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="um-pass">Mật khẩu (bỏ trống khi sửa để giữ nguyên)</label>
+          <input class="form-input" id="um-pass" name="password" type="password" placeholder="Mặc định 123456">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="um-cancel">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu tài khoản</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/admin-user-management.js"></script>
+</body>
+</html>

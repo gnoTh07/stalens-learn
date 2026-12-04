@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm định giả thuyết 5 bước — StatLens Learn</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/charts.css">
+</head>
+<body data-page="student-hypothesis-test" data-role="student">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Bài tập Kiểm định giả thuyết (5 bước)</h1>
+          <p class="page-subtitle">Chọn bài tập, tính thống kê kiểm định, ra quyết định bác bỏ/giữ H₀ và đối chiếu lời giải 5 bước.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <section class="card">
+          <div class="form-group">
+            <label class="form-label" for="ex-select">Chọn bài tập kiểm định</label>
+            <select class="form-select" id="ex-select"></select>
+          </div>
+          <div id="ex-detail" class="alert alert-info"></div>
+
+          <form id="ht-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="ht-stat">Giá trị thống kê z / t bạn tính được</label>
+                <input class="form-input mono" id="ht-stat" name="computedStat" type="number" step="0.001" required aria-describedby="err-ht-stat" placeholder="VD: -1.80">
+                <span class="field-error" id="err-ht-stat"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ht-decision">Quyết định của bạn</label>
+                <select class="form-select" id="ht-decision" name="decision">
+                  <option value="reject_h0">Bác bỏ H₀ (đủ bằng chứng ủng hộ H₁)</option>
+                  <option value="keep_h0">Chưa đủ cơ sở bác bỏ H₀</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ht-explain">Giải thích ngắn gọn suy luận (5 bước)</label>
+              <textarea class="form-textarea" id="ht-explain" name="explanation" required aria-describedby="err-ht-explain" placeholder="Nêu giá trị tới hạn / p-value và lý do đưa ra kết luận..."></textarea>
+              <span class="field-error" id="err-ht-explain"></span>
+            </div>
+            <div class="row">
+              <button type="submit" class="btn btn-primary">Nộp bài cho Giảng viên</button>
+              <button type="button" class="btn btn-outline" id="btn-check-steps">🔍 Kiểm tra 5 bước bằng máy</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card" id="ht-steps-panel">
+          <h2 class="card-title mb-2">Hướng dẫn kiểm định 5 bước</h2>
+          <p class="text-sm text-muted">Bấm <strong>"Kiểm tra 5 bước bằng máy"</strong> để xem máy tính thống kê giải chi tiết từng bước và tính p-value.</p>
+        </section>
+      </div>
+
+      <section class="card mt-6">
+        <h2 class="card-title mb-4">Danh sách bài kiểm định bạn đã nộp</h2>
+        <div id="ht-submissions"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/student-hypothesis-test.js"></script>
+</body>
+</html>

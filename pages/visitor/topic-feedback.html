@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Góp ý chủ đề XSTK — StatLens Learn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="visitor-topic-feedback" data-role="any">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Góp ý chủ đề &amp; Ví dụ đời thường</h1>
+          <p class="page-subtitle">Đề xuất chủ đề Xác suất Thống kê hoặc tình huống đời sống/CNTT bạn muốn nhóm bổ sung.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <section class="card">
+          <h2 class="card-title mb-4">Gửi đề xuất mới</h2>
+          <form id="feedback-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="fb-name">Tên của bạn</label>
+              <input class="form-input" id="fb-name" name="name" required aria-describedby="err-fb-name" placeholder="Nguyễn Văn A">
+              <span class="field-error" id="err-fb-name"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fb-email">Email liên hệ</label>
+              <input class="form-input" id="fb-email" name="email" type="email" required aria-describedby="err-fb-email" placeholder="ban@tlu.edu.vn">
+              <span class="field-error" id="err-fb-email"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fb-topic">Chủ đề đề xuất</label>
+              <input class="form-input" id="fb-topic" name="topic" required aria-describedby="err-fb-topic" placeholder="VD: Ứng dụng phân phối Poisson trong hàng đợi server">
+              <span class="field-error" id="err-fb-topic"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fb-detail">Mô tả chi tiết</label>
+              <textarea class="form-textarea" id="fb-detail" name="detail" required aria-describedby="err-fb-detail" placeholder="Bạn muốn thấy ví dụ đời thường hoặc mô phỏng gì?"></textarea>
+              <span class="field-error" id="err-fb-detail"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Gửi góp ý</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title mb-4">Các góp ý gần đây</h2>
+          <div id="feedback-list" class="stack"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/visitor-topic-feedback.js"></script>
+</body>
+</html>

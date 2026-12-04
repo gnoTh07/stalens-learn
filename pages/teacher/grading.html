@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chấm bài kiểm định — StatLens Learn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="teacher-grading" data-role="teacher">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Chấm bài &amp; Phản hồi Sinh viên</h1>
+          <p class="page-subtitle">Duyệt bài nộp kiểm định giả thuyết, cho điểm (0–10), nhận xét suy luận và tự động gửi thông báo tới sinh viên.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <select class="form-select" id="gr-filter" aria-label="Lọc theo trạng thái chấm">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="pending">Đang chờ chấm</option>
+          <option value="passed">Đạt</option>
+          <option value="failed">Chưa đạt</option>
+        </select>
+      </div>
+
+      <div id="grading-root" class="stack"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/teacher-grading.js"></script>
+</body>
+</html>
