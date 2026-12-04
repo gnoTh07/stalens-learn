@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý Từ điển Smart Wiki — StatLens Learn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="teacher-glossary-manager" data-role="teacher">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Quản lý Từ điển Smart Wiki</h1>
+          <p class="page-subtitle">Thêm, chỉnh sửa thuật ngữ, công thức, ví dụ đời thường và liên kết khái niệm liên quan.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-add-term">+ Thêm thuật ngữ</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input class="form-input toolbar-grow" id="gm-search" type="search" placeholder="Tìm thuật ngữ..." aria-label="Tìm thuật ngữ">
+        <select class="form-select" id="gm-lesson" aria-label="Lọc theo bài">
+          <option value="all">Tất cả 14 bài</option>
+        </select>
+      </div>
+
+      <div id="gm-root"></div>
+    </div>
+  </main>
+
+  <div id="gm-modal" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="gm-modal-title">
+      <div class="modal-header">
+        <h2 class="card-title" id="gm-modal-title">Thuật ngữ Smart Wiki</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="gm-close" aria-label="Đóng">×</button>
+      </div>
+      <form id="gm-form" novalidate>
+        <input type="hidden" name="editingId">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="gm-id">Mã thuật ngữ (slug)</label>
+            <input class="form-input mono" id="gm-id" name="id" required aria-describedby="err-gm-id" placeholder="vd: phuong-sai">
+            <span class="field-error" id="err-gm-id"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="gm-lesson-id">Thuộc Bài</label>
+            <input class="form-input" id="gm-lesson-id" name="lessonId" type="number" min="1" max="14" value="1" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="gm-term">Tên thuật ngữ</label>
+          <input class="form-input" id="gm-term" name="term" required aria-describedby="err-gm-term">
+          <span class="field-error" id="err-gm-term"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="gm-aliases">Tên gọi khác (cách nhau bằng dấu phẩy)</label>
+          <input class="form-input" id="gm-aliases" name="aliases" placeholder="Variance, D(X)">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="gm-short">Giải thích đời thường (1–2 câu)</label>
+          <textarea class="form-textarea" id="gm-short" name="shortDesc" required aria-describedby="err-gm-short"></textarea>
+          <span class="field-error" id="err-gm-short"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="gm-formula">Công thức LaTeX (không cần dấu $$)</label>
+          <input class="form-input mono" id="gm-formula" name="formula" placeholder="D(X) = E(X^2) - [E(X)]^2">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="gm-example">Ví dụ thực tế</label>
+          <textarea class="form-textarea" id="gm-example" name="example" required></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="gm-anchor">Anchor ID</label>
+            <input class="form-input mono" id="gm-anchor" name="anchorId" placeholder="bai-5-5-2">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="gm-related">Related IDs (cách bằng dấu phẩy)</label>
+            <input class="form-input mono" id="gm-related" name="relatedIds" placeholder="ky-vong, do-lech-chuan">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="gm-cancel">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu thuật ngữ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/teacher-glossary-manager.js"></script>
+</body>
+</html>

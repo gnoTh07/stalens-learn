@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xem biểu đồ phân phối mẫu — StatLens Learn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/charts.css">
+</head>
+<body data-page="visitor-distribution-preview" data-role="any">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Biểu đồ phân phối xác suất mẫu</h1>
+          <p class="page-subtitle">Kéo thanh trượt để quan sát hình dạng phân phối Chuẩn và Nhị thức đổi theo tham số ngay lập tức.</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-primary btn-sm" href="../auth/login.html">Đăng nhập để dùng đầy đủ 4 phân phối</a>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <section class="chart-panel">
+          <div class="row-between mb-2">
+            <h2 class="card-title">Phân phối Chuẩn $N(\mu, \sigma^2)$</h2>
+            <span class="badge badge-primary mono" id="norm-prob">P = 0.6827</span>
+          </div>
+          <div id="norm-svg"></div>
+          <div class="slider-group mt-4">
+            <div class="slider-head"><label for="norm-mu">Kỳ vọng μ</label><span class="mono" id="val-mu">0</span></div>
+            <input class="range-input" id="norm-mu" type="range" min="-3" max="3" step="0.5" value="0">
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><label for="norm-sigma">Độ lệch chuẩn σ</label><span class="mono" id="val-sigma">1</span></div>
+            <input class="range-input" id="norm-sigma" type="range" min="0.5" max="2.5" step="0.1" value="1">
+          </div>
+          <p class="text-xs text-muted">Vùng màu vàng biểu diễn xác suất trong khoảng [μ − σ ; μ + σ].</p>
+        </section>
+
+        <section class="chart-panel">
+          <div class="row-between mb-2">
+            <h2 class="card-title">Phân phối Nhị thức B(n, p)</h2>
+            <span class="badge badge-game mono" id="bin-prob">P(X ≤ 5) = 0.6230</span>
+          </div>
+          <div id="bin-svg"></div>
+          <div class="slider-group mt-4">
+            <div class="slider-head"><label for="bin-n">Số phép thử n</label><span class="mono" id="val-n">10</span></div>
+            <input class="range-input" id="bin-n" type="range" min="4" max="25" step="1" value="10">
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><label for="bin-p">Xác suất thành công p</label><span class="mono" id="val-p">0.5</span></div>
+            <input class="range-input" id="bin-p" type="range" min="0.1" max="0.9" step="0.05" value="0.5">
+          </div>
+          <p class="text-xs text-muted">Các cột màu vàng biểu diễn xác suất tích lũy từ 0 đến ⌊np⌋.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/visitor-distribution-preview.js"></script>
+</body>
+</html>

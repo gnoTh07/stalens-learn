@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biên tập bài giảng 2 chế độ — StatLens Learn</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/lesson.css">
+  <link rel="stylesheet" href="../../css/wiki-glossary.css">
+</head>
+<body data-page="teacher-lesson-editor" data-role="teacher">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Biên tập Bài giảng 2 chế độ</h1>
+          <p class="page-subtitle">Chỉnh sửa nội dung Học thuật, Đời thường và hộp 💡 Liên hệ đời thường của từng block, xem trước trực tiếp.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <select class="form-select" id="ed-lesson" aria-label="Chọn bài giảng"></select>
+        <select class="form-select" id="ed-section" aria-label="Chọn mục kiến thức"></select>
+        <button type="button" class="btn btn-primary" id="btn-save-section">💾 Lưu thay đổi mục này</button>
+      </div>
+
+      <div class="grid grid-2">
+        <section class="card" id="editor-form-wrap"></section>
+        <section class="card">
+          <div class="row-between mb-4">
+            <h2 class="card-title">Xem trước trực tiếp</h2>
+            <div class="mode-switch">
+              <button type="button" class="mode-btn active" data-preview-mode="formal">📘 Học thuật</button>
+              <button type="button" class="mode-btn" data-preview-mode="everyday">☕ Đời thường</button>
+            </div>
+          </div>
+          <div id="editor-preview"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/teacher-lesson-editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xây bộ dữ liệu mẫu — StatLens Learn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="teacher-dataset-builder" data-role="teacher">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Xây dựng Bộ dữ liệu mẫu</h1>
+          <p class="page-subtitle">Tạo, chỉnh sửa và lưu trữ các bộ số liệu mẫu cho máy tính thống kê và bài tập của sinh viên.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <section class="card">
+          <h2 class="card-title mb-4" id="ds-form-title">Thêm bộ dữ liệu mới</h2>
+          <form id="ds-form" novalidate>
+            <input type="hidden" name="editingId">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="ds-name">Tên bộ dữ liệu</label>
+                <input class="form-input" id="ds-name" name="name" required aria-describedby="err-ds-name" placeholder="VD: Thời gian tải trang web (ms)">
+                <span class="field-error" id="err-ds-name"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ds-unit">Đơn vị đo</label>
+                <input class="form-input" id="ds-unit" name="unit" placeholder="cm, điểm, ms...">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ds-desc">Mô tả ngữ cảnh</label>
+              <input class="form-input" id="ds-desc" name="description" placeholder="Nguồn gốc và ý nghĩa của mẫu số liệu">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ds-values">Các giá trị số (cách nhau bởi dấu ; hoặc khoảng trắng)</label>
+              <textarea class="form-textarea mono" id="ds-values" name="values" required aria-describedby="err-ds-values" placeholder="160; 165; 170; 168; 172"></textarea>
+              <span class="field-error" id="err-ds-values"></span>
+            </div>
+            <div class="row">
+              <button type="submit" class="btn btn-primary">Lưu bộ dữ liệu</button>
+              <button type="button" class="btn btn-secondary" id="btn-ds-reset">Tạo mới</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title mb-4">Danh sách bộ dữ liệu</h2>
+          <div id="ds-list" class="stack"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/teacher-dataset-builder.js"></script>
+</body>
+</html>

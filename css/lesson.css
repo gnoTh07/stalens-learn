@@ -1,0 +1,298 @@
+/* Stylesheet cho trang Bài giảng 2 chế độ + Nút Liên hệ đời thường + Mục lục sticky */
+
+.reading-progress-bar {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: transparent;
+  z-index: calc(var(--z-header) - 1);
+}
+
+.reading-progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent-primary);
+  transition: width 120ms linear;
+}
+
+.lesson-shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.lesson-toc {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-4));
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  max-height: calc(100vh - var(--header-height) - 36px);
+  overflow-y: auto;
+}
+
+.lesson-toc-title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toc-link {
+  display: block;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  border-left: 2px solid transparent;
+  text-decoration: none;
+}
+
+.toc-link:hover {
+  background: var(--bg-surface-alt);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.toc-link.active {
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+  border-left-color: var(--accent-primary);
+  font-weight: 600;
+}
+
+/* Thanh công cụ chuyển đổi 2 chế độ */
+.lesson-toolbar {
+  position: sticky;
+  top: calc(var(--header-height) + 6px);
+  z-index: var(--z-sticky);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.mode-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  gap: 4px;
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.mode-btn.active {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+/* Nội dung bài giảng */
+.lesson-article {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-8);
+  box-shadow: var(--shadow-sm);
+}
+
+.lesson-section {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border-color);
+  scroll-margin-top: calc(var(--header-height) + 84px);
+}
+
+.lesson-section:last-child {
+  border-bottom: none;
+}
+
+.lesson-section h2 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-xl);
+  color: var(--text-primary);
+}
+
+.lesson-section h3 {
+  margin: var(--space-5) 0 var(--space-2);
+  font-size: var(--text-lg);
+  scroll-margin-top: calc(var(--header-height) + 84px);
+}
+
+.lesson-section h4 {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-base);
+}
+
+.lesson-block {
+  margin: var(--space-4) 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+}
+
+.lesson-block.block-definition {
+  border-left: 4px solid var(--accent-primary);
+}
+
+.lesson-block.block-theorem {
+  border-left: 4px solid var(--color-info);
+}
+
+.lesson-block.block-example {
+  border-left: 4px solid var(--accent-game);
+}
+
+.lesson-block.block-exercise {
+  border-left: 4px solid var(--color-success);
+}
+
+.lesson-block.block-intro {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* Nút gập-mở "💡 Liên hệ đời thường" dưới mỗi block ở chế độ Học thuật */
+.real-life-box {
+  margin-top: var(--space-3);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.real-life-box summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+  user-select: none;
+}
+
+.real-life-box summary::-webkit-details-marker {
+  display: none;
+}
+
+.real-life-box[open] summary {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.real-life-content {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+
+.real-life-content p:last-child {
+  margin-bottom: 0;
+}
+
+.authored-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+}
+
+.md-blockquote {
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--accent-game);
+  background: var(--accent-game-soft);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--text-sm);
+}
+
+.md-blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.md-list,
+.md-list-sub {
+  margin: var(--space-2) 0;
+  padding-left: 1.4rem;
+}
+
+.md-list li {
+  margin-bottom: 6px;
+}
+
+.md-table-wrap {
+  margin: var(--space-3) 0;
+}
+
+.math-block {
+  overflow-x: auto;
+  padding: var(--space-2) 0;
+  text-align: center;
+}
+
+.lesson-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border-color);
+}
+
+@media (max-width: 1023px) {
+  .lesson-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-toc {
+    position: static;
+    max-height: none;
+  }
+
+  .lesson-article {
+    padding: var(--space-4);
+  }
+}

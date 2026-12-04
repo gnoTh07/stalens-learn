@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng xếp hạng — Xúc Xắc Tri Thức — StatLens Learn</title>
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body data-page="student-leaderboard" data-role="student">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">🏆 Bảng xếp hạng Xúc Xắc Tri Thức</h1>
+          <p class="page-subtitle">Xếp hạng sinh viên theo điểm cao nhất, tổng điểm tích lũy và chuỗi đúng dài nhất.</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-game btn-sm" href="game.html">🎲 Chơi ngay để leo hạng</a>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <select class="form-select" id="lb-sort" aria-label="Tiêu chí xếp hạng">
+          <option value="bestScore">Điểm cao nhất 1 lượt</option>
+          <option value="totalScore">Tổng điểm tích lũy</option>
+          <option value="maxStreak">Chuỗi đúng dài nhất</option>
+        </select>
+        <select class="form-select" id="lb-class" aria-label="Lọc theo lớp">
+          <option value="all">Tất cả các lớp</option>
+          <option value="65CNTT1">Lớp 65CNTT1</option>
+          <option value="65CNTT2">Lớp 65CNTT2</option>
+        </select>
+        <span class="badge badge-info">Bao gồm dữ liệu lượt chơi mẫu của lớp</span>
+      </div>
+
+      <div id="leaderboard-root"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/student-leaderboard.js"></script>
+</body>
+</html>

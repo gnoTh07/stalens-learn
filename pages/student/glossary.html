@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Từ điển XSTK (A–Z Glossary) — StatLens Learn</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/wiki-glossary.css">
+</head>
+<body data-page="student-glossary" data-role="student">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Từ điển Xác suất Thống kê (A–Z)</h1>
+          <p class="page-subtitle">Tra cứu nhanh 40 thuật ngữ cốt lõi của 14 bài giảng, xem công thức, ví dụ đời thường và liên kết chéo.</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-outline btn-sm" href="lessons.html">← Danh sách bài giảng</a>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input class="form-input toolbar-grow" id="glossary-search" type="search" placeholder="Tìm theo tên thuật ngữ, tiếng Anh hoặc giải thích (vd: phương sai, Bayes, variance...)" aria-label="Tìm thuật ngữ">
+        <select class="form-select" id="glossary-lesson-filter" aria-label="Lọc theo bài giảng">
+          <option value="all">Tất cả 14 bài</option>
+        </select>
+        <span class="badge badge-primary" id="glossary-count">0 thuật ngữ</span>
+      </div>
+
+      <div id="glossary-root" class="grid grid-2"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/student-glossary.js"></script>
+</body>
+</html>

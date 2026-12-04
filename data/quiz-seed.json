@@ -1,0 +1,1526 @@
+[
+  {
+    "id": "q-1-1-01",
+    "lessonId": 1,
+    "sectionKey": "1.3",
+    "difficulty": 1,
+    "stem": "Tung một đồng xu đồng chất 2 lần liên tiếp. Xác suất để xuất hiện **ít nhất một mặt Ngửa** là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,2500$" },
+      { "id": "B", "text": "$0,5000$" },
+      { "id": "C", "text": "$0,7500$" },
+      { "id": "D", "text": "$0,8750$" }
+    ],
+    "answer": "C",
+    "solution": "Không gian mẫu $\\Omega = \\{SS, SN, NS, NN\\}$ gồm 4 kết quả đồng khả năng. Biến cố đối 'không có mặt Ngửa' chỉ có 1 trường hợp ($SS$), nên $P = 1 - \\frac{1}{4} = 0,75$.",
+    "realLife": "Mẹo tính 'ít nhất 1 lần': lấy $1$ trừ đi xác suất 'không lần nào' luôn nhanh và ít sai hơn.",
+    "simulation": { "type": "coin", "params": { "k": 2, "p": 0.5, "op": ">=", "target": 1 }, "expected": 0.75 },
+    "bayesHint": {
+      "clue": "Chỉ có duy nhất trường hợp cả 2 lần đều Sấp ($1/4$) là không thỏa mãn, nên xác suất chắc chắn lớn hơn $0,5$.",
+      "eliminable": ["A", "B"],
+      "explanation": "Loại ngay $0,25$ và $0,5$ vì chỉ cần lần đầu hoặc lần hai ra Ngửa đã đạt yêu cầu."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-1-1-02",
+    "lessonId": 1,
+    "sectionKey": "1.1",
+    "difficulty": 1,
+    "stem": "Gieo đồng thời 2 con xúc xắc cân đối. Xác suất để **tổng số chấm của 2 mặt bằng 7** là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,1111$" },
+      { "id": "B", "text": "$0,1667$" },
+      { "id": "C", "text": "$0,2500$" },
+      { "id": "D", "text": "$0,3333$" }
+    ],
+    "answer": "B",
+    "solution": "Có $6 \\times 6 = 36$ kết quả. Các cặp có tổng bằng 7 là $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$ gồm 6 cặp $\\Rightarrow P = \\frac{6}{36} = \\frac{1}{6} \\approx 0,1667$.",
+    "realLife": "Trong game cờ tỷ phú hay Catan, tổng 7 là tổng dễ xuất hiện nhất khi tung 2 xúc xắc.",
+    "simulation": { "type": "dice", "params": { "k": 2, "op": "==", "target": 7 }, "expected": 0.1667 },
+    "bayesHint": {
+      "clue": "Với bất kỳ mặt nào của xúc xắc thứ nhất (1 đến 6), luôn có đúng 1 mặt tương ứng của xúc xắc thứ hai để tổng bằng 7.",
+      "eliminable": ["C", "D"],
+      "explanation": "Xác suất đúng bằng $1/6 \\approx 0,1667$, nhỏ hơn nhiều so với $0,25$ và $0,3333$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-1-2-03",
+    "lessonId": 1,
+    "sectionKey": "1.2",
+    "difficulty": 1,
+    "stem": "Chọn ngẫu nhiên 3 sinh viên từ một nhóm 10 sinh viên để trực nhật (không phân biệt chức vụ). Có bao nhiêu cách chọn?",
+    "options": [
+      { "id": "A", "text": "$30$" },
+      { "id": "B", "text": "$120$" },
+      { "id": "C", "text": "$720$" },
+      { "id": "D", "text": "$1000$" }
+    ],
+    "answer": "B",
+    "solution": "Vì không phân biệt thứ tự nên dùng tổ hợp: $C_{10}^3 = \\frac{10 \\times 9 \\times 8}{3!} = 120$.",
+    "realLife": "Chọn nhóm không phân chức vụ dùng Tổ hợp $C_n^k$; nếu bầu Nhóm trưởng – Thư ký – Thủ quỹ mới dùng Chỉnh hợp $A_n^k$.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Vì không phân biệt thứ tự nên số cách chọn phải nhỏ hơn số chỉnh hợp $A_{10}^3 = 720$ đúng $3! = 6$ lần.",
+      "eliminable": ["C", "D"],
+      "explanation": "Loại $720$ (chỉnh hợp) và $1000$ ($10^3$ có lặp); lấy $720 / 6 = 120$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-1-3-04",
+    "lessonId": 1,
+    "sectionKey": "1.3",
+    "difficulty": 2,
+    "stem": "Trong một túi có 10 quả bóng xanh và 5 quả bóng đỏ. Lấy ngẫu nhiên đồng thời 3 quả bóng. Xác suất để lấy được **đúng 2 quả bóng đỏ** là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,1099$" },
+      { "id": "B", "text": "$0,2198$" },
+      { "id": "C", "text": "$0,3333$" },
+      { "id": "D", "text": "$0,4396$" }
+    ],
+    "answer": "B",
+    "solution": "Số cách chọn 3 quả từ 15 quả là $C_{15}^3 = 455$. Số cách chọn 2 đỏ, 1 xanh là $C_5^2 C_{10}^1 = 10 \\times 10 = 100 \\Rightarrow P = \\frac{100}{455} \\approx 0,2198$.",
+    "realLife": "Lấy đồng thời tương đương lấy lần lượt không hoàn lại, rất phổ biến trong kiểm tra mẫu lô hàng.",
+    "simulation": { "type": "urn", "params": { "items": { "đỏ": 5, "xanh": 10 }, "draw": 3, "replacement": false, "targetColor": "đỏ", "op": "==", "target": 2 }, "expected": 0.2198 },
+    "bayesHint": null,
+    "status": "active"
+  },
+  {
+    "id": "q-1-3-05",
+    "lessonId": 1,
+    "sectionKey": "1.3",
+    "difficulty": 2,
+    "stem": "Một hộp có 3 bóng xanh và 5 bóng đỏ. Lấy lần lượt không hoàn lại 3 quả bóng. Xác suất để lấy được **2 đỏ và 1 xanh** là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,2679$" },
+      { "id": "B", "text": "$0,3750$" },
+      { "id": "C", "text": "$0,5357$" },
+      { "id": "D", "text": "$0,7143$" }
+    ],
+    "answer": "C",
+    "solution": "$P = \\frac{C_5^2 C_3^1}{C_8^3} = \\frac{10 \\times 3}{56} = \\frac{30}{56} \\approx 0,5357$.",
+    "realLife": "Vì bóng đỏ chiếm đa số (5/8) nên kết quả 2 đỏ 1 xanh là khả năng dễ xảy ra nhất (hơn 50%).",
+    "simulation": { "type": "urn", "params": { "items": { "đỏ": 5, "xanh": 3 }, "draw": 3, "replacement": false, "targetColor": "đỏ", "op": "==", "target": 2 }, "expected": 0.5357 },
+    "bayesHint": null,
+    "status": "active"
+  },
+  {
+    "id": "q-2-1-01",
+    "lessonId": 2,
+    "sectionKey": "2.1",
+    "difficulty": 1,
+    "stem": "Một lớp có 100 sinh viên: 54 bạn học Toán, 69 bạn học Lịch sử và 35 bạn học cả hai môn. Chọn ngẫu nhiên 1 bạn, xác suất bạn đó học **ít nhất một trong hai môn** là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,6900$" },
+      { "id": "B", "text": "$0,8800$" },
+      { "id": "C", "text": "$0,9500$" },
+      { "id": "D", "text": "$1,2300$" }
+    ],
+    "answer": "B",
+    "solution": "Áp dụng quy tắc cộng: $P(A \\cup B) = P(A) + P(B) - P(AB) = 0,54 + 0,69 - 0,35 = 0,88$.",
+    "realLife": "Nếu quên trừ 35 bạn học cả hai môn, ta sẽ ra $1,23 > 1$ — vô lý vì xác suất không bao giờ vượt quá 1!",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Xác suất không thể vượt quá $1$, và phải lớn hơn hẳn tỷ lệ học Lịch sử ($0,69$) vì còn thêm các bạn chỉ học Toán.",
+      "eliminable": ["A", "D"],
+      "explanation": "Loại $1,23$ (vượt quá 1) và $0,69$ (bằng đúng $P(B)$); áp dụng công thức cộng ra $0,88$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-2-2-02",
+    "lessonId": 2,
+    "sectionKey": "2.2",
+    "difficulty": 1,
+    "stem": "Gieo 1 con xúc xắc cân đối. Biết trước rằng kết quả **đã ra mặt lẻ**, xác suất để mặt đó là **3 chấm** là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,1667$" },
+      { "id": "B", "text": "$0,3333$" },
+      { "id": "C", "text": "$0,5000$" },
+      { "id": "D", "text": "$0,6667$" }
+    ],
+    "answer": "B",
+    "solution": "Khi biết đã ra mặt lẻ, không gian mẫu thu hẹp còn $\\{1, 3, 5\\}$ (3 phần tử), nên $P(B|A) = \\frac{1}{3} \\approx 0,3333$.",
+    "realLife": "Khi có manh mối mới, không gian mẫu thu hẹp lại giúp xác suất của khả năng phù hợp tăng lên gấp đôi.",
+    "simulation": { "type": "dice", "params": { "k": 1, "mode": "oddGiven", "target": 3 }, "expected": 0.3333 },
+    "bayesHint": {
+      "clue": "Manh mối 'mặt lẻ' loại sạch các mặt chẵn $\\{2,4,6\\}$, chỉ còn đúng 3 khả năng đồng xác suất.",
+      "eliminable": ["A", "D"],
+      "explanation": "Loại $1/6$ (chưa cập nhật điều kiện) và $2/3$; xác suất hậu nghiệm là $1/3$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-2-3-03",
+    "lessonId": 2,
+    "sectionKey": "2.3",
+    "difficulty": 2,
+    "stem": "Một hộp có 20 sản phẩm, trong đó có 5 sản phẩm bị hỏng. Lấy ngẫu nhiên lần lượt 2 sản phẩm **không hoàn lại**. Xác suất để cả hai sản phẩm đều bị hỏng là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,0526$" },
+      { "id": "B", "text": "$0,0625$" },
+      { "id": "C", "text": "$0,1250$" },
+      { "id": "D", "text": "$0,2500$" }
+    ],
+    "answer": "A",
+    "solution": "Theo quy tắc nhân: $P(AB) = \\frac{5}{20} \\times \\frac{4}{19} = \\frac{20}{380} \\approx 0,0526$.",
+    "realLife": "Lấy không hoàn lại làm xác suất hỏng ở lần 2 giảm từ $5/20$ xuống $4/19$, nhỏ hơn một chút so với có hoàn lại ($0,0625$).",
+    "simulation": { "type": "urn", "params": { "items": { "hỏng": 5, "tốt": 15 }, "draw": 2, "replacement": false, "targetColor": "hỏng", "op": "==", "target": 2 }, "expected": 0.0526 },
+    "bayesHint": {
+      "clue": "Nếu lấy có hoàn lại thì xác suất là $(5/20)^2 = 0,0625$. Vì không hoàn lại, xác suất lần 2 giảm nên kết quả phải nhỏ hơn $0,0625$.",
+      "eliminable": ["C", "D"],
+      "explanation": "Loại $0,125$ và $0,25$; kết quả nhỏ hơn $0,0625$ chính là $0,0526$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-2-3-04",
+    "lessonId": 2,
+    "sectionKey": "2.3",
+    "difficulty": 2,
+    "stem": "Một chùm có 6 chiếc chìa khóa, chỉ có đúng 1 chiếc mở được cửa. Thử lần lượt từng chiếc (không thử lại chiếc sai). Xác suất để mở được cửa ở **đúng lần thử thứ 3** là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,1111$" },
+      { "id": "B", "text": "$0,1667$" },
+      { "id": "C", "text": "$0,2500$" },
+      { "id": "D", "text": "$0,5000$" }
+    ],
+    "answer": "B",
+    "solution": "$P = \\frac{5}{6} \\times \\frac{4}{5} \\times \\frac{1}{4} = \\frac{1}{6} \\approx 0,1667$.",
+    "realLife": "Một kết quả bất ngờ nhưng rất đẹp: chiếc chìa đúng có xác suất nằm ở vị trí thứ 1, 2, 3... đều như nhau bằng $1/6$!",
+    "simulation": { "type": "custom", "params": { "fn": "keyOnTry", "totalKeys": 6, "targetTry": 3 }, "expected": 0.1667 },
+    "bayesHint": null,
+    "status": "active"
+  },
+  {
+    "id": "q-2-3-05",
+    "lessonId": 2,
+    "sectionKey": "2.3",
+    "difficulty": 3,
+    "stem": "Ba xạ thủ bắn độc lập mỗi người 1 viên vào bia với xác suất trúng lần lượt là $0,7; 0,6; 0,8$. Xác suất để có **đúng một người bắn trúng** là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,1240$" },
+      { "id": "B", "text": "$0,1880$" },
+      { "id": "C", "text": "$0,3360$" },
+      { "id": "D", "text": "$0,4520$" }
+    ],
+    "answer": "B",
+    "solution": "$P = 0,7\\cdot0,4\\cdot0,2 + 0,3\\cdot0,6\\cdot0,2 + 0,3\\cdot0,4\\cdot0,8 = 0,056 + 0,036 + 0,096 = 0,188$.",
+    "realLife": "Mô hình này giống 3 cảm biến cảnh báo độc lập: xác suất chỉ đúng 1 cảm biến kích hoạt khi có sự cố.",
+    "simulation": { "type": "custom", "params": { "fn": "independentShooters", "probs": [0.7, 0.6, 0.8], "mode": "exact1" }, "expected": 0.188 },
+    "bayesHint": null,
+    "status": "active"
+  },
+  {
+    "id": "q-2-4-06",
+    "lessonId": 2,
+    "sectionKey": "2.4",
+    "difficulty": 2,
+    "stem": "Trong một nhà máy, 3 máy $B_1, B_2, B_3$ sản xuất lần lượt $30\\%, 45\\%, 25\\%$ sản lượng với tỷ lệ phế phẩm tương ứng là $2\\%, 3\\%, 2\\%$. Chọn ngẫu nhiên 1 sản phẩm, xác suất nó là **phế phẩm** là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,0185$" },
+      { "id": "B", "text": "$0,0245$" },
+      { "id": "C", "text": "$0,0320$" },
+      { "id": "D", "text": "$0,0700$" }
+    ],
+    "answer": "B",
+    "solution": "Theo công thức xác suất đầy đủ: $P(A) = 0,3\\cdot0,02 + 0,45\\cdot0,03 + 0,25\\cdot0,02 = 0,006 + 0,0135 + 0,005 = 0,0245$.",
+    "realLife": "Giống tính tỷ lệ đơn giao lỗi chung của sàn thương mại điện tử từ 3 đối tác vận chuyển.",
+    "simulation": { "type": "custom", "params": { "fn": "factoryDefect", "shares": [0.3, 0.45, 0.25], "defectRates": [0.02, 0.03, 0.02] }, "expected": 0.0245 },
+    "bayesHint": {
+      "clue": "Tỷ lệ phế phẩm của cả 3 máy đều nằm giữa $2\\%$ ($0,02$) và $3\\%$ ($0,03$), nên tỷ lệ chung toàn nhà máy không thể thấp hơn $0,02$ hay vượt quá $0,03$.",
+      "eliminable": ["A", "C", "D"],
+      "explanation": "Trung bình có trọng số luôn bị chặn giữa min ($0,02$) và max ($0,03$), giúp loại ngay A, C, D."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-2-4-07",
+    "lessonId": 2,
+    "sectionKey": "2.4",
+    "difficulty": 3,
+    "stem": "Với nhà máy ở câu trên (3 máy $30\\%, 45\\%, 25\\%$, tỷ lệ lỗi $2\\%, 3\\%, 2\\%$), nếu chọn 1 sản phẩm và **biết nó là phế phẩm**, xác suất phế phẩm đó do **máy $B_3$** sản xuất là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,1224$" },
+      { "id": "B", "text": "$0,2041$" },
+      { "id": "C", "text": "$0,2500$" },
+      { "id": "D", "text": "$0,5510$" }
+    ],
+    "answer": "B",
+    "solution": "Theo Quy tắc Bayes: $P(B_3|A) = \\frac{0,25 \\cdot 0,02}{0,0245} = \\frac{0,005}{0,0245} \\approx 0,2041$.",
+    "realLife": "Máy $B_3$ có tỷ lệ lỗi thấp hơn mức trung bình chung nên sau khi biết sản phẩm bị lỗi, xác suất 'thủ phạm' là $B_3$ giảm từ $25\\%$ xuống còn $20,41\\%$.",
+    "simulation": { "type": "custom", "params": { "fn": "factoryDefectGivenMachine", "shares": [0.3, 0.45, 0.25], "defectRates": [0.02, 0.03, 0.02], "targetIndex": 2 }, "expected": 0.2041 },
+    "bayesHint": {
+      "clue": "Ban đầu $B_3$ chiếm $25\\%$ sản lượng nhưng có tỷ lệ lỗi thấp nhất ($2\\% < 2,45\\%$), nên xác suất hậu nghiệm $P(B_3|A)$ phải nhỏ hơn $0,25$.",
+      "eliminable": ["C", "D"],
+      "explanation": "Cập nhật Bayes kéo xác suất của nguyên nhân ít gây lỗi xuống thấp hơn prior $0,25$, loại ngay C và D."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-2-4-08",
+    "lessonId": 2,
+    "sectionKey": "2.4",
+    "difficulty": 4,
+    "stem": "Một đội có 3 nhóm xạ thủ: Nhóm 1 (30 người, trúng $0,8$), Nhóm 2 (25 người, trúng $0,9$), Nhóm 3 (15 người, trúng $0,95$). Chọn ngẫu nhiên 1 người bắn 1 phát thấy **bắn trượt**. Xác suất người đó thuộc **Nhóm 3** là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,0811$" },
+      { "id": "B", "text": "$0,2143$" },
+      { "id": "C", "text": "$0,2703$" },
+      { "id": "D", "text": "$0,6486$" }
+    ],
+    "answer": "A",
+    "solution": "Tử số (Nhóm 3 trượt): $\\frac{15}{70}\\cdot0,05 = \\frac{0,75}{70}$. Mẫu số: $\\frac{30\\cdot0,2 + 25\\cdot0,1 + 15\\cdot0,05}{70} = \\frac{9,25}{70} \\Rightarrow P = \\frac{0,75}{9,25} \\approx 0,0811$.",
+    "realLife": "Nhóm 3 vừa ít người nhất vừa bắn giỏi nhất (chỉ 5% trượt) nên khi thấy bắn trượt, khả năng thuộc nhóm 3 tụt mạnh từ $21,4\\%$ xuống $8,1\\%$.",
+    "simulation": { "type": "custom", "params": { "fn": "shooterMissGivenGroup", "sizes": [30, 25, 15], "hitRates": [0.8, 0.9, 0.95], "targetIndex": 2 }, "expected": 0.0811 },
+    "bayesHint": {
+      "clue": "Trước khi bắn, xác suất chọn trúng Nhóm 3 là $15/70 \\approx 0,2143$. Vì Nhóm 3 bắn giỏi nhất, manh mối 'bắn trượt' phải làm xác suất này giảm mạnh xuống dưới $0,2143$.",
+      "eliminable": ["B", "C", "D"],
+      "explanation": "Prior $P(B_3) = 0,2143$; hậu nghiệm sau sự kiện trượt chắc chắn nhỏ hơn $0,2143$, chỉ còn A hợp lý."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-3-1-01",
+    "lessonId": 3,
+    "sectionKey": "3.1",
+    "difficulty": 1,
+    "stem": "Trong các đại lượng sau, đại lượng nào là **biến ngẫu nhiên liên tục**?",
+    "options": [
+      { "id": "A", "text": "Số cuộc gọi đến tổng đài trong 1 giờ" },
+      { "id": "B", "text": "Số sản phẩm bị lỗi trong một lô 50 chiếc" },
+      { "id": "C", "text": "Thời gian giao một đơn trà sữa (tính bằng phút)" },
+      { "id": "D", "text": "Số mặt Ngửa khi tung 5 đồng xu" }
+    ],
+    "answer": "C",
+    "solution": "Thời gian là đại lượng đo đạc nhận mọi giá trị thực trên một khoảng liên tục; ba phương án còn lại đều là giá trị đếm rời rạc.",
+    "realLife": "Mẹo phân biệt nhanh: cái gì 'đếm được' là rời rạc, cái gì 'đo được' (thời gian, chiều cao, cân nặng, độ trễ) là liên tục.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Biến ngẫu nhiên liên tục không thể liệt kê từng giá trị nguyên $0, 1, 2, \\dots$ mà mang kết quả của phép đo.",
+      "eliminable": ["A", "B", "D"],
+      "explanation": "Các phương án bắt đầu bằng 'Số ...' đều là biến đếm rời rạc."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-3-2-02",
+    "lessonId": 3,
+    "sectionKey": "3.2",
+    "difficulty": 1,
+    "stem": "Biến ngẫu nhiên rời rạc $X$ chỉ nhận 4 giá trị $0, 1, 2, 3$ với xác suất lần lượt là $0,15; 0,35; p; 0,20$. Giá trị của $p$ bằng bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,20$" },
+      { "id": "B", "text": "$0,30$" },
+      { "id": "C", "text": "$0,40$" },
+      { "id": "D", "text": "$0,70$" }
+    ],
+    "answer": "B",
+    "solution": "Tổng xác suất của BNN rời rạc phải bằng $1$: $0,15 + 0,35 + p + 0,20 = 1 \\Rightarrow p = 1 - 0,70 = 0,30$.",
+    "realLife": "Giống bảng tỷ lệ rơi đồ trong game: tổng mọi khả năng luôn phải tròn $100\\%$.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Ba xác suất đã biết cộng lại là $0,70$, nên phần còn thiếu $p$ không thể vượt quá $0,30$.",
+      "eliminable": ["C", "D"],
+      "explanation": "Loại $0,40$ và $0,70$ vì sẽ làm tổng xác suất vượt quá 1."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-3-2-03",
+    "lessonId": 3,
+    "sectionKey": "3.2",
+    "difficulty": 3,
+    "stem": "Thời gian chạy máy hút bụi trong năm (đơn vị: 100 giờ) có hàm mật độ tam giác $f(x)=x$ với $0<x<1$ và $f(x)=2-x$ với $1\\le x<2$. Tính xác suất $P(0,5 < X < 1,5)$.",
+    "options": [
+      { "id": "A", "text": "$0,5000$" },
+      { "id": "B", "text": "$0,6250$" },
+      { "id": "C", "text": "$0,7500$" },
+      { "id": "D", "text": "$0,8750$" }
+    ],
+    "answer": "C",
+    "solution": "Hai đuôi ngoài $[0, 0.5]$ và $[1.5, 2]$ là hai tam giác nhỏ có diện tích mỗi bên $\\frac{1}{2}\\cdot 0,5 \\cdot 0,5 = 0,125$. Vậy $P(0,5 < X < 1,5) = 1 - 2\\cdot 0,125 = 0,75$.",
+    "realLife": "Phần giữa quanh đỉnh tam giác chiếm tới 75% diện tích vì hầu hết gia đình dùng quanh mức trung bình 100 giờ/năm.",
+    "simulation": { "type": "custom", "params": { "fn": "triangular02", "a": 0.5, "b": 1.5 }, "expected": 0.75 },
+    "bayesHint": {
+      "clue": "Khoảng $(0,5; 1,5)$ chiếm một nửa chiều rộng nhưng chứa toàn bộ phần đỉnh cao nhất của tam giác, nên diện tích chắc chắn lớn hơn $0,5$.",
+      "eliminable": ["A"],
+      "explanation": "Nếu là phân phối đều thì diện tích mới là $0,5$; do tập trung ở giữa nên lớn hơn $0,5$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-3-2-04",
+    "lessonId": 3,
+    "sectionKey": "3.2",
+    "difficulty": 3,
+    "stem": "Cho biến ngẫu nhiên liên tục $X$ có hàm phân phối tích lũy $F(x) = 1 - e^{-8x}$ với $x > 0$ (và $0$ với $x \\le 0$). Tính xác suất $P(X < 0,25)$.",
+    "options": [
+      { "id": "A", "text": "$0,1353$" },
+      { "id": "B", "text": "$0,6321$" },
+      { "id": "C", "text": "$0,8647$" },
+      { "id": "D", "text": "$0,9817$" }
+    ],
+    "answer": "C",
+    "solution": "Với biến liên tục, $P(X < 0,25) = F(0,25) = 1 - e^{-8 \\cdot 0,25} = 1 - e^{-2} \\approx 1 - 0,1353 = 0,8647$.",
+    "realLife": "Phân phối mũ mô tả thời gian chờ request tới server: biết $F(x)$ là thay số trực tiếp không cần tích phân lại.",
+    "simulation": { "type": "custom", "params": { "fn": "exponentialLessThan", "lambda": 8, "threshold": 0.25 }, "expected": 0.8647 },
+    "bayesHint": {
+      "clue": "Vì $e^{-2} \\approx 0,1353$, đừng nhầm giữa $P(X > 0,25) = e^{-2}$ và $P(X < 0,25) = 1 - e^{-2}$.",
+      "eliminable": ["A", "D"],
+      "explanation": "Loại $0,1353$ (là xác suất đuôi phải) và $0,9817$ (ứng với $1 - e^{-4}$)."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-4-1-01",
+    "lessonId": 4,
+    "sectionKey": "4.2",
+    "difficulty": 1,
+    "stem": "Cho bảng phân phối xác suất đồng thời của biến ngẫu nhiên hai chiều rời rạc $(X, Y)$. Để tìm **phân phối biên duyên** của $X$, ta thực hiện phép tính nào?",
+    "options": [
+      { "id": "A", "text": "Cộng tất cả xác suất theo từng hàng ứng với mỗi giá trị $x_i$" },
+      { "id": "B", "text": "Nhân tất cả xác suất trên cùng một cột" },
+      { "id": "C", "text": "Lấy giá trị lớn nhất trên từng hàng" },
+      { "id": "D", "text": "Chia xác suất đồng thời cho số cột của bảng" }
+    ],
+    "answer": "A",
+    "solution": "Phân phối biên duyên của $X$ là $g(x_i) = \\sum_j p(x_i, y_j)$, tức cộng tổng xác suất theo từng hàng của $x_i$.",
+    "realLife": "Giống như bật dòng 'Total' ở mép bảng Pivot trong Excel để xem phân bố riêng của từng tiêu chí.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Tổng xác suất các giá trị của phân phối biên duyên vẫn phải bằng $1$, điều này chỉ đạt được khi cộng dồn xác suất.",
+      "eliminable": ["B", "C", "D"],
+      "explanation": "Nhân xác suất hay lấy max đều không bảo toàn tổng xác suất bằng 1."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-4-2-02",
+    "lessonId": 4,
+    "sectionKey": "4.2",
+    "difficulty": 2,
+    "stem": "Chọn ngẫu nhiên 2 ruột bút bi từ hộp gồm 3 ruột xanh lơ, 2 ruột đỏ và 3 ruột xanh lá. Gọi $Y$ là số ruột bút đỏ lấy được. Tính $P(Y = 0)$.",
+    "options": [
+      { "id": "A", "text": "$0,2500$" },
+      { "id": "B", "text": "$0,4286$" },
+      { "id": "C", "text": "$0,5357$" },
+      { "id": "D", "text": "$0,7500$" }
+    ],
+    "answer": "C",
+    "solution": "Có 6 ruột bút không phải màu đỏ trong tổng số 8 ruột. Do đó $P(Y=0) = \\frac{C_6^2}{C_8^2} = \\frac{15}{28} \\approx 0,5357$.",
+    "realLife": "Đây chính là giá trị biên $h(0)$ trong bài toán Ví dụ 1 của Bài 4.",
+    "simulation": { "type": "urn", "params": { "items": { "đỏ": 2, "khác": 6 }, "draw": 2, "replacement": false, "targetColor": "đỏ", "op": "==", "target": 0 }, "expected": 0.5357 },
+    "bayesHint": null,
+    "status": "active"
+  },
+  {
+    "id": "q-4-2-03",
+    "lessonId": 4,
+    "sectionKey": "4.2",
+    "difficulty": 2,
+    "stem": "Hai biến ngẫu nhiên $X$ và $Y$ được gọi là **độc lập thống kê** khi và chỉ khi điều kiện nào sau đây đúng với mọi $(x, y)$?",
+    "options": [
+      { "id": "A", "text": "$f(x, y) = g(x) + h(y)$" },
+      { "id": "B", "text": "$f(x, y) = g(x) \\cdot h(y)$" },
+      { "id": "C", "text": "$f(x, y) = g(x) / h(y)$" },
+      { "id": "D", "text": "$g(x) = h(y)$" }
+    ],
+    "answer": "B",
+    "solution": "$X$ và $Y$ độc lập thống kê khi phân phối đồng thời tách thành tích hai phân phối biên duyên: $f(x,y) = g(x)h(y)$.",
+    "realLife": "Nếu hai tính năng độc lập nhau, xác suất xảy ra đồng thời bằng tích xác suất từng phần — giống quy tắc nhân cho biến cố độc lập.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Hãy nhớ lại công thức $P(AB) = P(A)P(B)$ cho hai biến cố độc lập ở Bài 2.",
+      "eliminable": ["A", "C", "D"],
+      "explanation": "Độc lập luôn gắn với phép nhân xác suất, không phải phép cộng hay chia."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-4-2-04",
+    "lessonId": 4,
+    "sectionKey": "4.2",
+    "difficulty": 4,
+    "stem": "Biến ngẫu nhiên 2 chiều $(X, Y)$ có hàm mật độ đồng thời $f(x,y) = k(2x + 3y)$ trên hình vuông $(0,1)\\times(0,1)$ và bằng $0$ ở ngoài. Tìm hằng số $k$.",
+    "options": [
+      { "id": "A", "text": "$0,20$" },
+      { "id": "B", "text": "$0,40$" },
+      { "id": "C", "text": "$0,50$" },
+      { "id": "D", "text": "$2,50$" }
+    ],
+    "answer": "B",
+    "solution": "Điều kiện $\\int_0^1\\int_0^1 k(2x+3y)\\,dx\\,dy = 1 \\Rightarrow k(1 + 1,5) = 2,5k = 1 \\Rightarrow k = 0,4$.",
+    "realLife": "Tìm $k$ chính là bước chuẩn hóa để tổng thể tích xác suất bằng đúng $100\\%$.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Giá trị trung bình của $2x + 3y$ trên $(0,1)\\times(0,1)$ là $2(0,5) + 3(0,5) = 2,5 > 1$, nên $k$ phải là nghịch đảo của $2,5$ (nhỏ hơn $1$).",
+      "eliminable": ["C", "D"],
+      "explanation": "Loại $2,5$ (quên lấy nghịch đảo) và $0,5$; $1 / 2,5 = 0,4$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-5-1-01",
+    "lessonId": 5,
+    "sectionKey": "5.1",
+    "difficulty": 1,
+    "stem": "Cho biến ngẫu nhiên rời rạc $X$ nhận các giá trị $0, 1, 2, 3$ với xác suất tương ứng $0,2; 0,4; 0,3; 0,1$. Kỳ vọng $E(X)$ bằng bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$1,10$" },
+      { "id": "B", "text": "$1,30$" },
+      { "id": "C", "text": "$1,50$" },
+      { "id": "D", "text": "$2,00$" }
+    ],
+    "answer": "B",
+    "solution": "$E(X) = 0\\cdot0,2 + 1\\cdot0,4 + 2\\cdot0,3 + 3\\cdot0,1 = 0 + 0,4 + 0,6 + 0,3 = 1,3$.",
+    "realLife": "Xác suất dồn nhiều vào $0$ và $1$ ($60\\%$) nên trung tâm cân bằng $E(X)$ bị kéo lệch về dưới mức giữa $1,5$.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Vì $P(X \\le 1) = 0,6 > 0,5$, trọng tâm kỳ vọng $E(X)$ chắc chắn nhỏ hơn điểm chính giữa $1,5$.",
+      "eliminable": ["C", "D"],
+      "explanation": "Loại $1,50$ và $2,00$; tính trực tiếp ra $1,30$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-5-1-02",
+    "lessonId": 5,
+    "sectionKey": "5.1",
+    "difficulty": 2,
+    "stem": "Biết biến ngẫu nhiên $X$ có kỳ vọng $E(X) = 1,25$. Kỳ vọng của $g(X) = 4X + 3$ bằng bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$5,00$" },
+      { "id": "B", "text": "$7,25$" },
+      { "id": "C", "text": "$8,00$" },
+      { "id": "D", "text": "$23,00$" }
+    ],
+    "answer": "C",
+    "solution": "Theo tính chất tuyến tính của kỳ vọng: $E(4X + 3) = 4E(X) + 3 = 4(1,25) + 3 = 8$.",
+    "realLife": "Nếu giá mỗi món hàng tăng 4 lần rồi cộng thêm 3 nghìn phí đóng gói, giá trung bình cũng biến đổi y hệt.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Kỳ vọng có tính tuyến tính: cả hệ số nhân $4$ lẫn hằng số cộng $3$ đều được giữ nguyên khi đưa ra ngoài dấu $E(\\cdot)$.",
+      "eliminable": ["A", "D"],
+      "explanation": "Loại $5,00$ (quên cộng 3) và $23,00$ (nhầm bình phương hệ số như phương sai)."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-5-1-03",
+    "lessonId": 5,
+    "sectionKey": "5.1",
+    "difficulty": 2,
+    "stem": "Một trò chơi đặt cược $10.000$đ cho 1 số (từ 00 đến 99); nếu trúng thưởng $700.000$đ (xác suất $1/100$), trượt mất tiền cược. Kỳ vọng tiền **lãi ròng** mỗi lượt là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$-3.000$đ" },
+      { "id": "B", "text": "$0$đ" },
+      { "id": "C", "text": "$+3.000$đ" },
+      { "id": "D", "text": "$+7.000$đ" }
+    ],
+    "answer": "A",
+    "solution": "$E(\\text{lãi}) = (700000 - 10000)\\cdot 0,01 + (-10000)\\cdot 0,99 = 7000 - 10000 = -3000$đ.",
+    "realLife": "Kỳ vọng âm chứng minh bằng toán học rằng các trò chơi may rủi có lợi thế nhà cái càng chơi lâu càng lỗ.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Tiền thưởng chỉ gấp $70$ lần tiền cược nhưng cơ hội trúng chỉ là $1/100$, nên về lâu dài người chơi chắc chắn bị lỗ (kỳ vọng âm).",
+      "eliminable": ["B", "C", "D"],
+      "explanation": "Chỉ có phương án A mang giá trị âm ($-3.000$đ)."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-5-2-04",
+    "lessonId": 5,
+    "sectionKey": "5.2",
+    "difficulty": 2,
+    "stem": "Biết biến ngẫu nhiên $X$ có phương sai $D(X) = 2$. Phương sai của $Y = 4X + 3$ bằng bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$8$" },
+      { "id": "B", "text": "$11$" },
+      { "id": "C", "text": "$32$" },
+      { "id": "D", "text": "$35$" }
+    ],
+    "answer": "C",
+    "solution": "Tính chất phương sai: $D(aX + b) = a^2 D(X) = 4^2 \\cdot 2 = 32$. Hằng số $+3$ không làm thay đổi độ phân tán.",
+    "realLife": "Cộng thêm hằng số chỉ dịch cả đồ thị sang phải chứ không làm dữ liệu phân tán rộng thêm, còn nhân 4 làm phương sai tăng $4^2=16$ lần.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Trong công thức $D(aX+b)$, hằng số $b$ biến mất hoàn toàn còn hệ số $a$ bị bình phương lên.",
+      "eliminable": ["A", "B", "D"],
+      "explanation": "Loại $8$ (quên bình phương), $11$ và $35$ (cộng nhầm hằng số 3)."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-5-2-05",
+    "lessonId": 5,
+    "sectionKey": "5.2",
+    "difficulty": 1,
+    "stem": "Hai quán trà sữa A và B đều có thời gian giao hàng trung bình là $20$ phút. Quán A có độ lệch chuẩn $1,5$ phút, quán B có độ lệch chuẩn $9$ phút. Nhận xét nào đúng?",
+    "options": [
+      { "id": "A", "text": "Quán B giao nhanh hơn quán A" },
+      { "id": "B", "text": "Quán A giao ổn định và dễ dự đoán giờ hơn quán B" },
+      { "id": "C", "text": "Hai quán có chất lượng giao hàng hoàn toàn giống nhau" },
+      { "id": "D", "text": "Quán A có phương sai lớn hơn quán B" }
+    ],
+    "answer": "B",
+    "solution": "Cùng kỳ vọng $20$ phút nhưng quán A có độ lệch chuẩn (và phương sai) nhỏ hơn nhiều nên thời gian giao ít dao động, ổn định hơn.",
+    "realLife": "Trong SLA dịch vụ CNTT (như độ trễ API), kỹ sư luôn theo dõi cả trung bình lẫn độ lệch chuẩn/p95 để đảm bảo ổn định.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Phương sai và độ lệch chuẩn càng nhỏ thì dữ liệu càng bám sát giá trị trung bình.",
+      "eliminable": ["A", "C", "D"],
+      "explanation": "Độ lệch chuẩn nhỏ hơn đồng nghĩa độ ổn định cao hơn."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-6-1-01",
+    "lessonId": 6,
+    "sectionKey": "6.1",
+    "difficulty": 2,
+    "stem": "Cho hai biến ngẫu nhiên $X$ và $Y$ có $E(X) = 3$ và $E(Y) = 5$. Nếu $X$ và $Y$ **độc lập**, giá trị của $E(XY)$ bằng bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$8$" },
+      { "id": "B", "text": "$15$" },
+      { "id": "C", "text": "$25$" },
+      { "id": "D", "text": "Không đủ dữ kiện để tính" }
+    ],
+    "answer": "B",
+    "solution": "Khi $X$ và $Y$ độc lập thì $E(XY) = E(X) \\cdot E(Y) = 3 \\times 5 = 15$.",
+    "realLife": "Chỉ khi hai yếu tố độc lập nhau ta mới được nhân trực tiếp hai kỳ vọng để ra kỳ vọng của tích.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Vì đề bài đã cho rõ giả thiết $X$ và $Y$ độc lập, công thức $E(XY) = E(X)E(Y)$ áp dụng trực tiếp.",
+      "eliminable": ["A", "D"],
+      "explanation": "Loại $8$ (là $E(X+Y)$) và D; tích hai kỳ vọng bằng $15$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-6-2-02",
+    "lessonId": 6,
+    "sectionKey": "6.2",
+    "difficulty": 2,
+    "stem": "Nếu hiệp phương sai $\\text{Cov}(X, Y) < 0$ thì mối liên hệ giữa $X$ và $Y$ có xu hướng như thế nào?",
+    "options": [
+      { "id": "A", "text": "$X$ tăng thì $Y$ thường tăng theo" },
+      { "id": "B", "text": "$X$ tăng thì $Y$ thường giảm xuống" },
+      { "id": "C", "text": "$X$ và $Y$ chắc chắn độc lập nhau" },
+      { "id": "D", "text": "Phương sai của $X$ mang giá trị âm" }
+    ],
+    "answer": "B",
+    "solution": "Covariance âm thể hiện xu hướng biến thiên ngược chiều: khi $X$ lớn hơn trung bình thì $Y$ có xu hướng nhỏ hơn trung bình.",
+    "realLife": "Ví dụ kinh điển: số giờ cày game khuya và số giờ ngủ ngon thường có hiệp phương sai âm.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Phương sai không bao giờ âm, và nếu độc lập thì Covariance phải bằng $0$.",
+      "eliminable": ["C", "D"],
+      "explanation": "Loại C và D; dấu âm biểu thị xu hướng nghịch biến."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-6-3-03",
+    "lessonId": 6,
+    "sectionKey": "6.3",
+    "difficulty": 1,
+    "stem": "Hệ số tương quan tuyến tính $\\rho_{XY}$ giữa hai biến ngẫu nhiên luôn nằm trong đoạn nào?",
+    "options": [
+      { "id": "A", "text": "$[0; 1]$" },
+      { "id": "B", "text": "$[-1; 1]$" },
+      { "id": "C", "text": "$[0; +\\infty)$" },
+      { "id": "D", "text": "$(-\\infty; +\\infty)$" }
+    ],
+    "answer": "B",
+    "solution": "Theo bất đẳng thức Cauchy-Schwarz, $-1 \\le \\rho_{XY} \\le 1$.",
+    "realLife": "Vì luôn chuẩn hóa trong $[-1, 1]$ nên $\\rho = -0,9$ biểu thị tương quan nghịch rất chặt còn $\\rho = +0,9$ là tương quan thuận rất chặt.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Tương quan có thể thuận (dương) hoặc nghịch (âm), và đã được chia chuẩn hóa theo $\\sigma_X\\sigma_Y$ nên không thể vượt quá $1$ về độ lớn.",
+      "eliminable": ["A", "C", "D"],
+      "explanation": "Chỉ đoạn $[-1; 1]$ vừa chứa dấu âm/dương vừa bị chặn về độ lớn bằng 1."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-6-3-04",
+    "lessonId": 6,
+    "sectionKey": "6.3",
+    "difficulty": 3,
+    "stem": "Hai xạ thủ $A$ và $B$ bắn độc lập vào bia. Gọi $X, Y$ lần lượt là số viên đạn trúng đích của $A$ và $B$. Hệ số tương quan $\\rho_{XY}$ bằng bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$-1$" },
+      { "id": "B", "text": "$0$" },
+      { "id": "C", "text": "$0,48$" },
+      { "id": "D", "text": "$1$" }
+    ],
+    "answer": "B",
+    "solution": "Vì $X$ và $Y$ độc lập nên $E(XY) = E(X)E(Y) \\Rightarrow \\text{Cov}(X,Y) = 0 \\Rightarrow \\rho_{XY} = 0$.",
+    "realLife": "Khi hai biến độc lập hoàn toàn, chúng không có xu hướng kéo nhau lên hay xuống nên tương quan luôn bằng 0.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Nếu $X$ và $Y$ độc lập thì $\\text{Cov}(X, Y) = E(XY) - E(X)E(Y) = 0$.",
+      "eliminable": ["A", "D"],
+      "explanation": "Tử số Covariance bằng 0 kéo theo hệ số tương quan bằng đúng 0."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-7-1-01",
+    "lessonId": 7,
+    "sectionKey": "7.1",
+    "difficulty": 2,
+    "stem": "Một sinh viên khoanh bừa 10 câu trắc nghiệm 4 đáp án (xác suất đúng mỗi câu $p = 0,25$, các câu độc lập). Xác suất để bạn đó làm đúng **đúng 2 câu** là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,1459$" },
+      { "id": "B", "text": "$0,2816$" },
+      { "id": "C", "text": "$0,3828$" },
+      { "id": "D", "text": "$0,5256$" }
+    ],
+    "answer": "B",
+    "solution": "$X \\sim B(10; 0,25) \\Rightarrow P(X=2) = C_{10}^2 (0,25)^2 (0,75)^8 = 45 \\cdot 0,0625 \\cdot 0,10011 \\approx 0,2816$.",
+    "realLife": "Kỳ vọng số câu đúng là $np = 2,5$, nên $X=2$ và $X=3$ là hai mốc có xác suất cao nhất (khoảng 25–28%).",
+    "simulation": { "type": "binomial", "params": { "n": 10, "p": 0.25, "op": "==", "target": 2 }, "expected": 0.2816 },
+    "bayesHint": null,
+    "status": "active"
+  },
+  {
+    "id": "q-7-1-02",
+    "lessonId": 7,
+    "sectionKey": "7.1",
+    "difficulty": 1,
+    "stem": "Xác suất một bệnh nhân sống sót sau khi mắc một loại bệnh hiếm là $p = 0,4$. Trong $n = 15$ bệnh nhân độc lập, **số bệnh nhân sống sót kỳ vọng** là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$3,6$" },
+      { "id": "B", "text": "$6,0$" },
+      { "id": "C", "text": "$9,0$" },
+      { "id": "D", "text": "$10,0$" }
+    ],
+    "answer": "B",
+    "solution": "Với phân phối nhị thức $X \\sim B(15; 0,4)$, kỳ vọng là $E(X) = np = 15 \\times 0,4 = 6$.",
+    "realLife": "Công thức $E(X)=np$ giúp ước lượng nhanh số ca thành công trung bình trong thử nghiệm y tế hay chiến dịch marketing.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Tỷ lệ sống sót là $40\\%$ (nhỏ hơn một nửa của 15 là $7,5$), nên kỳ vọng chắc chắn nhỏ hơn $7,5$.",
+      "eliminable": ["C", "D"],
+      "explanation": "Loại $9,0$ và $10,0$; $3,6$ là phương sai $npq$, còn kỳ vọng $np = 6,0$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-7-2-03",
+    "lessonId": 7,
+    "sectionKey": "7.2",
+    "difficulty": 3,
+    "stem": "Một hộp có 10 bóng xanh, 3 bóng đỏ và 7 bóng vàng. Lấy ngẫu nhiên đồng thời 5 quả bóng. Xác suất lấy được **đúng 3 quả bóng xanh** là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,2450$" },
+      { "id": "B", "text": "$0,3483$" },
+      { "id": "C", "text": "$0,4620$" },
+      { "id": "D", "text": "$0,5810$" }
+    ],
+    "answer": "B",
+    "solution": "Dùng phân phối siêu bội ($N=20, k=10, n=5$): $P(X=3) = \\frac{C_{10}^3 C_{10}^2}{C_{20}^5} = \\frac{120 \\times 45}{15504} \\approx 0,3483$.",
+    "realLife": "Vì lấy đồng thời không hoàn lại từ lô 20 quả hữu hạn nên đây là bài toán chuẩn của phân phối siêu bội.",
+    "simulation": { "type": "urn", "params": { "items": { "xanh": 10, "khác": 10 }, "draw": 5, "replacement": false, "targetColor": "xanh", "op": "==", "target": 3 }, "expected": 0.3483 },
+    "bayesHint": null,
+    "status": "active"
+  },
+  {
+    "id": "q-7-3-04",
+    "lessonId": 7,
+    "sectionKey": "7.3",
+    "difficulty": 2,
+    "stem": "Cho $Z \\sim N(0, 1)$ là biến ngẫu nhiên chuẩn tắc. Xác suất $P(-1 \\le Z \\le 1)$ gần nhất với giá trị nào?",
+    "options": [
+      { "id": "A", "text": "$0,5000$" },
+      { "id": "B", "text": "$0,6827$" },
+      { "id": "C", "text": "$0,9545$" },
+      { "id": "D", "text": "$0,9973$" }
+    ],
+    "answer": "B",
+    "solution": "Theo quy tắc thực nghiệm 68–95–99,7 của phân phối chuẩn: $P(|Z| \\le 1) \\approx 0,6827$.",
+    "realLife": "Khoảng $\\mu \\pm 1\\sigma$ chứa khoảng $68\\%$ dữ liệu, $\\mu \\pm 2\\sigma$ chứa $95\\%$ và $\\mu \\pm 3\\sigma$ chứa $99,7\\%$.",
+    "simulation": { "type": "normal", "params": { "mu": 0, "sigma": 1, "a": -1, "b": 1 }, "expected": 0.6827 },
+    "bayesHint": {
+      "clue": "Quy tắc 68–95–99,7 tương ứng lần lượt với $1\\sigma, 2\\sigma$ và $3\\sigma$.",
+      "eliminable": ["C", "D"],
+      "explanation": "$0,9545$ là cho $\\pm 2\\sigma$ và $0,9973$ là cho $\\pm 3\\sigma$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-7-3-05",
+    "lessonId": 7,
+    "sectionKey": "7.3",
+    "difficulty": 3,
+    "stem": "Tuổi thọ một loại bóng đèn tuân theo phân phối chuẩn với $\\mu = 800$ giờ và $\\sigma = 40$ giờ. Xác suất để bóng đèn có tuổi thọ **lớn hơn 840 giờ** là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,0228$" },
+      { "id": "B", "text": "$0,1587$" },
+      { "id": "C", "text": "$0,3413$" },
+      { "id": "D", "text": "$0,8413$" }
+    ],
+    "answer": "B",
+    "solution": "Chuẩn hóa $Z = \\frac{840 - 800}{40} = 1$. Do đó $P(X > 840) = P(Z > 1) = 1 - 0,8413 = 0,1587$.",
+    "realLife": "Bóng đèn bền hơn trung bình ít nhất 1 độ lệch chuẩn chỉ chiếm khoảng 15,9% tổng sản phẩm.",
+    "simulation": { "type": "normal", "params": { "mu": 800, "sigma": 40, "a": 840, "b": 10000 }, "expected": 0.1587 },
+    "bayesHint": {
+      "clue": "Vì $840 > \\mu = 800$ nên xác suất $P(X > 840)$ chắc chắn phải nhỏ hơn $0,5$.",
+      "eliminable": ["D"],
+      "explanation": "Loại $0,8413$ (đây là $P(X < 840)$); lấy $1 - 0,8413 = 0,1587$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-7-3-06",
+    "lessonId": 7,
+    "sectionKey": "7.1",
+    "difficulty": 3,
+    "stem": "Số lỗi phát sinh trên một máy chủ trong 1 giờ tuân theo phân phối Poisson với $\\lambda = 3$. Xác suất trong 1 giờ **không có lỗi nào ($X=0$)** là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,0498$" },
+      { "id": "B", "text": "$0,1494$" },
+      { "id": "C", "text": "$0,2240$" },
+      { "id": "D", "text": "$0,3333$" }
+    ],
+    "answer": "A",
+    "solution": "Với $X \\sim P(3)$, ta có $P(X=0) = \\frac{3^0 e^{-3}}{0!} = e^{-3} \\approx 0,0498$.",
+    "realLife": "Phân phối Poisson rất quen thuộc khi giám sát lưu lượng request hoặc đếm số lỗi server theo khung giờ.",
+    "simulation": { "type": "poisson", "params": { "lambda": 3, "op": "==", "target": 0 }, "expected": 0.0498 },
+    "bayesHint": null,
+    "status": "active"
+  },
+  {
+    "id": "q-8-1-01",
+    "lessonId": 8,
+    "sectionKey": "8.1",
+    "difficulty": 1,
+    "stem": "Để khảo sát điểm trung bình của 15.000 sinh viên toàn trường, nhóm nghiên cứu chọn ngẫu nhiên 200 sinh viên để lấy điểm. Tập hợp 200 sinh viên này được gọi là gì?",
+    "options": [
+      { "id": "A", "text": "Tổng thể" },
+      { "id": "B", "text": "Mẫu ngẫu nhiên" },
+      { "id": "C", "text": "Tham số tổng thể" },
+      { "id": "D", "text": "Miền bác bỏ" }
+    ],
+    "answer": "B",
+    "solution": "15.000 sinh viên là tổng thể; 200 sinh viên được chọn ngẫu nhiên đại diện để đo đạc là mẫu ngẫu nhiên cỡ $n=200$.",
+    "realLife": "Giống như múc 1 thìa canh (mẫu) để nếm thử độ mặn của cả nồi canh (tổng thể).",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Tổng thể là toàn bộ 15.000 sinh viên, còn phần nhỏ trích ra để đo đạc mới là mẫu.",
+      "eliminable": ["A", "D"],
+      "explanation": "Loại Tổng thể và Miền bác bỏ; 200 sinh viên là mẫu ngẫu nhiên."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-8-2-02",
+    "lessonId": 8,
+    "sectionKey": "8.2",
+    "difficulty": 2,
+    "stem": "Trong công thức phương sai mẫu $s^2 = \\frac{1}{n-1}\\sum_{i=1}^n (x_i - \\overline{x})^2$, vì sao ta chia cho $n-1$ thay vì $n$?",
+    "options": [
+      { "id": "A", "text": "Để phép tính dễ bấm máy tính Casio hơn" },
+      { "id": "B", "text": "Để $s^2$ là ước lượng không chệch cho phương sai tổng thể $\\sigma^2$" },
+      { "id": "C", "text": "Vì giá trị đầu tiên $x_1$ luôn bị bỏ qua" },
+      { "id": "D", "text": "Để phương sai mẫu luôn nhỏ hơn phương sai tổng thể" }
+    ],
+    "answer": "B",
+    "solution": "Chia cho $n-1$ (hiệu chỉnh Bessel) bù cho việc dùng $\\overline{x}$ thay cho $\\mu$, giúp $E(S^2) = \\sigma^2$ (ước lượng không chệch).",
+    "realLife": "Khi mẫu nhỏ (như 7 hộp cá ngừ), nếu chia cho $n$ ta sẽ đánh giá thấp độ biến động thật của dây chuyền.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Chia cho $n-1$ (số nhỏ hơn $n$) làm kết quả $s^2$ lớn lên một chút để bù sai lệch, nên không thể làm nó nhỏ hơn.",
+      "eliminable": ["C", "D"],
+      "explanation": "Loại C và D; mục đích toán học là đảm bảo ước lượng không chệch $E(S^2)=\\sigma^2$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-8-3-03",
+    "lessonId": 8,
+    "sectionKey": "8.3",
+    "difficulty": 2,
+    "stem": "Theo **Định lý Giới hạn Trung tâm (CLT)**, khi cỡ mẫu $n$ đủ lớn ($n \\ge 30$), trung bình mẫu $\\overline{X}$ có phân phối xấp xỉ phân phối nào?",
+    "options": [
+      { "id": "A", "text": "Phân phối đều trên $[0, 1]$" },
+      { "id": "B", "text": "Phân phối chuẩn $N\\left(\\mu, \\frac{\\sigma^2}{n}\\right)$" },
+      { "id": "C", "text": "Phân phối siêu bội" },
+      { "id": "D", "text": "Phân phối mũ" }
+    ],
+    "answer": "B",
+    "solution": "Định lý Giới hạn Trung tâm khẳng định với $n$ đủ lớn, $\\overline{X} \\approx N(\\mu, \\sigma^2/n)$ bất kể hình dạng phân phối gốc của tổng thể.",
+    "realLife": "Đây là 'phép màu' giúp ta áp dụng được bảng chuẩn $z$ cho hầu hết bài toán thống kê cỡ mẫu lớn.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "CLT là lý do khiến đường cong hình chuông xuất hiện khắp nơi khi lấy trung bình nhiều quan sát độc lập.",
+      "eliminable": ["A", "C", "D"],
+      "explanation": "Chỉ phương án B nêu đúng phân phối chuẩn với phương sai giảm $n$ lần ($\\sigma^2/n$)."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-8-3-04",
+    "lessonId": 8,
+    "sectionKey": "8.3",
+    "difficulty": 4,
+    "stem": "Một tổng thể tuân theo phân phối chuẩn $N(100, 16^2)$. Lấy mẫu ngẫu nhiên cỡ $n = 16$. Xác suất để trung bình mẫu $\\overline{X}$ nằm trong khoảng $[96; 104]$ là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,3829$" },
+      { "id": "B", "text": "$0,6827$" },
+      { "id": "C", "text": "$0,9545$" },
+      { "id": "D", "text": "$0,9973$" }
+    ],
+    "answer": "B",
+    "solution": "Độ lệch chuẩn của $\\overline{X}$ là $\\sigma_{\\overline{X}} = \\frac{16}{\\sqrt{16}} = 4$. Khoảng $[96; 104]$ chính là $100 \\pm 1\\cdot\\sigma_{\\overline{X}} \\Rightarrow P(|Z| \\le 1) \\approx 0,6827$.",
+    "realLife": "Lấy trung bình của 16 lần đo giúp giảm sai số chuẩn đi $\\sqrt{16} = 4$ lần so với đo đơn lẻ 1 lần.",
+    "simulation": { "type": "custom", "params": { "fn": "sampleMeanRange", "mu": 100, "sigma": 16, "n": 16, "a": 96, "b": 104 }, "expected": 0.6827 },
+    "bayesHint": {
+      "clue": "Đừng quên chia $\\sigma = 16$ cho $\\sqrt{n} = 4$ để ra sai số chuẩn bằng $4$; khi đó $[96;104]$ đúng bằng $\\pm 1$ sai số chuẩn.",
+      "eliminable": ["C", "D"],
+      "explanation": "Khoảng $\\pm 1$ sai số chuẩn ứng với $68,27\\%$, không phải $95\\%$ hay $99,7\\%$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-9-1-01",
+    "lessonId": 9,
+    "sectionKey": "9.1",
+    "difficulty": 2,
+    "stem": "Giữ nguyên cỡ mẫu $n$ và số liệu mẫu, nếu tăng độ tin cậy của khoảng ước lượng từ $95\\%$ lên $99\\%$ thì độ rộng khoảng tin cậy sẽ thay đổi thế nào?",
+    "options": [
+      { "id": "A", "text": "Hẹp lại" },
+      { "id": "B", "text": "Rộng ra" },
+      { "id": "C", "text": "Không thay đổi" },
+      { "id": "D", "text": "Giảm đi một nửa" }
+    ],
+    "answer": "B",
+    "solution": "Khi tăng độ tin cậy từ $95\\%$ lên $99\\%$, giá trị tới hạn $z_{\\alpha/2}$ tăng từ $1,96$ lên $2,576$ nên sai số biên tăng và khoảng tin cậy rộng ra.",
+    "realLife": "Muốn chắc chắn 99% 'quăng lưới trúng cá' mà không tăng số lần khảo sát thì bạn buộc phải mở rộng chiếc lưới ra.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Độ tin cậy cao hơn đòi hỏi một vùng an toàn lớn hơn để bao trùm tham số thật $\\mu$.",
+      "eliminable": ["A", "D"],
+      "explanation": "Khoảng tin cậy phải rộng ra khi tăng mức độ chắc chắn."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-9-2-02",
+    "lessonId": 9,
+    "sectionKey": "9.2",
+    "difficulty": 2,
+    "stem": "Để tìm khoảng tin cậy $95\\%$ cho kỳ vọng $\\mu$ khi **chưa biết $\\sigma$**, cỡ mẫu nhỏ $n = 12$ và tổng thể có phân phối xấp xỉ chuẩn, ta phải tra bảng nào?",
+    "options": [
+      { "id": "A", "text": "Bảng phân phối chuẩn tắc $z$" },
+      { "id": "B", "text": "Bảng phân phối Student $t$ với bậc tự do $df = 11$" },
+      { "id": "C", "text": "Bảng phân phối Student $t$ với bậc tự do $df = 12$" },
+      { "id": "D", "text": "Bảng phân phối nhị thức" }
+    ],
+    "answer": "B",
+    "solution": "Chưa biết $\\sigma$ và $n < 30$ (tổng thể chuẩn) $\\Rightarrow$ dùng phân phối Student với bậc tự do $df = n - 1 = 12 - 1 = 11$.",
+    "realLife": "Phân phối Student có đuôi dày hơn phân phối chuẩn để bù cho rủi ro ước lượng $\\sigma$ từ mẫu nhỏ.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Mẫu nhỏ chưa biết $\\sigma$ luôn dùng bảng Student, và bậc tự do luôn là $n - 1$.",
+      "eliminable": ["A", "D"],
+      "explanation": "Loại bảng chuẩn $z$ và nhị thức; với $n=12$ thì $df = 11$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-9-2-03",
+    "lessonId": 9,
+    "sectionKey": "9.2",
+    "difficulty": 3,
+    "stem": "Khi giữ nguyên độ tin cậy và độ lệch chuẩn $\\sigma$, nếu muốn giảm sai số biên $\\varepsilon = z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}$ đi **một nửa**, ta cần tăng cỡ mẫu $n$ lên bao nhiêu lần?",
+    "options": [
+      { "id": "A", "text": "$2$ lần" },
+      { "id": "B", "text": "$4$ lần" },
+      { "id": "C", "text": "$8$ lần" },
+      { "id": "D", "text": "$16$ lần" }
+    ],
+    "answer": "B",
+    "solution": "Vì $\\varepsilon$ tỉ lệ nghịch với $\\sqrt{n}$, để $\\varepsilon$ giảm 2 lần thì $\\sqrt{n}$ phải tăng 2 lần, tức $n$ tăng $2^2 = 4$ lần.",
+    "realLife": "Đây là lý do khảo sát thực tế muốn tăng độ chính xác gấp đôi thường tốn gấp 4 lần chi phí thu thập dữ liệu.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Chú ý dấu căn bậc hai ở mẫu số $\\sqrt{n}$: tăng $n$ gấp 2 lần mới chỉ giảm sai số được $\\sqrt{2} \\approx 1,41$ lần.",
+      "eliminable": ["A", "D"],
+      "explanation": "Muốn mẫu số tăng 2 lần thì bên trong dấu căn phải tăng $2^2 = 4$ lần."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-9-3-04",
+    "lessonId": 9,
+    "sectionKey": "9.3",
+    "difficulty": 3,
+    "stem": "Khoảng tin cậy $95\\%$ cho hiệu hai trung bình $\\mu_1 - \\mu_2$ giữa hai phương pháp học là $(1,2 ; 4,8)$. Kết luận nào hợp lý nhất?",
+    "options": [
+      { "id": "A", "text": "Không có sự khác biệt đáng kể giữa hai phương pháp" },
+      { "id": "B", "text": "Có cơ sở ở độ tin cậy $95\\%$ cho thấy $\\mu_1 > \\mu_2$" },
+      { "id": "C", "text": "Có cơ sở cho thấy $\\mu_1 < \\mu_2$" },
+      { "id": "D", "text": "Chắc chắn $100\\%$ rằng $\\mu_1 - \\mu_2 = 3$" }
+    ],
+    "answer": "B",
+    "solution": "Toàn bộ khoảng tin cậy $(1,2 ; 4,8)$ đều dương (không chứa số $0$), nên ở mức tin cậy $95\\%$ ta có cơ sở kết luận $\\mu_1 > \\mu_2$.",
+    "realLife": "Quy tắc vàng khi đọc báo cáo A/B Testing: khoảng tin cậy hiệu không chứa $0$ chứng tỏ có khác biệt có ý nghĩa thống kê.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Cả hai đầu mút $1,2$ và $4,8$ đều lớn hơn $0$, đồng thời ước lượng thống kê không bao giờ khẳng định chắc chắn $100\\%$.",
+      "eliminable": ["C", "D"],
+      "explanation": "Khoảng toàn dương loại bỏ $\\mu_1 < \\mu_2$ và khẳng định tuyệt đối $100\\%$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-10-1-01",
+    "lessonId": 10,
+    "sectionKey": "10.1",
+    "difficulty": 1,
+    "stem": "Điều tra ngẫu nhiên $500$ gia đình có tivi thấy $340$ gia đình sử dụng kênh HBO. Ước lượng điểm (tỷ lệ mẫu $f$) cho tỷ lệ gia đình dùng HBO là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,32$" },
+      { "id": "B", "text": "$0,50$" },
+      { "id": "C", "text": "$0,68$" },
+      { "id": "D", "text": "$0,74$" }
+    ],
+    "answer": "C",
+    "solution": "Tỷ lệ mẫu $f = \\frac{k}{n} = \\frac{340}{500} = 0,68$ (tức $68\\%$).",
+    "realLife": "Tỷ lệ mẫu $f = k/n$ là tâm của khoảng tin cậy tỷ lệ trong mọi cuộc thăm dò thị trường.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Vì $340$ lớn hơn hẳn một nửa của $500$ ($250$), tỷ lệ mẫu phải lớn hơn $0,5$.",
+      "eliminable": ["A", "B"],
+      "explanation": "Loại $0,32$ (tỷ lệ không dùng) và $0,50$; chia $340/500 = 0,68$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-10-1-02",
+    "lessonId": 10,
+    "sectionKey": "10.1",
+    "difficulty": 3,
+    "stem": "Khi cần xác định cỡ mẫu tối thiểu $n$ để ước lượng tỷ lệ $p$ với sai số cho trước mà **chưa biết trước ước lượng $\\hat{p}$**, ta thay $\\hat{p}$ bằng giá trị nào để an toàn nhất?",
+    "options": [
+      { "id": "A", "text": "$0,1$" },
+      { "id": "B", "text": "$0,25$" },
+      { "id": "C", "text": "$0,5$" },
+      { "id": "D", "text": "$1,0$" }
+    ],
+    "answer": "C",
+    "solution": "Vì tích $\\hat{p}(1-\\hat{p})$ đạt cực đại bằng $0,25$ tại $\\hat{p} = 0,5$, chọn $\\hat{p}=0,5$ đảm bảo cỡ mẫu đủ lớn cho mọi trường hợp.",
+    "realLife": "Đây là công thức tiêu chuẩn các công ty khảo sát dùng để lên ngân sách mẫu khi chưa có khảo sát thử.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Nếu chọn $\\hat{p}=1$ thì $\\hat{p}(1-\\hat{p})=0$ (vô lý), còn cực đại của $p(1-p)$ nằm đúng giữa đoạn $[0, 1]$.",
+      "eliminable": ["A", "D"],
+      "explanation": "Tại $\\hat{p}=0,5$, giá trị $p(1-p)=0,25$ là lớn nhất."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-10-1-03",
+    "lessonId": 10,
+    "sectionKey": "10.1",
+    "difficulty": 2,
+    "stem": "Trong bài toán ước lượng tỷ lệ cỡ mẫu lớn ($n \\ge 30$), sai số biên của khoảng tin cậy $(1-\\alpha)100\\%$ có công thức nào?",
+    "options": [
+      { "id": "A", "text": "$z_{\\alpha/2} \\sqrt{\\frac{f(1-f)}{n}}$" },
+      { "id": "B", "text": "$z_{\\alpha/2} \\frac{f(1-f)}{n}$" },
+      { "id": "C", "text": "$t_{\\alpha/2} \\frac{f}{n}$" },
+      { "id": "D", "text": "$z_{\\alpha/2} \\sqrt{n f(1-f)}$" }
+    ],
+    "answer": "A",
+    "solution": "Độ lệch chuẩn của tỷ lệ mẫu là $\\sqrt{\\frac{f(1-f)}{n}}$, nhân với $z_{\\alpha/2}$ cho sai số biên.",
+    "realLife": "Khi $n$ càng lớn, sai số biên phải giảm dần về $0$ theo $1/\\sqrt{n}$.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Cỡ mẫu $n$ tăng thì sai số phải giảm đi, nên $n$ bắt buộc nằm ở mẫu số dưới dấu căn bậc hai.",
+      "eliminable": ["C", "D"],
+      "explanation": "Loại D ($n$ ở tử số làm sai số tăng theo $n$) và C."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-10-2-04",
+    "lessonId": 10,
+    "sectionKey": "10.2",
+    "difficulty": 2,
+    "stem": "Quy trình cũ có $75$ phế phẩm trong $1500$ sản phẩm; quy trình mới có $80$ phế phẩm trong $2000$ sản phẩm. Hiệu tỷ lệ phế phẩm mẫu $f_1 - f_2$ bằng bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$-0,01$" },
+      { "id": "B", "text": "$0,01$" },
+      { "id": "C", "text": "$0,04$" },
+      { "id": "D", "text": "$0,05$" }
+    ],
+    "answer": "B",
+    "solution": "$f_1 = \\frac{75}{1500} = 0,05$ ($5\\%$); $f_2 = \\frac{80}{2000} = 0,04$ ($4\\%$). Hiệu $f_1 - f_2 = 0,05 - 0,04 = 0,01$.",
+    "realLife": "Dù số phế phẩm quy trình mới nhiều hơn (80 vs 75), sản lượng lớn hơn nên tỷ lệ lỗi thực tế lại giảm 1%.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Quy trình cũ lỗi $5\\%$ ($0,05$), quy trình mới lỗi $4\\%$ ($0,04$), nên hiệu $f_1 - f_2$ phải dương và nhỏ hơn $0,04$.",
+      "eliminable": ["A", "C", "D"],
+      "explanation": "Chỉ $0,01$ là hiệu dương giữa $0,05$ và $0,04$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-11-1-01",
+    "lessonId": 11,
+    "sectionKey": "11.1",
+    "difficulty": 1,
+    "stem": "Trong kiểm định giả thuyết thống kê, **Sai lầm loại I** xảy ra khi nào?",
+    "options": [
+      { "id": "A", "text": "Bác bỏ $H_0$ trong khi thực tế $H_0$ đúng" },
+      { "id": "B", "text": "Không bác bỏ $H_0$ trong khi thực tế $H_0$ sai" },
+      { "id": "C", "text": "Bác bỏ $H_0$ khi $H_0$ sai" },
+      { "id": "D", "text": "Chọn cỡ mẫu quá lớn" }
+    ],
+    "answer": "A",
+    "solution": "Sai lầm loại I (xác suất bằng mức ý nghĩa $\\alpha$) là 'kết án oan': bác bỏ $H_0$ mặc dù $H_0$ đúng.",
+    "realLife": "Giống bộ lọc Spam xóa nhầm email thông báo học bổng thật (bác bỏ nhầm thư sạch).",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Hãy nhớ ví von phiên tòa: $H_0$ là 'bị cáo vô tội'. Sai lầm loại I là kết án oan người vô tội.",
+      "eliminable": ["C", "D"],
+      "explanation": "Bác bỏ $H_0$ khi $H_0$ sai là quyết định đúng, không phải sai lầm."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-11-1-02",
+    "lessonId": 11,
+    "sectionKey": "11.1",
+    "difficulty": 2,
+    "stem": "Khi đối thuyết là $H_1: \\mu > \\mu_0$ (kiểm định phía phải) ở mức ý nghĩa $\\alpha$ với tiêu chuẩn $Z$, miền bác bỏ $D$ có dạng nào?",
+    "options": [
+      { "id": "A", "text": "$z < -z_\\alpha$" },
+      { "id": "B", "text": "$z > z_\\alpha$" },
+      { "id": "C", "text": "$|z| > z_{\\alpha/2}$" },
+      { "id": "D", "text": "$|z| < z_{\\alpha/2}$" }
+    ],
+    "answer": "B",
+    "solution": "Nhìn dấu của $H_1$: dấu $>$ ứng với miền bác bỏ nằm hoàn toàn ở đuôi bên phải $z > z_\\alpha$.",
+    "realLife": "Mẹo nhớ 3 giây: mũi tên của dấu $>$ trong $H_1$ chỉ về bên phải nên miền bác bỏ nằm bên phải!",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Kiểm định một phía dồn toàn bộ $\\alpha$ về một đuôi (dùng $z_\\alpha$, không chia đôi $\\alpha/2$).",
+      "eliminable": ["C", "D"],
+      "explanation": "Loại các miền 2 phía dùng $\\alpha/2$; dấu $>$ ứng với đuôi phải $z > z_\\alpha$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-11-2-03",
+    "lessonId": 11,
+    "sectionKey": "11.2",
+    "difficulty": 3,
+    "stem": "Nhà sản xuất khẳng định dây câu chịu trung bình $\\mu_0 = 8$ kg ($\\sigma = 0,5$ kg). Thử $n = 50$ dây thấy $\\overline{x} = 7,8$ kg. Giá trị thống kê kiểm định $z$ gần nhất với số nào?",
+    "options": [
+      { "id": "A", "text": "$-2,83$" },
+      { "id": "B", "text": "$-1,41$" },
+      { "id": "C", "text": "$+1,41$" },
+      { "id": "D", "text": "$+2,83$" }
+    ],
+    "answer": "A",
+    "solution": "$z = \\frac{\\overline{x} - \\mu_0}{\\sigma / \\sqrt{n}} = \\frac{7,8 - 8,0}{0,5 / \\sqrt{50}} = \\frac{-0,2}{0,07071} \\approx -2,83$.",
+    "realLife": "Vì $|z| = 2,83 > 1,96$, mẫu thử đủ bằng chứng bác bỏ tuyên bố 8 kg của nhà sản xuất ở mức $\\alpha = 5\\%$.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Vì trung bình mẫu $\\overline{x} = 7,8$ nhỏ hơn $\\mu_0 = 8$, thống kê $z$ chắc chắn mang dấu âm.",
+      "eliminable": ["C", "D"],
+      "explanation": "Loại ngay 2 đáp án dương; chia $-0,2$ cho $0,5/\\sqrt{50}$ ra $-2,83$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-11-2-04",
+    "lessonId": 11,
+    "sectionKey": "11.2",
+    "difficulty": 2,
+    "stem": "Một bài kiểm định giả thuyết cho kết quả $p\\text{-value} = 0,012$ ở mức ý nghĩa $\\alpha = 0,05$. Ta đưa ra quyết định nào?",
+    "options": [
+      { "id": "A", "text": "Bác bỏ $H_0$ vì $p\\text{-value} < \\alpha$" },
+      { "id": "B", "text": "Không bác bỏ $H_0$ vì $p\\text{-value} < \\alpha$" },
+      { "id": "C", "text": "Chấp nhận chắc chắn $100\\%$ giả thuyết $H_0$" },
+      { "id": "D", "text": "Phải đổi mức ý nghĩa sang $\\alpha = 0,001$" }
+    ],
+    "answer": "A",
+    "solution": "Quy tắc p-value: nếu $p\\text{-value} < \\alpha$ ($0,012 < 0,05$), dữ liệu quá khó xảy ra nếu $H_0$ đúng $\\Rightarrow$ bác bỏ $H_0$.",
+    "realLife": "Câu thần chú kinh điển của dân Data Science: 'If p is low, the null must go!' (p nhỏ hơn $\\alpha$ thì bác bỏ $H_0$).",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "$p\\text{-value}$ càng nhỏ nghĩa là bằng chứng chống lại $H_0$ càng mạnh.",
+      "eliminable": ["B", "C"],
+      "explanation": "Vì $0,012 < 0,05$ nên đủ bằng chứng bác bỏ $H_0$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-11-3-05",
+    "lessonId": 11,
+    "sectionKey": "11.1",
+    "difficulty": 4,
+    "stem": "Với kiểm định phía phải dùng chuẩn tắc $Z \\sim N(0,1)$ tại ngưỡng tới hạn $z_{0,05} = 1,645$, xác suất $P(Z > 1,645)$ rơi vào miền bác bỏ khi $H_0$ đúng là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,0100$" },
+      { "id": "B", "text": "$0,0250$" },
+      { "id": "C", "text": "$0,0500$" },
+      { "id": "D", "text": "$0,1000$" }
+    ],
+    "answer": "C",
+    "solution": "Theo định nghĩa phân vị chuẩn tắc, $P(Z > 1,645) = 0,0500$, đúng bằng mức ý nghĩa $\\alpha = 5\\%$.",
+    "realLife": "Bạn có thể dùng Mô phỏng Monte Carlo để tự kiểm chứng tỷ lệ $Z > 1,645$ tiến sát $5\\%$ khi tăng số lần mô phỏng!",
+    "simulation": { "type": "normal", "params": { "mu": 0, "sigma": 1, "a": 1.645, "b": 100 }, "expected": 0.05 },
+    "bayesHint": {
+      "clue": "Ngưỡng $1,645$ chính là phân vị một phía cho mức ý nghĩa $5\\%$ (khác với $1,96$ là $2,5\\%$ mỗi đuôi).",
+      "eliminable": ["A", "D"],
+      "explanation": "Đuôi phải từ $1,645$ có diện tích đúng $0,05$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-12-1-01",
+    "lessonId": 12,
+    "sectionKey": "12.1",
+    "difficulty": 1,
+    "stem": "Loại thuốc cũ chỉ có tác dụng với $60\\%$ người dùng. Để kiểm chứng xem thuốc mới có **tốt hơn** loại cũ không, ta đặt đối thuyết $H_1$ như thế nào?",
+    "options": [
+      { "id": "A", "text": "$H_1: p < 0,6$" },
+      { "id": "B", "text": "$H_1: p > 0,6$" },
+      { "id": "C", "text": "$H_1: p = 0,6$" },
+      { "id": "D", "text": "$H_1: p \\ne 0,6$" }
+    ],
+    "answer": "B",
+    "solution": "Cụm từ 'tốt hơn $60\\%$' tương ứng với đối thuyết phía phải $H_1: p > 0,6$ (còn $H_0: p = 0,6$).",
+    "realLife": "Trong kiểm định, giả thuyết gốc $H_0$ luôn chứa dấu bằng ($=$), còn điều ta muốn chứng minh nằm ở $H_1$.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Đối thuyết $H_1$ không bao giờ chứa dấu bằng ($=$), và 'tốt hơn' mang nghĩa lớn hơn.",
+      "eliminable": ["A", "C"],
+      "explanation": "Loại dấu $=$ và dấu $<$; 'tốt hơn 60%' là $H_1: p > 0,6$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-12-1-02",
+    "lessonId": 12,
+    "sectionKey": "12.1",
+    "difficulty": 3,
+    "stem": "Thử thuốc mới trên $n = 100$ người thấy $70$ người có tác dụng ($f = 0,7$). Kiểm định $H_0: p = 0,6$ với $H_1: p > 0,6$. Giá trị thống kê $z$ gần nhất bằng bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$1,02$" },
+      { "id": "B", "text": "$2,04$" },
+      { "id": "C", "text": "$2,89$" },
+      { "id": "D", "text": "$4,08$" }
+    ],
+    "answer": "B",
+    "solution": "$z = \\frac{f - p_0}{\\sqrt{p_0(1-p_0)/n}} = \\frac{0,7 - 0,6}{\\sqrt{0,6\\cdot 0,4 / 100}} = \\frac{0,1}{\\sqrt{0,0024}} \\approx 2,04$.",
+    "realLife": "Mẫu số luôn dùng $p_0 = 0,6$ (theo giả thuyết $H_0$) chứ không dùng $f = 0,7$.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Sai số chuẩn $\\sqrt{0,24/100} \\approx 0,049$ xấp xỉ $0,05$, nên $z = 0,1 / 0,049$ sẽ nhỉnh hơn $2$ một chút.",
+      "eliminable": ["A", "D"],
+      "explanation": "Ước nhẩm $0,1 / 0,05 = 2$, kết quả chính xác là $2,04$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-12-1-03",
+    "lessonId": 12,
+    "sectionKey": "12.1",
+    "difficulty": 2,
+    "stem": "Khảo sát $1000$ người dân thấy $20$ người mắc sốt xuất huyết. Tỷ lệ mẫu $f$ thu được bằng bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,002$" },
+      { "id": "B", "text": "$0,020$" },
+      { "id": "C", "text": "$0,200$" },
+      { "id": "D", "text": "$0,015$" }
+    ],
+    "answer": "B",
+    "solution": "$f = \\frac{20}{1000} = 0,02$ (tức $2\\%$).",
+    "realLife": "Cẩn thận số chữ số 0 khi đổi giữa phần trăm ($2\\%$) và số thập phân ($0,02$) để không sai toàn bộ bài kiểm định.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "$20$ trên $1000$ bằng $2$ trên $100$, tức đúng $2\\%$.",
+      "eliminable": ["A", "C"],
+      "explanation": "$2\\%$ viết dưới dạng thập phân là $0,020$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-12-2-04",
+    "lessonId": 12,
+    "sectionKey": "12.2",
+    "difficulty": 3,
+    "stem": "Khi kiểm định hiệu hai tỷ lệ $H_0: p_1 = p_2$ từ hai mẫu $(k_1/n_1)$ và $(k_2/n_2)$, tỷ lệ gộp $\\hat{p}$ dùng trong mẫu số của thống kê $z$ được tính bằng công thức nào?",
+    "options": [
+      { "id": "A", "text": "$\\hat{p} = \\frac{k_1 + k_2}{n_1 + n_2}$" },
+      { "id": "B", "text": "$\\hat{p} = \\frac{f_1 + f_2}{2}$" },
+      { "id": "C", "text": "$\\hat{p} = f_1 \\cdot f_2$" },
+      { "id": "D", "text": "$\\hat{p} = |f_1 - f_2|$" }
+    ],
+    "answer": "A",
+    "solution": "Dưới $H_0: p_1 = p_2$, ta gộp chung 2 mẫu thành một mẫu lớn cỡ $n_1 + n_2$ với $k_1 + k_2$ thành công: $\\hat{p} = \\frac{k_1+k_2}{n_1+n_2}$.",
+    "realLife": "Không được lấy trung bình cộng đơn thuần $(f_1+f_2)/2$ khi cỡ mẫu $n_1 \\ne n_2$ vì mẫu lớn hơn phải có trọng số cao hơn.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Nếu $n_1 = 200$ và $n_2 = 500$, tỷ lệ gộp phải ưu tiên mẫu lớn hơn bằng cách cộng tử với tử, mẫu với mẫu.",
+      "eliminable": ["C", "D"],
+      "explanation": "Loại tích và hiệu; tỷ lệ gộp chuẩn là $(k_1+k_2)/(n_1+n_2)$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-13-1-01",
+    "lessonId": 13,
+    "sectionKey": "13.1",
+    "difficulty": 2,
+    "stem": "Phương pháp **Bình phương tối thiểu (OLS)** tìm đường thẳng hồi quy $\\hat{y} = a + bx$ bằng cách tối thiểu hóa đại lượng nào?",
+    "options": [
+      { "id": "A", "text": "Tổng các giá trị $y_i$" },
+      { "id": "B", "text": "Tổng bình phương các phần dư $SSE = \\sum_{i=1}^n (y_i - \\hat{y}_i)^2$" },
+      { "id": "C", "text": "Tích của $a$ và $b$" },
+      { "id": "D", "text": "Khoảng cách giữa $x_{\\max}$ và $x_{\\min}$" }
+    ],
+    "answer": "B",
+    "solution": "OLS chọn $(a, b)$ sao cho tổng bình phương sai số (phần dư) giữa giá trị thực $y_i$ và giá trị trên đường thẳng $\\hat{y}_i$ là nhỏ nhất.",
+    "realLife": "Đây cũng chính là hàm mất mát MSE (Mean Squared Error) kinh điển trong Machine Learning!",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Tên gọi 'Bình phương tối thiểu' nói trực tiếp rằng ta tối thiểu hóa tổng bình phương sai số.",
+      "eliminable": ["A", "C", "D"],
+      "explanation": "Chỉ phương án B chứa tổng bình phương phần dư."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-13-1-02",
+    "lessonId": 13,
+    "sectionKey": "13.1",
+    "difficulty": 1,
+    "stem": "Đường hồi quy tuyến tính dự báo điểm thi theo số giờ ôn tập có phương trình $\\hat{y} = 4,0 + 0,5x$. Nếu số giờ ôn tập $x$ tăng thêm $2$ giờ thì điểm dự báo $\\hat{y}$ thay đổi thế nào?",
+    "options": [
+      { "id": "A", "text": "Tăng thêm $0,5$ điểm" },
+      { "id": "B", "text": "Tăng thêm $1,0$ điểm" },
+      { "id": "C", "text": "Tăng thêm $5,0$ điểm" },
+      { "id": "D", "text": "Giảm đi $1,0$ điểm" }
+    ],
+    "answer": "B",
+    "solution": "Hệ số góc $b = 0,5$ nghĩa là $x$ tăng $1$ đơn vị thì $\\hat{y}$ tăng $0,5$; vậy $x$ tăng $2$ đơn vị thì $\\hat{y}$ tăng $2 \\times 0,5 = 1,0$ điểm.",
+    "realLife": "Hệ số góc $b$ cho biết 'tốc độ thay đổi' của biến phụ thuộc theo mỗi đơn vị biến giải thích.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Hệ số góc $b = +0,5 > 0$ nên $x$ tăng thì $\\hat{y}$ chắc chắn tăng, và hằng số $4,0$ không tham gia vào mức chênh lệch.",
+      "eliminable": ["C", "D"],
+      "explanation": "Loại giảm và $5,0$; mức tăng bằng $0,5 \\times 2 = 1,0$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-13-1-03",
+    "lessonId": 13,
+    "sectionKey": "13.1",
+    "difficulty": 3,
+    "stem": "Đường thẳng hồi quy tuyến tính mẫu $\\hat{y} = a + bx$ (tìm bằng OLS) luôn luôn đi qua điểm đặc biệt nào?",
+    "options": [
+      { "id": "A", "text": "Gốc tọa độ $(0, 0)$" },
+      { "id": "B", "text": "Điểm trung bình $(\\overline{x}, \\overline{y})$" },
+      { "id": "C", "text": "Điểm quan sát đầu tiên $(x_1, y_1)$" },
+      { "id": "D", "text": "Điểm $(1, 1)$" }
+    ],
+    "answer": "B",
+    "solution": "Từ công thức $a = \\overline{y} - b\\overline{x}$, ta luôn có $a + b\\overline{x} = \\overline{y}$, tức đường hồi quy luôn đi qua $(\\overline{x}, \\overline{y})$.",
+    "realLife": "Điểm $(\\overline{x}, \\overline{y})$ đóng vai trò 'trọng tâm' neo giữ đường hồi quy giữa đám mây dữ liệu.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Nhớ lại công thức tính hệ số chặn $a = \\overline{y} - b\\overline{x}$ sau khi tìm được $b$.",
+      "eliminable": ["A", "D"],
+      "explanation": "Thay $x = \\overline{x}$ vào $\\hat{y} = a + bx$ luôn ra đúng $\\overline{y}$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-13-2-04",
+    "lessonId": 13,
+    "sectionKey": "13.2",
+    "difficulty": 4,
+    "stem": "Trong ước lượng phương sai sai số $\\sigma^2$ của mô hình hồi quy tuyến tính đơn với $n$ cặp quan sát, công thức ước lượng không chệch $s^2$ chia tổng bình phương phần dư $SSE$ cho bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$n$" },
+      { "id": "B", "text": "$n - 1$" },
+      { "id": "C", "text": "$n - 2$" },
+      { "id": "D", "text": "$n + 2$" }
+    ],
+    "answer": "C",
+    "solution": "Vì ta đã ước lượng 2 tham số ($a$ và $b$) từ dữ liệu mẫu nên mất 2 bậc tự do: $s^2 = \\frac{SSE}{n - 2}$.",
+    "realLife": "Cứ ước lượng thêm 1 tham số từ mẫu là ta mất đi 1 bậc tự do: trung bình mất 1 ($n-1$), đường thẳng $a+bx$ mất 2 ($n-2$).",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Mô hình đường thẳng có 2 tham số cần ước lượng ($\\alpha$ và $\\beta$), nên bậc tự do phải giảm đi 2.",
+      "eliminable": ["A", "D"],
+      "explanation": "Bậc tự do của hồi quy đơn là $n - 2$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-14-1-01",
+    "lessonId": 14,
+    "sectionKey": "14.1",
+    "difficulty": 3,
+    "stem": "Khoảng tin cậy $95\\%$ cho hệ số góc $\\beta$ của đường hồi quy là $(0,35 ; 1,25)$. Điều này cho phép ta kết luận gì?",
+    "options": [
+      { "id": "A", "text": "Không có mối liên hệ tuyến tính giữa $X$ và $Y$" },
+      { "id": "B", "text": "Có bằng chứng ở độ tin cậy $95\\%$ rằng $\\beta > 0$ (liên hệ tuyến tính thuận)" },
+      { "id": "C", "text": "Hệ số góc $\\beta$ chắc chắn âm" },
+      { "id": "D", "text": "Mô hình hồi quy không thể dùng để dự báo" }
+    ],
+    "answer": "B",
+    "solution": "Vì khoảng tin cậy $(0,35; 1,25)$ không chứa $0$ và hoàn toàn dương, ta có cơ sở kết luận $\\beta > 0$, tức $X$ có tác động tuyến tính thuận lên $Y$.",
+    "realLife": "Nếu khoảng tin cậy của $\\beta$ chứa số $0$, biến đầu vào $X$ có thể chẳng thực sự ảnh hưởng gì đến $Y$.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Khoảng $(0,35; 1,25)$ hoàn toàn nằm bên phải số $0$, nên $\\beta = 0$ hay $\\beta < 0$ đều bị loại trừ ở mức tin cậy 95%.",
+      "eliminable": ["A", "C"],
+      "explanation": "Khoảng toàn dương khẳng định mối liên hệ tuyến tính thuận có ý nghĩa."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-14-1-02",
+    "lessonId": 14,
+    "sectionKey": "14.1",
+    "difficulty": 3,
+    "stem": "Khi xây dựng khoảng tin cậy cho hệ số góc $\\beta$ trong hồi quy tuyến tính đơn từ mẫu $n = 20$ cặp quan sát, ta tra bảng phân phối Student $t$ với bậc tự do bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$20$" },
+      { "id": "B", "text": "$19$" },
+      { "id": "C", "text": "$18$" },
+      { "id": "D", "text": "$17$" }
+    ],
+    "answer": "C",
+    "solution": "Hồi quy tuyến tính đơn có bậc tự do $df = n - 2 = 20 - 2 = 18$.",
+    "realLife": "Nhớ nhanh: ước lượng trung bình 1 mẫu dùng $n-1$, còn hồi quy 2 tham số $(a,b)$ dùng $n-2$.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Bậc tự do của hồi quy đơn bằng $n - 2$ vì đã dùng dữ liệu ước lượng cả $a$ lẫn $b$.",
+      "eliminable": ["A", "D"],
+      "explanation": "Với $n=20$ thì $df = 20 - 2 = 18$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-14-2-03",
+    "lessonId": 14,
+    "sectionKey": "14.2",
+    "difficulty": 1,
+    "stem": "Từ phương trình hồi quy $\\hat{y} = 3,5 + 0,4x$, giá trị dự báo điểm cho $Y$ tại $x_0 = 10$ bằng bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$4,0$" },
+      { "id": "B", "text": "$7,5$" },
+      { "id": "C", "text": "$13,9$" },
+      { "id": "D", "text": "$39,0$" }
+    ],
+    "answer": "B",
+    "solution": "Thay $x_0 = 10$ vào phương trình: $\\hat{y}_0 = 3,5 + 0,4 \\times 10 = 3,5 + 4 = 7,5$.",
+    "realLife": "Đây là dự báo điểm; trong thực tế luôn nên đi kèm khoảng dự báo để biết biên độ dao động có thể gặp.",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "$0,4 \\times 10 = 4$, cộng thêm hệ số chặn $3,5$ sẽ nằm dưới $10$.",
+      "eliminable": ["C", "D"],
+      "explanation": "$3,5 + 4 = 7,5$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-14-2-04",
+    "lessonId": 14,
+    "sectionKey": "14.2",
+    "difficulty": 4,
+    "stem": "Tại cùng một giá trị $x_0$ và cùng độ tin cậy $95\\%$, so sánh giữa **khoảng tin cậy cho giá trị trung bình $E(Y|x_0)$** và **khoảng dự báo cho một quan sát cá biệt $y_0$**, nhận xét nào đúng?",
+    "options": [
+      { "id": "A", "text": "Khoảng dự báo cho quan sát cá biệt luôn rộng hơn" },
+      { "id": "B", "text": "Khoảng tin cậy cho giá trị trung bình luôn rộng hơn" },
+      { "id": "C", "text": "Hai khoảng có độ rộng luôn bằng nhau" },
+      { "id": "D", "text": "Khoảng dự báo không phụ thuộc vào $x_0$" }
+    ],
+    "answer": "A",
+    "solution": "Công thức khoảng dự báo cá biệt có thêm số hạng $+1$ trong căn $\\sqrt{1 + \\frac{1}{n} + \\frac{(x_0-\\overline{x})^2}{S_{xx}}}$ để tính thêm biến động riêng của từng cá thể, nên luôn rộng hơn.",
+    "realLife": "Dự đoán điểm trung bình cả một lớp 100 bạn dễ chính xác hơn nhiều so với đoán đúng điểm của riêng 1 bạn bất kỳ!",
+    "simulation": null,
+    "bayesHint": {
+      "clue": "Đoán một cá thể đơn lẻ luôn có thêm độ ngẫu nhiên riêng ($+1$ trong căn bậc hai) so với đoán mức trung bình của cả nhóm.",
+      "eliminable": ["B", "C"],
+      "explanation": "Số hạng $+1$ khiến khoảng dự báo cá biệt luôn rộng hơn khoảng tin cậy trung bình."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-2-3-09",
+    "lessonId": 2,
+    "sectionKey": "2.3",
+    "difficulty": 3,
+    "stem": "Có 2 túi bóng: Túi 1 gồm 3 trắng, 7 xanh; Túi 2 gồm 10 trắng, 15 xanh. Lấy ngẫu nhiên mỗi túi 1 quả. Xác suất để **hai quả lấy ra cùng màu** là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,4200$" },
+      { "id": "B", "text": "$0,5400$" },
+      { "id": "C", "text": "$0,6200$" },
+      { "id": "D", "text": "$0,7000$" }
+    ],
+    "answer": "B",
+    "solution": "Hai trường hợp xung khắc: cùng trắng ($\\frac{3}{10}\\cdot\\frac{10}{25} = 0,12$) hoặc cùng xanh ($\\frac{7}{10}\\cdot\\frac{15}{25} = 0,42$). Tổng $P = 0,12 + 0,42 = 0,54$.",
+    "realLife": "Bài toán kết hợp cả quy tắc nhân (cho 2 túi độc lập) và quy tắc cộng (cho 2 trường hợp cùng trắng / cùng xanh).",
+    "simulation": { "type": "custom", "params": { "fn": "twoBagsSameColor", "bag1White": 3, "bag1Total": 10, "bag2White": 10, "bag2Total": 25 }, "expected": 0.54 },
+    "bayesHint": null,
+    "status": "active"
+  },
+  {
+    "id": "q-2-4-10",
+    "lessonId": 2,
+    "sectionKey": "2.4",
+    "difficulty": 4,
+    "stem": "Cảnh sát đặt radar bắn tốc độ ở 4 vị trí A, B, C, D với thời gian hoạt động lần lượt $40\\%, 30\\%, 20\\%, 30\\%$. Một tài xế vượt tốc độ đi qua 4 vị trí với xác suất tương ứng $0,2; 0,1; 0,5; 0,2$. Xác suất anh ta **bị phạt** là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,2000$" },
+      { "id": "B", "text": "$0,2700$" },
+      { "id": "C", "text": "$0,3000$" },
+      { "id": "D", "text": "$0,4000$" }
+    ],
+    "answer": "B",
+    "solution": "Theo công thức xác suất đầy đủ: $P = 0,2\\cdot0,4 + 0,1\\cdot0,3 + 0,5\\cdot0,2 + 0,2\\cdot0,3 = 0,08 + 0,03 + 0,10 + 0,06 = 0,27$.",
+    "realLife": "Ví dụ 3 kinh điển của Bài 2.4: tuyến C được đi nhiều nhất ($50\\%$) lại có radar hoạt động ít nhất ($20\\%$) nên kéo tỷ lệ bị phạt chung xuống $27\\%$.",
+    "simulation": { "type": "custom", "params": { "fn": "radarTicket", "routeProbs": [0.2, 0.1, 0.5, 0.2], "activeRates": [0.4, 0.3, 0.2, 0.3] }, "expected": 0.27 },
+    "bayesHint": {
+      "clue": "Mức hoạt động thấp nhất là $0,2$ và cao nhất là $0,4$, nên xác suất chung phải nằm strictly giữa $0,20$ và $0,40$.",
+      "eliminable": ["A", "D"],
+      "explanation": "Loại hai biên $0,20$ và $0,40$; tính trung bình trọng số ra đúng $0,27$."
+    },
+    "status": "active"
+  },
+  {
+    "id": "q-2-3-11",
+    "lessonId": 2,
+    "sectionKey": "2.3",
+    "difficulty": 4,
+    "stem": "Ba xạ thủ bắn độc lập với xác suất trúng lần lượt $0,7; 0,6; 0,8$. Xác suất để có **ít nhất hai người bắn trúng** là bao nhiêu?",
+    "options": [
+      { "id": "A", "text": "$0,5840$" },
+      { "id": "B", "text": "$0,6920$" },
+      { "id": "C", "text": "$0,7880$" },
+      { "id": "D", "text": "$0,8640$" }
+    ],
+    "answer": "C",
+    "solution": "Xác suất trượt hết là $0,3\\cdot0,4\\cdot0,2 = 0,024$; đúng 1 người trúng là $0,188$. Vậy $P(\\ge 2) = 1 - 0,024 - 0,188 = 0,788$.",
+    "realLife": "Giống hệ thống biểu quyết đa số (2/3 server đồng thuận) trong hệ thống phân tán.",
+    "simulation": { "type": "custom", "params": { "fn": "independentShooters", "probs": [0.7, 0.6, 0.8], "mode": "atLeast2" }, "expected": 0.788 },
+    "bayesHint": null,
+    "status": "active"
+  }
+]

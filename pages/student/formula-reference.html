@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Công thức &amp; Bảng phân phối — StatLens Learn</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+  <link rel="stylesheet" href="../../css/charts.css">
+</head>
+<body data-page="student-formula-reference" data-role="student">
+  <header id="site-header"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Thẻ công thức &amp; Bảng tra phân phối (z, t, χ²)</h1>
+          <p class="page-subtitle">Bấm vào từng thẻ flashcard để lật xem công thức và mẹo nhớ; tra nhanh bảng chuẩn z, Student t và Chi-square tính trực tiếp bằng toán học.</p>
+        </div>
+      </div>
+
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="flashcards" role="tab" aria-selected="true">🃏 Flashcard công thức (20 thẻ)</button>
+        <button type="button" class="tab-btn" data-tab="ztable" role="tab" aria-selected="false">Bảng Chuẩn tắc Z</button>
+        <button type="button" class="tab-btn" data-tab="ttable" role="tab" aria-selected="false">Bảng Student t</button>
+        <button type="button" class="tab-btn" data-tab="chitable" role="tab" aria-selected="false">Bảng Chi-square χ²</button>
+      </div>
+
+      <div id="tab-flashcards">
+        <div class="toolbar">
+          <select class="form-select" id="fc-lesson-filter" aria-label="Lọc flashcard theo bài">
+            <option value="all">Tất cả 14 bài</option>
+          </select>
+          <span class="text-sm text-muted">Bấm vào thẻ để lật giữa Câu hỏi / Công thức</span>
+        </div>
+        <div id="flashcards-grid" class="flashcard-grid"></div>
+      </div>
+
+      <div id="tab-ztable" class="hidden">
+        <p class="text-sm text-muted mb-4">Giá trị $\Phi(z) = P(Z \le z)$ với $z \in [0,00 ; 3,09]$ (tính trực tiếp bằng hàm phân phối chuẩn).</p>
+        <div class="table-wrap" id="z-table-wrap"></div>
+      </div>
+
+      <div id="tab-ttable" class="hidden">
+        <p class="text-sm text-muted mb-4">Giá trị tới hạn $t_{\alpha; df}$ thỏa $P(T > t_{\alpha; df}) = \alpha$ với $df = 1 \dots 30$.</p>
+        <div class="table-wrap" id="t-table-wrap"></div>
+      </div>
+
+      <div id="tab-chitable" class="hidden">
+        <p class="text-sm text-muted mb-4">Giá trị tới hạn $\chi^2_{\alpha; df}$ thỏa $P(\chi^2 > \chi^2_{\alpha; df}) = \alpha$ với $df = 1 \dots 20$.</p>
+        <div class="table-wrap" id="chi-table-wrap"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script type="module" src="../../js/main.js"></script>
+  <script type="module" src="../../js/pages/student-formula-reference.js"></script>
+</body>
+</html>
