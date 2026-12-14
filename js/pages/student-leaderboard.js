@@ -1,4 +1,5 @@
-// Bảng xếp hạng Mini Game từ entity gameRuns
+// Bảng xếp hạng đã được tích hợp trực tiếp vào Mini Game — tự chuyển hướng để giữ tương thích liên kết cũ
+window.location.replace('game.html?tab=leaderboard');
 import { api } from '../api.js';
 import { getSession } from '../auth.js';
 import { renderLoading, renderEmpty, renderError, escapeHtml } from '../ui.js';

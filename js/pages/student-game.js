@@ -4,7 +4,7 @@
 import { api } from '../api.js';
 import { getSession } from '../auth.js';
 import { pageUrl } from '../paths.js';
-import { renderLoading, renderError, escapeHtml, toast } from '../ui.js';
+import { renderLoading, renderEmpty, renderError, escapeHtml, formatDateTime, toast } from '../ui.js';
 import { renderMarkdown } from '../modules/markdown.js';
 import { renderBarChartSvg } from '../modules/charts.js';
 import {
@@ -26,14 +26,21 @@ import {
 } from '../games/quiz-engine.js';
 
 const root = document.getElementById('game-root');
+const statsRoot = document.getElementById('game-stats-root');
+const tabButtons = Array.from(document.querySelectorAll('[data-game-tab]'));
 const params = new URLSearchParams(window.location.search);
 const isDemoMode = params.get('mode') === 'demo';
 const presetLesson = params.get('lesson') || 'all';
+let activeTab = params.get('tab') === 'leaderboard' ? 'leaderboard' : 'play';
 
 let allQuestions = [];
 let cardsPool = [];
 let gameConfig = {};
 let lessonsList = [];
+let allRuns = [];
+let usersMap = new Map();
+let lbSortBy = 'bestScore';
+let lbClassFilter = 'all';
 let runState = null;
 let lastFeedback = null;
 let inCardScreen = false;
@@ -479,7 +486,9 @@ async function renderSummary() {
         className: session.className || '65CNTT1',
         ...sum
       });
-      savedNote = 'Đã lưu kết quả lượt chơi vào hồ sơ và Bảng xếp hạng!';
+      allRuns = await api.list('gameRuns', { sort: '-createdAt' });
+      renderStatsAndLeaderboard();
+      savedNote = 'Đã lưu kết quả lượt chơi vào Thống kê cá nhân và Bảng xếp hạng!';
       toast(savedNote, 'success');
     } catch (err) {
       savedNote = `Chưa lưu được kết quả: ${err.message}`;
@@ -519,33 +528,266 @@ async function renderSummary() {
 
       <div class="row">
         <button type="button" class="btn btn-game" id="btn-play-again">🎲 Chơi lượt mới</button>
-        <a class="btn btn-primary" href="leaderboard.html">🏆 Xem Bảng xếp hạng</a>
+        <button type="button" class="btn btn-primary" id="btn-view-leaderboard">🏆 Xem Bảng xếp hạng &amp; Thống kê</button>
         ${!isDemoMode ? '<a class="btn btn-outline" href="dashboard.html">Về Bảng điều khiển</a>' : `<a class="btn btn-outline" href="${pageUrl('auth/login.html')}">Đăng nhập để lưu điểm</a>`}
       </div>
     </section>
   `;
 
   root.querySelector('#btn-play-again')?.addEventListener('click', renderSetupScreen);
+  root.querySelector('#btn-view-leaderboard')?.addEventListener('click', () => switchTab('leaderboard'));
 }
+
+// Chuyển đổi giữa tab Chơi Mini Game và tab Bảng xếp hạng & Thống kê
+function switchTab(tab) {
+  activeTab = tab === 'leaderboard' ? 'leaderboard' : 'play';
+  tabButtons.forEach((btn) => {
+    const isAct = btn.dataset.gameTab === activeTab;
+    btn.classList.toggle('active', isAct);
+    btn.setAttribute('aria-selected', String(isAct));
+  });
+  root.classList.toggle('hidden', activeTab !== 'play');
+  statsRoot.classList.toggle('hidden', activeTab !== 'leaderboard');
+  if (activeTab === 'leaderboard') renderStatsAndLeaderboard();
+}
+
+// Render Thống kê Mini Game cá nhân + Bảng xếp hạng lớp tích hợp
+function renderStatsAndLeaderboard() {
+  if (!statsRoot) return;
+  const session = getSession();
+
+  // 1. Thống kê Mini Game của cá nhân sinh viên (ẩn ở chế độ chơi thử khách)
+  let personalSectionHtml = '';
+  if (!isDemoMode && session) {
+    const myRuns = allRuns
+      .filter((r) => Number(r.userId) === Number(session.id))
+      .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+    const bestScore = myRuns.length ? Math.max(...myRuns.map((r) => Number(r.score) || 0)) : 0;
+    const maxStreak = myRuns.length ? Math.max(...myRuns.map((r) => Number(r.maxStreak) || 0)) : 0;
+    const totalCorrect = myRuns.reduce((s, r) => s + (Number(r.correctCount) || 0), 0);
+    const totalQ = myRuns.reduce((s, r) => s + (Number(r.totalQuestions) || 0), 0);
+    const accuracy = totalQ ? Math.round((totalCorrect / totalQ) * 100) : 0;
+
+    // Đếm câu sai theo bài từ wrongQuestionIds để gợi ý chương cần ôn tập
+    const qMap = new Map(allQuestions.map((q) => [q.id, q.lessonId]));
+    const wrongByLesson = new Map();
+    for (const r of myRuns) {
+      for (const qid of r.wrongQuestionIds || []) {
+        const lid = qMap.get(qid);
+        if (lid) wrongByLesson.set(lid, (wrongByLesson.get(lid) || 0) + 1);
+      }
+    }
+    const weakEntries = Array.from(wrongByLesson.entries()).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const weakChartHtml = weakEntries.length
+      ? renderBarChartSvg({
+          labels: weakEntries.map(([lid]) => `Bài ${lid}`),
+          counts: weakEntries.map(([, c]) => c),
+          height: 180,
+          color: 'var(--color-danger)'
+        })
+      : '<p class="text-sm text-muted">Chưa ghi nhận câu sai nào. Hãy chơi Mini Game để hệ thống phân tích điểm yếu theo bài!</p>';
+
+    const recentRunsHtml = myRuns.length
+      ? `<div class="table-wrap"><table class="data-table">
+          <thead><tr><th>Thời gian</th><th>Phạm vi</th><th>Điểm</th><th>Đúng</th><th>Chuỗi</th></tr></thead>
+          <tbody>
+            ${myRuns.slice(0, 5).map((r) => `
+              <tr>
+                <td>${formatDateTime(r.createdAt)}</td>
+                <td>${r.scope === 'all' ? 'Tổng hợp' : `Bài ${escapeHtml(r.scope)}`}</td>
+                <td class="mono"><strong>${r.score}</strong></td>
+                <td class="mono">${r.correctCount}/${r.totalQuestions}</td>
+                <td class="mono">🔥 ${r.maxStreak || 0}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table></div>`
+      : '<p class="text-sm text-muted">Bạn chưa hoàn thành lượt chơi nào. Chuyển sang tab Chơi Mini Game để bắt đầu!</p>';
+
+    personalSectionHtml = `
+      <div class="grid grid-4">
+        <article class="card kpi-card">
+          <span class="kpi-label">Số lượt đã chơi</span>
+          <span class="kpi-value">${myRuns.length}</span>
+          <span class="kpi-sub">Xúc Xắc Tri Thức</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Điểm cao nhất</span>
+          <span class="kpi-value">${bestScore}</span>
+          <span class="kpi-sub">Kỷ lục cá nhân</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Độ chính xác</span>
+          <span class="kpi-value">${accuracy}%</span>
+          <span class="kpi-sub">${totalCorrect}/${totalQ} câu đúng</span>
+        </article>
+        <article class="card kpi-card">
+          <span class="kpi-label">Chuỗi đúng dài nhất</span>
+          <span class="kpi-value">🔥 ${maxStreak}</span>
+          <span class="kpi-sub">Liên tiếp tối đa</span>
+        </article>
+      </div>
+
+      <div class="grid grid-2">
+        <section class="card">
+          <div class="row-between mb-2">
+            <h2 class="card-title">Các bài cần ôn tập (theo câu sai)</h2>
+            ${weakEntries[0] ? `<a class="btn btn-outline btn-sm" href="lesson.html?id=${weakEntries[0][0]}">Ôn Bài ${weakEntries[0][0]} →</a>` : ''}
+          </div>
+          ${weakChartHtml}
+        </section>
+
+        <section class="card">
+          <div class="row-between mb-2">
+            <h2 class="card-title">5 lượt chơi gần nhất của bạn</h2>
+          </div>
+          ${recentRunsHtml}
+        </section>
+      </div>
+    `;
+  }
+
+  // 2. Bảng xếp hạng lớp tổng hợp từ entity gameRuns
+  const statsByUser = new Map();
+  for (const r of allRuns) {
+    const u = usersMap.get(r.userId);
+    const className = r.className || u?.className || '65CNTT1';
+    if (lbClassFilter !== 'all' && className !== lbClassFilter) continue;
+
+    if (!statsByUser.has(r.userId)) {
+      statsByUser.set(r.userId, {
+        userId: r.userId,
+        name: r.userName || u?.name || `SV #${r.userId}`,
+        className,
+        runsCount: 0,
+        bestScore: 0,
+        totalScore: 0,
+        maxStreak: 0,
+        totalCorrect: 0,
+        totalQuestions: 0
+      });
+    }
+    const st = statsByUser.get(r.userId);
+    st.runsCount += 1;
+    st.bestScore = Math.max(st.bestScore, Number(r.score) || 0);
+    st.totalScore += Number(r.score) || 0;
+    st.maxStreak = Math.max(st.maxStreak, Number(r.maxStreak) || 0);
+    st.totalCorrect += Number(r.correctCount) || 0;
+    st.totalQuestions += Number(r.totalQuestions) || 0;
+  }
+
+  const rows = Array.from(statsByUser.values()).sort((a, b) => b[lbSortBy] - a[lbSortBy]);
+  const medals = ['🥇', '🥈', '🥉'];
+  const leaderboardBodyHtml = rows.length
+    ? `<div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Hạng</th>
+              <th>Sinh viên</th>
+              <th>Lớp</th>
+              <th>Số lượt</th>
+              <th>Điểm cao nhất</th>
+              <th>Tổng điểm</th>
+              <th>Chuỗi dài nhất</th>
+              <th>Độ chính xác</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((r, i) => {
+              const acc = r.totalQuestions ? Math.round((r.totalCorrect / r.totalQuestions) * 100) : 0;
+              const isMe = session && Number(r.userId) === Number(session.id);
+              return `
+                <tr>
+                  <td class="mono"><strong>${medals[i] || `#${i + 1}`}</strong></td>
+                  <td><strong>${escapeHtml(r.name)}</strong> ${isMe ? '<span class="badge badge-primary">Bạn</span>' : ''}</td>
+                  <td>${escapeHtml(r.className)}</td>
+                  <td class="mono">${r.runsCount}</td>
+                  <td class="mono"><strong>${r.bestScore}</strong></td>
+                  <td class="mono">${r.totalScore}</td>
+                  <td class="mono">🔥 ${r.maxStreak}</td>
+                  <td class="mono">${acc}%</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>`
+    : '<div id="lb-empty-slot"></div>';
+
+  statsRoot.innerHTML = `
+    ${personalSectionHtml}
+    <section class="card">
+      <div class="row-between mb-4">
+        <div>
+          <h2 class="card-title">🏆 Bảng xếp hạng lớp — Xúc Xắc Tri Thức</h2>
+          <p class="text-xs text-muted">Xếp hạng sinh viên theo điểm cao nhất, tổng điểm tích lũy và chuỗi đúng dài nhất.</p>
+        </div>
+        <button type="button" class="btn btn-game btn-sm" id="btn-back-to-play">🎲 Chơi ngay để leo hạng</button>
+      </div>
+      <div class="toolbar">
+        <select class="form-select" id="game-lb-sort" aria-label="Tiêu chí xếp hạng">
+          <option value="bestScore" ${lbSortBy === 'bestScore' ? 'selected' : ''}>Điểm cao nhất 1 lượt</option>
+          <option value="totalScore" ${lbSortBy === 'totalScore' ? 'selected' : ''}>Tổng điểm tích lũy</option>
+          <option value="maxStreak" ${lbSortBy === 'maxStreak' ? 'selected' : ''}>Chuỗi đúng dài nhất</option>
+        </select>
+        <select class="form-select" id="game-lb-class" aria-label="Lọc theo lớp">
+          <option value="all" ${lbClassFilter === 'all' ? 'selected' : ''}>Tất cả các lớp</option>
+          <option value="65CNTT1" ${lbClassFilter === '65CNTT1' ? 'selected' : ''}>Lớp 65CNTT1</option>
+          <option value="65CNTT2" ${lbClassFilter === '65CNTT2' ? 'selected' : ''}>Lớp 65CNTT2</option>
+        </select>
+      </div>
+      ${leaderboardBodyHtml}
+    </section>
+  `;
+
+  if (!rows.length) {
+    const emptySlot = statsRoot.querySelector('#lb-empty-slot');
+    renderEmpty(emptySlot, {
+      title: 'Chưa có lượt chơi nào',
+      message: 'Hãy là người đầu tiên ghi danh lên bảng xếp hạng lớp!'
+    });
+  }
+
+  statsRoot.querySelector('#game-lb-sort')?.addEventListener('change', (e) => {
+    lbSortBy = e.target.value;
+    renderStatsAndLeaderboard();
+  });
+  statsRoot.querySelector('#game-lb-class')?.addEventListener('change', (e) => {
+    lbClassFilter = e.target.value;
+    renderStatsAndLeaderboard();
+  });
+  statsRoot.querySelector('#btn-back-to-play')?.addEventListener('click', () => switchTab('play'));
+}
+
+tabButtons.forEach((btn) => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.gameTab));
+});
 
 async function init() {
   renderLoading(root, 5);
   try {
-    const [qs, cards, cfg, ls] = await Promise.all([
+    const [qs, cards, cfg, ls, runs, users] = await Promise.all([
       api.list('quizQuestions'),
       api.list('cards'),
       api.get('gameConfig'),
-      api.list('lessons')
+      api.list('lessons'),
+      api.list('gameRuns', { sort: '-createdAt' }),
+      api.list('users')
     ]);
     allQuestions = qs;
     cardsPool = cards;
     gameConfig = cfg;
     lessonsList = ls;
+    allRuns = runs;
+    usersMap = new Map(users.map((u) => [u.id, u]));
     for (let i = 0; i < 20; i++) {
       if (typeof window.renderMathInElement === 'function') break;
       await new Promise((r) => setTimeout(r, 50));
     }
     renderSetupScreen();
+    renderStatsAndLeaderboard();
+    switchTab(activeTab);
   } catch (err) {
     renderError(root, { message: err.message, onRetry: init });
   }

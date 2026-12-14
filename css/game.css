@@ -1,8 +1,44 @@
 /* Stylesheet cho Mini Game Roguelike "Xúc Xắc Tri Thức" */
 
 .game-shell {
-  max-width: 920px;
+  max-width: 980px;
   margin: 0 auto;
+}
+
+/* Thanh chuyển tab tích hợp Chơi Game & Xếp hạng/Thống kê */
+.game-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 5px;
+  margin-bottom: var(--space-5);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.game-tab {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.game-tab:hover {
+  background: var(--bg-surface-alt);
+  color: var(--text-primary);
+}
+
+.game-tab.active {
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
 }
 
 /* Thanh HUD phía trên */

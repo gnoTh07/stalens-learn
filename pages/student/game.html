@@ -17,14 +17,17 @@
       <div class="page-header">
         <div>
           <h1 class="page-title">🎲 Xúc Xắc Tri Thức</h1>
-          <p class="page-subtitle">Mini game trắc nghiệm Roguelike: Mô phỏng Monte Carlo, Gợi ý Bayes tự loại đáp án &amp; Rút thẻ sau mỗi 5 câu.</p>
-        </div>
-        <div class="page-actions">
-          <a class="btn btn-outline btn-sm" href="leaderboard.html">🏆 Bảng xếp hạng</a>
+          <p class="page-subtitle">Mini game trắc nghiệm Roguelike: Mô phỏng Monte Carlo, Gợi ý Bayes tự loại đáp án, thống kê cá nhân &amp; bảng xếp hạng lớp.</p>
         </div>
       </div>
 
-      <div id="game-root"></div>
+      <div class="game-tabs" role="tablist" aria-label="Chế độ xem Mini Game">
+        <button type="button" class="game-tab active" role="tab" aria-selected="true" data-game-tab="play">🎲 Chơi Mini Game</button>
+        <button type="button" class="game-tab" role="tab" aria-selected="false" data-game-tab="leaderboard">🏆 Bảng xếp hạng &amp; Thống kê</button>
+      </div>
+
+      <div id="game-root" role="tabpanel"></div>
+      <div id="game-stats-root" class="stack hidden" role="tabpanel"></div>
     </div>
   </main>
 
