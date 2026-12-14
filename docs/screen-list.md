@@ -17,15 +17,15 @@ Tổng cộng: **34 tệp HTML** (phủ đủ 16/16 màn hình bắt buộc củ
 | 10 | Khách | `pages/visitor/distribution-preview.html` | `visitor-distribution-preview.html` | R | Xem thử biểu đồ Chuẩn & Nhị thức tương tác | SV1 | ✅ Xong |
 | 11 | Khách | `pages/visitor/lesson-preview.html` | — | R | Đọc thử Bài 1 đầy đủ 2 chế độ + Smart Wiki | SV1 | ✅ Xong |
 | 12 | Khách | `pages/visitor/topic-feedback.html` | `visitor-topic-feedback.html` | C/R | Gửi & xem góp ý chủ đề XSTK | SV1 | ✅ Xong |
-| 13 | Sinh viên | `pages/student/dashboard.html` | `student-dashboard.html` | R | KPI tiến độ, lối tắt 4 công cụ, biểu đồ chương yếu theo câu sai, lịch sử run & bài nộp | SV1 | ✅ Xong |
+| 13 | Sinh viên | `pages/student/dashboard.html` | `student-dashboard.html` | R/U | KPI học tập, nhiệm vụ bài tập GV giao, lộ trình 14 bài giảng, thông báo & kết quả bài nộp | SV1 | ✅ Xong |
 | 14 | Sinh viên | `pages/student/lessons.html` | — | R | Danh mục 14 bài theo 4 cụm chương, tìm kiếm & lọc trạng thái | SV1 | ✅ Xong |
 | 15 | Sinh viên | `pages/student/lesson.html` | — | R/U | Đọc bài 2 chế độ (giữ vị trí), hộp Liên hệ đời thường, Smart Wiki, đánh dấu hoàn thành | SV1 | ✅ Xong |
 | 16 | Sinh viên | `pages/student/glossary.html` | — | R | Từ điển A–Z (40 thuật ngữ), tìm kiếm realtime, lọc theo Bài 1–14 | SV1 | ✅ Xong |
-| 17 | Sinh viên | `pages/student/game.html` | — | C/R | Mini Game Roguelike "Xúc Xắc Tri Thức" (+ `?mode=demo` cho Khách) | SV1 | ✅ Xong |
-| 18 | Sinh viên | `pages/student/leaderboard.html` | — | R | Bảng xếp hạng lớp theo điểm cao nhất / tổng điểm / chuỗi đúng | SV1 | ✅ Xong |
+| 17 | Sinh viên | `pages/student/game.html` | — | C/R | Mini Game Roguelike "Xúc Xắc Tri Thức" tích hợp Bảng xếp hạng lớp & Thống kê cá nhân (+ `?mode=demo`) | SV1 | ✅ Xong |
+| 18 | Sinh viên | `pages/student/leaderboard.html` | — | R | Chuyển hướng tương thích sang tab Bảng xếp hạng tích hợp trong `game.html?tab=leaderboard` | SV1 | ✅ Xong |
 | 19 | Sinh viên | `pages/student/distribution-explorer.html` | `student-distribution-explorer.html` | C/R/U/D | Khám phá 4 phân phối SVG, tô vùng [a,b], lưu cấu hình | SV3 | ✅ Xong |
 | 20 | Sinh viên | `pages/student/stats-calculator.html` | `student-stats-calculator.html` | C/R/D | Máy tính thống kê giải từng bước KaTeX + histogram + lịch sử | SV1 | ✅ Xong |
-| 21 | Sinh viên | `pages/student/hypothesis-test.html` | `student-hypothesis-test.html` | C/R | 13 bài kiểm định phủ đủ 6 dạng (Bài 11–12), làm 5 bước chấm tự động ngay từng bước + nộp cho GV | SV2 | ✅ Xong |
+| 21 | Sinh viên | `pages/student/hypothesis-test.html` | `student-hypothesis-test.html` | C/R | Mục "Bài tập" trên Navbar: 13 bài tập kiểm định giả thuyết (5 bước chấm ngay) phủ đủ 6 dạng + nộp GV | SV2 | ✅ Xong |
 | 22 | Sinh viên | `pages/student/formula-reference.html` | `student-formula-reference.html` | R | Flashcard 20 công thức + bảng tra Z, t, χ² tính trực tiếp | SV1 | ✅ Xong |
 | 23 | Giảng viên | `pages/teacher/dashboard.html` | `teacher-dashboard.html` | R | Tổng quan lớp, bài nộp chờ chấm, lối tắt biên soạn | SV2 | ✅ Xong |
 | 24 | Giảng viên | `pages/teacher/lesson-editor.html` | — | R/U | Sửa nội dung đời thường & hộp Liên hệ đời thường + xem trước 2 chế độ | SV2 | ✅ Xong |
