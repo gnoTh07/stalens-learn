@@ -98,10 +98,10 @@ export function renderLayout() {
       ? `
         <a class="btn btn-ghost btn-icon" href="${pageUrl('common/notifications.html')}" title="Thông báo" aria-label="Thông báo">🔔</a>
         <a class="btn btn-ghost btn-icon" href="${pageUrl('common/settings.html')}" title="Cài đặt" aria-label="Cài đặt">⚙️</a>
-        <a class="user-pill" href="${pageUrl('common/profile.html')}" title="Hồ sơ cá nhân">
+        <a class="user-pill" href="${pageUrl('common/profile.html')}" title="${escapeHtml(session.name)} (${escapeHtml(ROLE_LABELS[role])}) — Hồ sơ cá nhân">
           <span class="role-dot ${escapeHtml(role)}" aria-hidden="true"></span>
           <span class="user-name">${escapeHtml(session.name)}</span>
-          <span class="text-muted">(${escapeHtml(ROLE_LABELS[role])})</span>
+          <span class="text-muted user-role">(${escapeHtml(ROLE_LABELS[role])})</span>
         </a>
         <button type="button" class="btn btn-outline btn-sm" id="btn-logout">Đăng xuất</button>
       `
