@@ -14,16 +14,15 @@ const NAV_BY_ROLE = {
   student: [
     { key: 'student-dashboard', label: 'Bảng điều khiển', href: 'student/dashboard.html' },
     { key: 'student-lessons', label: 'Bài giảng', href: 'student/lessons.html' },
-    { key: 'student-glossary', label: 'Từ điển', href: 'student/glossary.html' },
+    { key: 'student-hypothesis-test', label: 'Bài tập', href: 'student/hypothesis-test.html' },
     { key: 'student-game', label: 'Mini Game', href: 'student/game.html' },
-    { key: 'student-leaderboard', label: 'Xếp hạng', href: 'student/leaderboard.html' },
     {
       group: '🧪 Công cụ',
       items: [
         { key: 'student-distribution-explorer', label: 'Phân phối', href: 'student/distribution-explorer.html' },
         { key: 'student-stats-calculator', label: 'Máy tính TK', href: 'student/stats-calculator.html' },
-        { key: 'student-hypothesis-test', label: 'Kiểm định 5 bước', href: 'student/hypothesis-test.html' },
-        { key: 'student-formula-reference', label: 'Công thức & Bảng tra', href: 'student/formula-reference.html' }
+        { key: 'student-formula-reference', label: 'Công thức & Bảng tra', href: 'student/formula-reference.html' },
+        { key: 'student-glossary', label: 'Từ điển A–Z', href: 'student/glossary.html' }
       ]
     }
   ],
@@ -51,7 +50,11 @@ const NAV_BY_ROLE = {
 };
 
 function isItemActive(activePage, key) {
-  return activePage === key || (activePage === 'student-lesson' && key === 'student-lessons');
+  return (
+    activePage === key ||
+    (activePage === 'student-lesson' && key === 'student-lessons') ||
+    (activePage === 'student-leaderboard' && key === 'student-game')
+  );
 }
 
 export function renderLayout() {
