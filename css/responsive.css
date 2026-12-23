@@ -1,5 +1,33 @@
 /* Responsive breakpoints cho StatLens Learn: Desktop >=1024px, Tablet 768-1023px, Mobile <=767px */
 
+/* Giữ thanh Navbar gọn trong 1 khung trên màn hình laptop hẹp 1024px–1279px */
+@media (max-width: 1279px) {
+  .header-inner {
+    gap: var(--space-2);
+  }
+
+  .brand {
+    font-size: var(--text-base);
+  }
+
+  .nav-link {
+    padding: var(--space-2) 9px;
+    font-size: 0.8125rem;
+  }
+
+  .user-pill {
+    max-width: 150px;
+  }
+
+  .user-pill .user-name {
+    max-width: 110px;
+  }
+
+  .user-pill .user-role {
+    display: none;
+  }
+}
+
 @media (max-width: 1023px) {
   .grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
